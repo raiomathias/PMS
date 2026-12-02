@@ -793,6 +793,13 @@ body:has(#app[style*="none"]) #mailBell{display:none!important}
 <style id="pms-desktop-v313">
 /* ===== PMS v3.13 · sistema visual común y escritorio ===== */
 #themeButton{display:none!important}
+.pms-date{position:relative;display:inline-block;min-width:0;max-width:100%;vertical-align:middle}
+.pms-date.pms-date-block{display:block;width:100%}
+.pms-date>input[type=date]{width:100%;min-width:0;max-width:100%;box-sizing:border-box;color:transparent!important;margin:0}
+.pms-date>input[type=date]::-webkit-datetime-edit{color:transparent}
+.pms-date-txt{position:absolute;left:0;top:0;bottom:0;right:34px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;pointer-events:none;color:var(--tx);font-variant-numeric:tabular-nums}
+.pms-date-txt.vacio{color:var(--mu)}
+.pms-date-txt.off{opacity:.6}
 h4{border-bottom:1px solid var(--bd);padding-bottom:8px;font-weight:700;letter-spacing:-.005em}
 .rec-box h4{color:var(--tx);border-bottom:1px solid var(--bd)}
 /* Secciones neutras (sin bordes ni títulos de color) */
@@ -821,6 +828,9 @@ h4{border-bottom:1px solid var(--bd);padding-bottom:8px;font-weight:700;letter-s
  .hd-icon .pms-ic{width:18px;height:18px}
  .hd-today{height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:9px;background:var(--pn);color:var(--tx);font-size:14px;font-weight:600}
  .hd-nav #hf{height:36px;box-sizing:border-box;margin-left:6px;padding:0 10px;border-radius:9px;font-size:14px}
+ .hd-nav>*{flex:none}
+ .hd-nav .pms-date{margin-left:6px;width:150px!important}
+ .hd-nav .pms-date #hf{margin-left:0}
  .hd-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
  .hd-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--tx);font-size:14px;font-weight:600;white-space:nowrap}
  .hd-btn:hover,.hd-avatar-btn:hover,.hd-icon:hover,.hd-today:hover{background:var(--bg)}
@@ -925,10 +935,10 @@ h4{border-bottom:1px solid var(--bd);padding-bottom:8px;font-weight:700;letter-s
 }
 </style>
 </head><body>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.13.0</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.13.1</div></div>
 <div id="app" style="display:none">
 <header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
-<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.13.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.13.1</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
@@ -1804,6 +1814,33 @@ const PMS_ICONS={
 // La clase button-lucide-icon evita que el inyector de Lucide agregue un segundo icono al mismo botón.
 function pmsIcon(n,cls){return '<svg class="button-lucide-icon pms-ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(PMS_ICONS[n]||'')+'</svg>'}
 document.querySelectorAll('[data-ic]').forEach(el=>{el.outerHTML=pmsIcon(el.dataset.ic)});
+// ===== Fechas en formato chileno (DD/MM/AAAA) =====
+// El selector nativo muestra el orden según el idioma del navegador (p. ej. MM/DD/YYYY en inglés).
+// Se mantiene el input nativo (su value sigue siendo AAAA-MM-DD) y se superpone el texto en DD/MM/AAAA.
+const PMS_DATE_VALUE=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function pmsDateTexto(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
+function pmsDateEnhance(inp){
+ if(!inp||inp.dataset.pmsDate||inp.id==='mobileDate'||!inp.parentNode)return;
+ inp.dataset.pmsDate='1';
+ const cs=getComputedStyle(inp),par=inp.parentElement,w=document.createElement('span'),o=document.createElement('span');
+ const lleno=cs.display==='block'||(inp.offsetWidth>0&&par&&Math.abs(inp.offsetWidth-par.clientWidth)<8)||(!inp.offsetWidth);
+ w.className='pms-date'+(lleno?' pms-date-block':'');
+ if(!lleno&&inp.offsetWidth)w.style.width=inp.offsetWidth+'px';
+ if(cs.flexGrow&&cs.flexGrow!=='0')w.style.flex=cs.flex;
+ if(inp.style.cssText)w.style.cssText+=';'+inp.style.cssText.replace(/(^|;)\s*(display|position)\s*:[^;]*/g,'');
+ o.className='pms-date-txt';o.setAttribute('aria-hidden','true');
+ o.style.paddingLeft='calc('+cs.paddingLeft+' + '+cs.borderLeftWidth+')';
+ o.style.fontSize=cs.fontSize;
+ inp.parentNode.insertBefore(w,inp);w.appendChild(inp);w.appendChild(o);
+ const upd=()=>{const t=pmsDateTexto(PMS_DATE_VALUE.get.call(inp));o.textContent=t||'dd/mm/aaaa';o.classList.toggle('vacio',!t);o.classList.toggle('off',inp.disabled||inp.readOnly)};
+ Object.defineProperty(inp,'value',{configurable:true,get(){return PMS_DATE_VALUE.get.call(this)},set(v){PMS_DATE_VALUE.set.call(this,v);upd()}});
+ inp.addEventListener('input',upd);inp.addEventListener('change',upd);
+ inp.addEventListener('click',()=>{if(inp.disabled||inp.readOnly)return;try{inp.showPicker&&inp.showPicker()}catch(e){}});
+ upd();
+}
+function pmsDateScan(root){if(!root||!root.querySelectorAll)return;if(root.matches&&root.matches('input[type=date]'))pmsDateEnhance(root);root.querySelectorAll('input[type=date]').forEach(pmsDateEnhance)}
+pmsDateScan(document.body);
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)pmsDateScan(n)}).observe(document.body,{childList:true,subtree:true});
 const MOBILE_ESTADOS={confirmada:'Confirmada',en_casa:'En casa',check_out:'Check-out',tentativa:'Tentativa',bloqueado:'Bloqueo'};
 function mobileMenuItem(icon,label,action,extra){return '<button type="button" class="mobile-menu-item '+(extra||'')+'" onclick="mobileMenuAction(\''+action+'\')">'+pmsIcon(icon)+'<span class="mm-label">'+label+'</span>'+(extra==='danger'?'':pmsIcon('right','mm-chev'))+'</button>'}
 function mobileMenuGroup(title,items){return '<section class="mobile-menu-group"><h4>'+title+'</h4><div class="mobile-menu-grid">'+items.join('')+'</div></section>'}
@@ -4989,7 +5026,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.13.0';
+const VERSION_ACTUAL='3.13.1';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
