@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PMS</title><link rel="manifest" href="./manifest.webmanifest">
+<title>PMS</title><meta name="theme-color" content="#ffffff"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://pnakzbuncxsgxmbtjwuf.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js">
@@ -623,13 +623,180 @@ button:disabled .button-lucide-icon{opacity:.7}
 #politicasLinkModal .pl-status{padding:10px 12px;border-radius:8px;background:var(--bg);margin:10px 0}
 @media(max-width:700px){#politicasLinkModal{padding:8px}#politicasLinkModal .pl-card{width:100%;max-height:95vh;padding:16px}#politicasLinkModal .pl-grid{grid-template-columns:1fr}#politicasLinkModal .pl-link{flex-direction:column}}
 </style>
+<style id="pms-mobile-v312">
+/* ===== PMS v3.12 · interfaz móvil ===== */
+.pms-ic{width:20px;height:20px;min-width:20px;margin:0;stroke-width:1.9;vertical-align:middle;flex-shrink:0}
+.m-nav-badge{position:absolute;top:3px;left:calc(50% + 5px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#dc2626;color:#fff;font-size:10px;font-weight:700;place-items:center;border:2px solid var(--pn)}
+@media(max-width:900px){
+ :root{--m-gut:14px;--m-lab:96px;--m-head:57px;--m-ok:#16a34a;--m-warn:#d97706;--m-bad:#dc2626}
+ body.mobile-pms{background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ body.mobile-pms input,body.mobile-pms select,body.mobile-pms textarea{font-size:16px}
+ /* Encabezado */
+ body.mobile-pms #app>header{min-height:var(--m-head);padding:8px 8px 8px var(--m-gut);background:var(--pn);border-bottom:1px solid var(--bd);box-shadow:none}
+ body.mobile-pms #app>header>#hu{display:none!important}
+ body.mobile-pms #mobileHeaderTools{display:flex;align-items:center;gap:2px;width:100%;margin:0}
+ body.mobile-pms #mobileHeaderTools .mh-range{color:var(--tx);position:relative;display:flex;align-items:center;gap:4px;margin-right:auto;min-width:0;font-size:19px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
+ body.mobile-pms #mobileHeaderTools .mh-range small{font-weight:500;color:var(--mu);font-size:15px}
+ body.mobile-pms #mobileHeaderTools .mh-range .pms-ic{width:18px;height:18px;color:var(--mu)}
+ body.mobile-pms #mobileHeaderTools .mh-range input{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;padding:0;border:0;pointer-events:none}
+ body.mobile-pms #mobileHeaderTools .mh-today{height:34px;min-height:0;padding:0 14px;margin-right:4px;border:1px solid var(--bd);border-radius:99px;background:var(--pn);color:var(--tx);font-size:14px;font-weight:600}
+ .mh-icon{display:grid;place-items:center;width:40px;height:40px;min-width:40px;min-height:0;padding:0;border:0;border-radius:10px;background:transparent;color:var(--tx)}
+ body.mobile-pms #mobileHeaderTools .mh-icon{padding:0;min-height:0}
+ .mh-icon:active{background:var(--bg)}
+ .mh-icon .pms-ic{width:22px;height:22px}
+ /* Navegación inferior */
+ body.mobile-pms #mailBell{display:none!important}
+ body.mobile-pms .mail-box{bottom:calc(74px + env(safe-area-inset-bottom))}
+ body.mobile-pms #mobileBottomNav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:4px 4px env(safe-area-inset-bottom);background:var(--pn);border-top:1px solid var(--bd);box-shadow:none}
+ body.mobile-pms #mobileBottomNav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--mu);font-size:11px;font-weight:600;min-width:0}
+ body.mobile-pms #mobileBottomNav button .pms-ic{width:23px;height:23px}
+ body.mobile-pms #mobileBottomNav button.active{color:var(--ac)}
+ body.mobile-pms #mobileBottomNav button:active{background:var(--bg)}
+ /* Resumen superior */
+ .m-top{padding:14px var(--m-gut) 6px}
+ .m-chips{display:flex;gap:6px;overflow-x:auto;margin:0 calc(-1*var(--m-gut)) 14px;padding:0 var(--m-gut);scrollbar-width:none}
+ .m-chips::-webkit-scrollbar{display:none}
+ .m-chip{flex:none;height:34px;min-height:0;padding:0 14px;border:1px solid var(--bd);border-radius:99px;background:var(--pn);color:var(--tx);font-size:14px;font-weight:600;white-space:nowrap}
+ .m-chip.active{background:var(--tx);border-color:var(--tx);color:var(--pn)}
+ .m-kpi-title{font-size:13px;font-weight:600;color:var(--mu);margin:0 0 8px}
+ .m-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+ .m-kpi{background:var(--pn);padding:10px 8px;min-width:0}
+ .m-kpi b{display:block;font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+ .m-kpi b small{font-size:13px;font-weight:500;color:var(--mu)}
+ .m-kpi span{display:block;font-size:11px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .m-kpi.warn b{color:var(--m-bad)}
+ .m-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:12px 0 2px;font-size:11px;color:var(--mu)}
+ .m-legend span{display:inline-flex;align-items:center;gap:5px}
+ .m-legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+ /* Calendario por filas */
+ .m-grid{--c:var(--ac);margin:8px 0 0;background:var(--pn);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+ .m-row{display:grid;grid-template-columns:var(--m-lab) repeat(7,minmax(0,1fr));align-items:stretch;min-height:52px;padding-right:6px}
+ .m-row>*{grid-row:1}
+ .m-head{position:sticky;top:var(--m-head);z-index:4;min-height:0;background:var(--pn);border-bottom:1px solid var(--bd)}
+ .m-head .m-lab{display:flex;align-items:flex-end;padding:0 0 7px var(--m-gut);font-size:11px;font-weight:600;color:var(--mu)}
+ .m-dh{display:grid;justify-items:center;padding:7px 0 6px;line-height:1.15}
+ .m-dh small{font-size:10px;font-weight:600;color:var(--mu);text-transform:capitalize}
+ .m-dh b{display:grid;place-items:center;width:26px;height:26px;margin:2px 0 1px;border-radius:99px;font-size:14px;font-variant-numeric:tabular-nums}
+ .m-dh.m-today b{background:var(--ac);color:#fff}
+ .m-dh.m-today small{color:var(--ac)}
+ .m-dh span{font-size:10px;font-weight:700;color:var(--m-ok)}
+ .m-dh span:empty{display:none}
+ .m-group{display:flex;justify-content:space-between;align-items:baseline;padding:16px var(--m-gut) 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);background:var(--bg);border-bottom:1px solid var(--bd)}
+ .m-group span{font-weight:500;text-transform:none;letter-spacing:0}
+ .m-unit{border-bottom:1px solid var(--bd)}
+ .m-unit:last-child{border-bottom:0}
+ .m-lab{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:0;padding:6px 6px 6px var(--m-gut);border:0;border-radius:0;background:transparent;color:var(--tx);text-align:left;font:inherit}
+ .m-code{display:flex;align-items:flex-start;gap:6px;min-width:0;font-size:13px;font-weight:700;line-height:1.2}
+ .m-code>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+ .m-code .m-dot{margin-top:4px}
+ .m-lab small{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .m-dot{flex:none;width:8px;height:8px;border-radius:99px;background:var(--m-bad)}
+ .m-dot.limpia{background:var(--m-ok)}.m-dot.en_proceso{background:var(--ac)}.m-dot.defectuosa{background:#eab308}
+ .m-unit.open .m-lab{background:var(--bg)}
+ .m-cell{min-width:0;min-height:0;margin:0;padding:0;border:0;border-left:1px solid color-mix(in srgb,var(--bd) 60%,transparent);border-radius:0;background:transparent}
+ .m-cell.m-we{background:color-mix(in srgb,var(--bd) 28%,transparent)}
+ .m-cell.m-today{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+ .m-cell:active{background:color-mix(in srgb,var(--ac) 16%,transparent)}
+ .m-bar{position:relative;z-index:1;align-self:center;min-width:0;height:34px;min-height:0;margin:0 2px;padding:0 7px;border:0;border-radius:7px;background:var(--c);color:#fff;font-size:11px;font-weight:600;line-height:34px;text-align:left;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+ .m-bar span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .m-bar.cont-l{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+ .m-bar.cont-r{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+ .m-bar.debe::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:99px;background:#fde047;box-shadow:0 0 0 1.5px var(--c)}
+ :is(.m-bar,.m-res,.m-badge,.m-legend i).confirmada{--c:#2563eb}:is(.m-bar,.m-res,.m-badge,.m-legend i).en_casa{--c:#16a34a}:is(.m-bar,.m-res,.m-badge,.m-legend i).tentativa{--c:#d97706}:is(.m-bar,.m-res,.m-badge,.m-legend i).check_out{--c:#64748b}:is(.m-bar,.m-res,.m-badge,.m-legend i).bloqueado{--c:#475569}
+ .m-bar.bloqueado{background:repeating-linear-gradient(135deg,#64748b 0 6px,#475569 6px 12px)}
+ .m-legend i.bloqueado{background:repeating-linear-gradient(135deg,#64748b 0 3px,#475569 3px 6px)}
+ .m-bar.tentativa{background:color-mix(in srgb,#d97706 16%,var(--pn));color:#b45309;box-shadow:inset 0 0 0 1.5px #d97706}
+ .m-legend i.tentativa{background:color-mix(in srgb,#d97706 16%,var(--pn));box-shadow:inset 0 0 0 1.5px #d97706}
+ .m-empty{padding:18px var(--m-gut);font-size:13px;color:var(--mu);text-align:center}
+ /* Detalle desplegable de unidad */
+ .m-detail{padding:10px var(--m-gut) 14px;background:var(--bg);display:grid;gap:8px}
+ .m-detail-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .m-detail-actions button{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;min-height:0;padding:0 8px;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+ .m-detail-actions button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+ .m-detail-actions .pms-ic{width:16px;height:16px}
+ .m-clean.sucia{color:var(--m-bad)}.m-clean.limpia{color:var(--m-ok)}.m-clean.en_proceso{color:var(--ac)}.m-clean.defectuosa{color:#a16207}
+ .m-res{display:flex;align-items:center;gap:10px;width:100%;min-height:0;padding:10px 12px 10px 0;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);text-align:left;font:inherit;overflow:hidden}
+ .m-res-mark{align-self:stretch;flex:none;width:4px;margin:-10px 0;background:var(--c)}
+ .m-res-main{display:grid;gap:2px;min-width:0;flex:1}
+ .m-res-main b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .m-res-main small,.m-res-side small{font-size:12px;color:var(--mu)}
+ .m-res-side{display:grid;justify-items:end;gap:3px;flex:none}
+ .m-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+ .m-res-side .m-debe{color:var(--m-bad);font-weight:600}
+ .m-res-side .m-ok{color:var(--m-ok)}
+ /* Menú "Más" */
+ #mobileMenuSheet{background:rgba(15,23,42,.45)}
+ .mobile-sheet-panel{padding:6px 0 calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+ .mobile-sheet-grabber{margin:0 auto 8px}
+ .mobile-sheet-head{padding:2px 8px 12px 16px;margin:0;border-bottom:1px solid var(--bd)}
+ .mm-user{display:flex;align-items:center;gap:12px;min-width:0}
+ .mm-user b{display:block;font-size:16px}
+ .mm-user small{display:block;font-size:13px;color:var(--mu)}
+ .mm-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,var(--pn));color:var(--ac);font-size:15px;font-weight:700}
+ .mobile-menu-group{margin:0;padding:6px 0 2px}
+ .mobile-menu-group+.mobile-menu-group{border-top:1px solid var(--bd)}
+ .mobile-menu-group h4{margin:8px 16px 2px;font-size:11px;letter-spacing:.06em}
+ .mobile-menu-grid{display:block}
+ .mobile-menu-item{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 16px;border:0;border-radius:0;background:transparent;color:var(--tx);font-size:15px;font-weight:500;text-align:left}
+ .mobile-menu-item:active{background:var(--bg)}
+ .mobile-menu-item .pms-ic{color:var(--mu)}
+ .mobile-menu-item .mm-label{flex:1;min-width:0}
+ .mobile-menu-item .mm-chev{width:16px;height:16px;min-width:16px;opacity:.5}
+ .mobile-menu-item.danger,.mobile-menu-item.danger .pms-ic{color:var(--m-bad)}
+ /* Ficha de reserva */
+ #dr{width:100vw!important;max-width:100vw;border-left:0;box-shadow:none;padding:0 var(--m-gut) calc(88px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-x:hidden;z-index:20}
+ #dr input,#dr select,#dr textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:42px}
+ #dr input[type=checkbox],#dr input[type=radio]{width:auto;min-height:0}
+ #dr label{min-width:0}
+ #dr .g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #dr .dr-top{position:sticky;top:0;z-index:6;flex-wrap:nowrap!important;margin:0 calc(-1*var(--m-gut));padding:8px 8px 8px var(--m-gut);background:var(--pn);border-bottom:1px solid var(--bd)}
+ #dr .dr-top .dr-uid{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #dr .dr-top>div{flex-wrap:nowrap!important;gap:4px!important}
+ #dr .dr-top>div>button{height:34px;min-height:0;padding:0 10px;border:1px solid var(--bd);border-radius:99px;background:var(--pn);color:var(--tx);font-size:12px;font-weight:600;white-space:nowrap}
+ #dr .dr-top .hue29-audit{font-size:0!important;width:34px;padding:0}
+ #dr .dr-top .hue29-audit::before{content:"◷";font-size:15px}
+ #dr .dr-top .dr-close{width:38px;height:38px;padding:0;border:0;font-size:18px}
+ #dr .dr-head{margin:16px 0 4px!important}
+ #dr .dr-head>b{font-size:22px!important;letter-spacing:-.01em}
+ #dr .dr-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:12px 0!important}
+ #dr .dr-actions .dr-main{height:46px;min-height:0;padding:0 10px;border-radius:12px;font-size:15px;font-weight:600}
+ #dr .dr-actions .dr-main.r{background:var(--pn);color:var(--m-bad);border:1px solid color-mix(in srgb,var(--m-bad) 35%,var(--bd))}
+ #dr .dr-actions .dr-sec{height:40px;min-height:0;padding:0 10px;margin:0!important;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #dr .dr-actions .dr-del{color:var(--m-bad);border-color:color-mix(in srgb,var(--m-bad) 30%,var(--bd))}
+ #dr .dr-actions .dr-save{position:fixed;z-index:21;left:var(--m-gut);right:var(--m-gut);bottom:calc(12px + env(safe-area-inset-bottom));height:50px;min-height:0;border-radius:14px;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(22,163,74,.3)}
+ #dr .sec{border:1px solid var(--bd);border-left:1px solid var(--bd);background:var(--pn);border-radius:14px;padding:14px;margin:0 0 12px}
+ #dr .sec .st{color:var(--tx);border:0;font-size:16px;font-weight:700;margin:0 0 12px;padding:0}
+ #dr .sec.c3:has(.p){padding:10px 12px;background:var(--bg);margin:12px 0 0!important}
+ #dr .sec.c3:has(.p) .mu{font-size:12px}
+ #dr .sec.c3:has(.p) button{height:34px;min-height:0;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600}
+ #dr .dg{gap:0;margin-top:8px}
+ #dr .tot{gap:1px!important;border-radius:12px;overflow:hidden}
+ /* Modales como hoja inferior */
+ #mo{padding:0!important;align-items:end!important;justify-items:stretch!important}
+ #mo:not(.individual-reservation):not(.admin-full):not(.stats-full):not(:has(.rm-shell,.faq-shell,#grupoManager))>div{width:100%!important;max-width:100%!important;min-width:0!important;max-height:92dvh!important;box-sizing:border-box;border-radius:18px 18px 0 0!important;padding:18px var(--m-gut) calc(18px + env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto}
+ #mo input,#mo select,#mo textarea{max-width:100%;min-width:0;box-sizing:border-box}
+ #mo textarea{width:100%}
+ #mo .sec{border:1px solid var(--bd);border-left:1px solid var(--bd);background:var(--pn);border-radius:14px;padding:14px}
+ #mo .sec .st{color:var(--tx);border:0;font-size:16px;font-weight:700;padding:0;margin:0 0 10px}
+ #mo:not(.individual-reservation):not(.admin-full):not(.stats-full)>div>div:last-child:has(>button+button){display:flex;flex-wrap:wrap;gap:8px}
+ #mo:not(.individual-reservation):not(.admin-full):not(.stats-full)>div>div:last-child:has(>button+button)>button{flex:1 1 auto;min-height:44px}
+ #mo h3{font-size:18px;letter-spacing:-.01em}
+ /* Login */
+ #login{max-width:none;margin:0;min-height:100dvh;box-sizing:border-box;border:0;border-radius:0;align-content:center;padding:32px 24px}
+ #login input{min-height:48px;font-size:16px}
+ #login button{min-height:48px;border-radius:12px;font-size:16px;font-weight:600}
+}
+@media(max-width:360px){:root{--m-lab:80px;--m-gut:12px}.m-bar{font-size:10px;padding:0 5px}.m-kpi b{font-size:18px}}
+[data-theme=dark] .m-bar.tentativa{color:#fbbf24}
+body:has(#app[style*="none"]) #mailBell{display:none!important}
+</style>
 </head><body>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.11.0</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.12.0</div></div>
 <div id="app" style="display:none">
-<header><b id="hu">PMS</b><div id="mobileHeaderTools"><button type="button" onclick="mover(-7)" aria-label="Semana anterior">‹</button><button type="button" onclick="mover(0)">Hoy</button><input id="mobileDate" type="date" aria-label="Fecha inicial de la vista móvil" onchange="mobileIrFecha(this.value)"><button type="button" class="mobile-menu-trigger" onclick="toggleMobileMenu()" aria-label="Abrir todos los menús">☰</button></div><button id="btnMoverAtras" onclick="mover(-15)" aria-label="Semana anterior">‹</button><button onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" onclick="mover(15)" aria-label="Semana siguiente">›</button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)"><div class="main-menu"><button class="p big" onclick="toggleMenu('mreservas')">＋ Reservas ▾</button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirNueva()">＋ Nueva Reserva</button><button onclick="cerrarMenus();abrirGestionGrupos()">Gestionar Grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()">Revisar Disponibilidad</button></div></div><button class="big" onclick="abrirBuscar()">Buscar</button><div class="main-menu"><button class="big" onclick="toggleMenu('mih')">In-House ▾</button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()">Catálogo</button><button onclick="cerrarMenus();abrirEst()">Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()">Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()">Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="big" onclick="toggleMenu('madmin')">Administración ▾</button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()">Panel Administrativo</button><button onclick="cerrarMenus();abrirReclamos()">Reclamos y Sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()">Estadísticas</button></div></div><div class="main-menu"><button class="big" onclick="toggleMenu('miperfil')">Mi perfil ▾</button><div id="miperfil" class="menu-drop"><button onclick="cerrarMenus();abrirMiPerfil()">Ver mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()">Restablecer contraseña</button><button onclick="cerrarMenus();abrirFAQ()">Ayuda</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema">☾</button><button onclick="salir()">Salir</button></header>
-<div class="mu" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span><span style="color:#2563eb">■</span> Confirmada · <span style="color:#16a34a">■</span> En casa · <span style="color:#6b7280">■</span> Check-out · <span style="color:#f59e0b">■</span> Tentativa · <span style="color:#4b5563">■</span> Bloqueo · <span style="color:#dc2626">■</span> Garantía pendiente &nbsp;|&nbsp; Limpieza (ayer y hoy): <span style="color:#16a34a">■</span> limpia · <span style="color:#2563eb">■</span> en proceso · <span style="color:#dc2626">■</span> sucia · <span style="color:#eab308">■</span> defectuosa</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.11.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
+<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><button id="btnMoverAtras" onclick="mover(-15)" aria-label="Semana anterior">‹</button><button onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" onclick="mover(15)" aria-label="Semana siguiente">›</button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)"><div class="main-menu"><button class="p big" onclick="toggleMenu('mreservas')">＋ Reservas ▾</button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirNueva()">＋ Nueva Reserva</button><button onclick="cerrarMenus();abrirGestionGrupos()">Gestionar Grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()">Revisar Disponibilidad</button></div></div><button class="big" onclick="abrirBuscar()">Buscar</button><div class="main-menu"><button class="big" onclick="toggleMenu('mih')">In-House ▾</button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()">Catálogo</button><button onclick="cerrarMenus();abrirEst()">Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()">Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()">Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="big" onclick="toggleMenu('madmin')">Administración ▾</button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()">Panel Administrativo</button><button onclick="cerrarMenus();abrirReclamos()">Reclamos y Sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()">Estadísticas</button></div></div><div class="main-menu"><button class="big" onclick="toggleMenu('miperfil')">Mi perfil ▾</button><div id="miperfil" class="menu-drop"><button onclick="cerrarMenus();abrirMiPerfil()">Ver mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()">Restablecer contraseña</button><button onclick="cerrarMenus();abrirFAQ()">Ayuda</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema">☾</button><button onclick="salir()">Salir</button></header>
+<div class="mu" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span><span style="color:#2563eb">■</span> Confirmada · <span style="color:#16a34a">■</span> En casa · <span style="color:#6b7280">■</span> Check-out · <span style="color:#f59e0b">■</span> Tentativa · <span style="color:#4b5563">■</span> Bloqueo · <span style="color:#dc2626">■</span> Garantía pendiente &nbsp;|&nbsp; Limpieza (ayer y hoy): <span style="color:#16a34a">■</span> limpia · <span style="color:#2563eb">■</span> en proceso · <span style="color:#dc2626">■</span> sucia · <span style="color:#eab308">■</span> defectuosa</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.12.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
-<div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" onclick="mobileIrInicio()"><span>▦</span><span>Grid</span></button><button type="button" onclick="mobileNuevaReserva()"><span>＋</span><span>Reserva</span></button><button type="button" onclick="mobileBuscar()"><span>⌕</span><span>Buscar</span></button><button type="button" onclick="toggleMobileMenu()"><span>☰</span><span>Menú</span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div><h3>MMassisT PMS</h3><div id="mobileMenuUser" class="mu"></div></div><button type="button" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú">✕</button></div><div id="mobileMenuContent"></div></section></div>
+<div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
 // ====== CONFIGURACIÓN: pega aquí tus datos (Supabase → Project Settings → API) ======
 const SB_URL='https://pnakzbuncxsgxmbtjwuf.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBuYWt6YnVuY3hzZ3htYnRqd3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3MzA3MTgsImV4cCI6MjEwNjMwNjcxOH0.ppQrMVI79xNEhHC1-llQ7hzq4JOwPHEJisEnRJ1nFZU';
@@ -1144,7 +1311,7 @@ function bxSection(c){return c.tipo==='privado_gerencia'?'Mensajes privados con 
 function bxPrivacy(c){return c?.tipo==='privado_gerencia'?'Privado: solo tú y Gerencia pueden leer esta conversación.':'Este chat es compartido únicamente con los usuarios autorizados para este canal.'}
 async function bxEliminarMensaje(id){const m=BX.messages.find(x=>x.id===id);if(!m||m.eliminado_en)return;if(!m.mio&&!mailPuedeJefes())return msg('Solo puedes eliminar tus propios mensajes.',1);if(!await pmsConfirm(m.mio?'¿Eliminar este mensaje? Se conservará el registro de auditoría.':'¿Eliminar el mensaje de otra persona? Se conservará el registro de auditoría.'))return;const {error}=await sb.rpc('buzon_eliminar_mensaje',{p_id:id});if(error)return msg(error.message,1);await bxCargarMensajes(BX.selected,true);await cargarBuzon();msg('Mensaje eliminado.');}
 async function bxLimpiarTodos(){if(!mailPuedeJefes())return msg('Solo Gerencia o SysAdmin puede limpiar todos los buzones.',1);if(!await pmsConfirm('¿Ocultar todos los mensajes de todos los buzones? No se borrarán del sistema ni de Auditoría.'))return;const {error}=await sb.rpc('buzon_limpiar_todos');if(error)return msg(error.message,1);BX.selected=null;BX.messages=[];await cargarBuzon();msg('Todos los buzones fueron limpiados.');}
-function actualizarBadge(n){const b=mailBadgeEl();if(!b)return;b.textContent=n>99?'99+':String(n);b.style.display=n?'block':'none'}
+function actualizarBadge(n){const t=n>99?'99+':String(n),m=document.getElementById('mobileNavBadge');if(m){m.textContent=t;m.style.display=n?'grid':'none'}const b=mailBadgeEl();if(!b)return;b.textContent=t;b.style.display=n?'block':'none'}
 async function cargarBuzon(){
  if(!S.perfil)return;
  const {data,error}=await sb.rpc('buzon_conversaciones_listar');
@@ -1473,96 +1640,141 @@ function mobileIrFecha(v){
 function mobileIrInicio(){window.scrollTo({top:0,behavior:'smooth'});const g=$('#gw');if(g)g.scrollTop=0}
 function mobileNuevaReserva(){cerrarMenus();toggleMobileMenu(false);abrirNueva()}
 function mobileBuscar(){cerrarMenus();toggleMobileMenu(false);abrirBuscar()}
-function mobileMenuItem(icon,label,action,extra){return '<button type="button" class="mobile-menu-item '+(extra||'')+'" onclick="mobileMenuAction(\''+action+'\')"><span>'+icon+'</span><b>'+label+'</b></button>'}
+// ===== PMS v3.12 · interfaz móvil (iconos, menú y calendario por filas) =====
+const PMS_ICONS={
+ calendar:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ calendarCheck:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+ car:'<path d="M19 17h2v-4l-2-5H5l-2 5v4h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/>',
+ bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 17h20"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ group:'<rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4M17 13V9a2 2 0 0 0-2-2h-4"/>',
+ sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+ user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ left:'<path d="m15 18-6-6 6-6"/>',
+ right:'<path d="m9 18 6-6-6-6"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ sparkle:'<path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/>'
+};
+// La clase button-lucide-icon evita que el inyector de Lucide agregue un segundo icono al mismo botón.
+function pmsIcon(n,cls){return '<svg class="button-lucide-icon pms-ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(PMS_ICONS[n]||'')+'</svg>'}
+document.querySelectorAll('[data-ic]').forEach(el=>{el.outerHTML=pmsIcon(el.dataset.ic)});
+const MOBILE_ESTADOS={confirmada:'Confirmada',en_casa:'En casa',check_out:'Check-out',tentativa:'Tentativa',bloqueado:'Bloqueo'};
+function mobileMenuItem(icon,label,action,extra){return '<button type="button" class="mobile-menu-item '+(extra||'')+'" onclick="mobileMenuAction(\''+action+'\')">'+pmsIcon(icon)+'<span class="mm-label">'+label+'</span>'+(extra==='danger'?'':pmsIcon('right','mm-chev'))+'</button>'}
 function mobileMenuGroup(title,items){return '<section class="mobile-menu-group"><h4>'+title+'</h4><div class="mobile-menu-grid">'+items.join('')+'</div></section>'}
 function renderMobileMenu(){
  const c=$('#mobileMenuContent');if(!c)return;const p=S.perfil||{},a=[];
- a.push(mobileMenuGroup('Reservas',[mobileMenuItem('＋','Nueva reserva','nueva'),mobileMenuItem('✓','Revisar disponibilidad','disponibilidad'),mobileMenuItem('⌕','Buscar reserva','buscar')]));
- a.push(mobileMenuGroup('In-House',[mobileMenuItem('','Catálogo','catalogo'),mobileMenuItem('','Estacionamiento','estacionamiento'),mobileMenuItem('','Hospedados','hospedados'),mobileMenuItem('','Huéspedes','huespedes')]));
- if(esGerenciaPlus(p.rol))a.push(mobileMenuGroup('Administración',[mobileMenuItem('','Panel Administrativo','administracion'),mobileMenuItem('','Reclamos y sugerencias','reclamos'),mobileMenuItem('','Estadísticas','estadisticas')]));
- a.push(mobileMenuGroup('Mi cuenta y aplicación',[mobileMenuItem('','Mi perfil','perfil'),mobileMenuItem('','Restablecer contraseña','clave'),mobileMenuItem('','Cambiar tema','tema'),mobileMenuItem('','Cerrar sesión','salir','danger')]));
- c.innerHTML=a.join('');const u=$('#mobileMenuUser');if(u)u.textContent=(p.nombre_completo||'')+' · '+(p.rol||'')
+ a.push(mobileMenuGroup('Reservas',[mobileMenuItem('plus','Nueva reserva','nueva'),mobileMenuItem('calendarCheck','Revisar disponibilidad','disponibilidad'),mobileMenuItem('search','Buscar reserva','buscar'),mobileMenuItem('group','Gestionar grupos','grupos')]));
+ a.push(mobileMenuGroup('In-House',[mobileMenuItem('grid','Catálogo','catalogo'),mobileMenuItem('car','Estacionamiento','estacionamiento'),mobileMenuItem('bed','Hospedados','hospedados'),mobileMenuItem('users','Huéspedes','huespedes')]));
+ if(esGerenciaPlus(p.rol))a.push(mobileMenuGroup('Administración',[mobileMenuItem('sliders','Panel administrativo','administracion'),mobileMenuItem('message','Reclamos y sugerencias','reclamos'),mobileMenuItem('chart','Estadísticas','estadisticas')]));
+ a.push(mobileMenuGroup('Cuenta',[mobileMenuItem('user','Mi perfil','perfil'),mobileMenuItem('lock','Cambiar contraseña','clave'),mobileMenuItem('moon','Cambiar tema','tema'),mobileMenuItem('help','Ayuda','ayuda'),mobileMenuItem('logout','Cerrar sesión','salir','danger')]));
+ c.innerHTML=a.join('');
+ const nombre=p.nombre_completo||'',ini=nombre.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+ const av=$('#mobileMenuAvatar');if(av)av.textContent=ini||'·';
+ const nm=$('#mobileMenuName');if(nm)nm.textContent=nombre;
+ const u=$('#mobileMenuUser');if(u)u.textContent=nombreRol(p.rol)
 }
 function toggleMobileMenu(force){
  const m=$('#mobileMenuSheet');if(!m)return;const open=typeof force==='boolean'?force:!m.classList.contains('open');if(open)renderMobileMenu();m.classList.toggle('open',open);m.setAttribute('aria-hidden',String(!open));if(open){const b=m.querySelector('button');if(b)b.focus()}
 }
 function mobileMenuAction(action){
  toggleMobileMenu(false);cerrarMenus();
- const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),salir:()=>salir()};
+ const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
  if(actions[action])actions[action]()
 }
 function mobileCambiarEdificio(id){
  S.mobileEdificioFiltro=id||'';
  dibujarMovil();
 }
+function mobileToggleUnidad(id){S.mobileOpenUnit=S.mobileOpenUnit===id?'':id;dibujarMovil()}
+function mobileAbrirFecha(){const d=$('#mobileDate');if(!d)return;try{if(typeof d.showPicker==='function'){d.showPicker();return}}catch(e){}d.focus();d.click()}
 function mobileEstadoDisponibilidad(unidad,fecha){
  const coincidencias=S.res.filter(r=>r.unidad_id===unidad.id&&r.fecha_entrada<=fecha&&r.fecha_salida>fecha);
  if(coincidencias.some(r=>r.estado==='bloqueado'))return 'bloqueada';
  if(coincidencias.length)return 'ocupada';
  return 'libre';
 }
+function mobileFecha(f,o){return new Date(f+'T00:00:00Z').toLocaleDateString('es-CL',Object.assign({timeZone:'UTC'},o)).replace('.','')}
+function mobileIniciales(n){return String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'·'}
 function dibujarMovil(){
- const inicio=S.vista||hoyStr(),fin=addD(inicio,7),dt0=new Date(inicio+'T00:00:00Z');
- const scrollAnterior=$('#gw')?.querySelector('.mobile-days')?.scrollLeft;
- if(Number.isFinite(scrollAnterior)&&!MOBILE_PRESERVE_NEXT)MOBILE_DAY_SCROLL=scrollAnterior;
- if(MOBILE_PRESERVE_NEXT)MOBILE_PRESERVE_NEXT=false;
- const rango=dt0.toLocaleDateString('es-CL',{day:'2-digit',month:'short',timeZone:'UTC'})+' – '+new Date(addD(inicio,6)+'T00:00:00Z').toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+ const inicio=S.vista||hoyStr(),fin=addD(inicio,7),hoy=hoyStr(),ultimo=addD(inicio,6);
+ const lbl=$('#mobileRangeLabel');
+ if(lbl){
+  const mismoMes=inicio.slice(0,7)===ultimo.slice(0,7);
+  lbl.innerHTML=(+inicio.slice(8))+(mismoMes?'':' '+mobileFecha(inicio,{month:'short'}))+' – '+(+ultimo.slice(8))+' '+mobileFecha(ultimo,{month:'short'})+' <small>'+ultimo.slice(0,4)+'</small>';
+ }
  const edificios=(S.edificiosPermitidos||[]).filter(e=>S.unidades.some(u=>u.edificio_id===e.id)).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)||a.nombre.localeCompare(b.nombre,'es'));
  if(S.mobileEdificioFiltro&&!edificios.some(e=>e.id===S.mobileEdificioFiltro))S.mobileEdificioFiltro='';
  const unidadesTodas=S.unidades.slice().sort((a,b)=>((a.edificios?.orden||0)-(b.edificios?.orden||0))||((a.orden||0)-(b.orden||0))||String(a.codigo||'').localeCompare(String(b.codigo||''),'es',{numeric:true}));
  const unidades=S.mobileEdificioFiltro?unidadesTodas.filter(u=>u.edificio_id===S.mobileEdificioFiltro):unidadesTodas;
- const diasNavegacion=[];
- for(let i=0;i<ND;i++){
-  const fecha=addD(S.ini,i),dt=new Date(fecha+'T00:00:00Z');
-  let libres=0,noLibres=0;
-  for(const u of unidades){if(mobileEstadoDisponibilidad(u,fecha)==='libre')libres++;else noLibres++}
-  diasNavegacion.push({fecha,dt,libres,noLibres});
- }
- const diaDatos=[];
+ const ids=new Set(unidades.map(u=>u.id));
+ const dias=[];
  for(let i=0;i<7;i++){
-  const fecha=addD(inicio,i),dt=new Date(fecha+'T00:00:00Z');
-  diaDatos.push({fecha,dt});
+  const fecha=addD(inicio,i),dt=new Date(fecha+'T00:00:00Z');let libres=0;
+  for(const u of unidades)if(mobileEstadoDisponibilidad(u,fecha)==='libre')libres++;
+  dias.push({fecha,dt,libres,finde:dt.getUTCDay()===0||dt.getUTCDay()===6});
  }
- let h='<section class="mobile-range"><div class="mobile-range-head"><strong>Disponibilidad por día y unidad</strong><span>'+rango+'</span></div><div class="mobile-filter-row"><label for="mobileBuildingFilter">Edificio</label><select id="mobileBuildingFilter" onchange="mobileCambiarEdificio(this.value)"><option value="">Todos los edificios</option>'+edificios.map(e=>'<option value="'+esc(e.id)+'"'+(e.id===S.mobileEdificioFiltro?' selected':'')+'>'+esc(e.nombre)+'</option>').join('')+'</select></div><div class="mobile-days" aria-label="Selector horizontal de días">';
- for(const x of diasNavegacion){
-  const dow=x.dt.toLocaleDateString('es-CL',{weekday:'short',timeZone:'UTC'}).replace('.',''),mes=x.dt.toLocaleDateString('es-CL',{month:'short',timeZone:'UTC'}).replace('.','');
-  h+='<button type="button" class="mobile-day '+(x.fecha===inicio?'active':'')+'" onclick="mobileIrFecha(\''+x.fecha+'\')" aria-label="Ver desde '+x.fecha+'"><small>'+dow+'</small><b>'+x.dt.getUTCDate()+' '+mes+'</b><span class="mobile-day-count">'+x.libres+' libres · '+x.noLibres+' no libres</span></button>';
+ // Resumen del primer día visible
+ const resDia=S.res.filter(r=>ids.has(r.unidad_id)&&r.estado!=='bloqueado');
+ const llegadas=resDia.filter(r=>r.fecha_entrada===inicio).length,salidas=resDia.filter(r=>r.fecha_salida===inicio).length;
+ const sucias=unidades.filter(u=>(S.lim[u.id]?.estado||'sucia')==='sucia').length;
+ const diaTxt=inicio===hoy?'Hoy':mobileFecha(inicio,{weekday:'long',day:'numeric',month:'short'});
+ let h='<section class="m-top">';
+ if(edificios.length>1){
+  h+='<div class="m-chips" role="tablist" aria-label="Filtrar por edificio"><button type="button" role="tab" class="m-chip'+(!S.mobileEdificioFiltro?' active':'')+'" onclick="mobileCambiarEdificio(\'\')">Todos</button>';
+  for(const e of edificios)h+='<button type="button" role="tab" class="m-chip'+(e.id===S.mobileEdificioFiltro?' active':'')+'" onclick="mobileCambiarEdificio(\''+esc(e.id)+'\')">'+esc(e.nombre)+'</button>';
+  h+='</div>';
  }
- h+='</div></section><section class="mobile-unit-list">';
- if(!unidades.length)h+='<div class="mobile-no-units">'+(S.mobileEdificioFiltro?'No hay unidades activas en este edificio para tu perfil.':'No hay unidades disponibles para tu perfil.')+'</div>';
+ h+='<div class="m-kpi-title">'+esc(diaTxt.charAt(0).toUpperCase()+diaTxt.slice(1))+'</div><div class="m-kpis">'
+  +'<div class="m-kpi"><b>'+dias[0].libres+'<small>/'+unidades.length+'</small></b><span>Libres</span></div>'
+  +'<div class="m-kpi"><b>'+llegadas+'</b><span>Llegadas</span></div>'
+  +'<div class="m-kpi"><b>'+salidas+'</b><span>Salidas</span></div>'
+  +'<div class="m-kpi'+(sucias?' warn':'')+'"><b>'+sucias+'</b><span>Por limpiar</span></div></div>'
+  +'<div class="m-legend"><span><i class="confirmada"></i>Confirmada</span><span><i class="en_casa"></i>En casa</span><span><i class="tentativa"></i>Tentativa</span><span><i class="check_out"></i>Check-out</span><span><i class="bloqueado"></i>Bloqueo</span></div>'
+  +'</section><section class="m-grid" aria-label="Calendario de unidades">';
+ h+='<div class="m-row m-head"><div class="m-lab">Unidad</div>';
+ dias.forEach((x,i)=>{h+='<div class="m-dh'+(x.fecha===hoy?' m-today':'')+(x.finde?' m-we':'')+'" style="grid-column:'+(i+2)+'"><small>'+mobileFecha(x.fecha,{weekday:'short'}).slice(0,3)+'</small><b>'+x.dt.getUTCDate()+'</b><span title="Unidades libres">'+x.libres+'</span></div>'});
+ h+='</div>';
+ if(!unidades.length)h+='<div class="m-empty">'+(S.mobileEdificioFiltro?'No hay unidades activas en este edificio para tu perfil.':'No hay unidades disponibles para tu perfil.')+'</div>';
+ let edActual=null;
  for(const u of unidades){
-  const l=S.lim[u.id],lm=l&&LIM[l.estado],cleanClass=l?.estado||'sucia',cleanLabel=lm?lm[0]+' '+lm[3]:'Sin estado';
+  if(!S.mobileEdificioFiltro&&edificios.length>1&&u.edificio_id!==edActual){edActual=u.edificio_id;h+='<div class="m-group">'+esc(u.edificios?.nombre||'')+'<span>'+unidades.filter(x=>x.edificio_id===u.edificio_id).length+' unidades</span></div>'}
+  const l=S.lim[u.id],est=l?.estado||'sucia',lm=LIM[est],cleanLabel=lm?lm[3]:'Sin estado',abierta=S.mobileOpenUnit===u.id;
   const rr=S.res.filter(r=>r.unidad_id===u.id&&r.fecha_entrada<fin&&r.fecha_salida>inicio).sort((a,b)=>a.fecha_entrada.localeCompare(b.fecha_entrada));
-  h+='<article class="mobile-unit-card"><div class="mobile-unit-head"><div class="mobile-unit-main"><div class="mobile-unit-name">'+esc(u.codigo)+' · '+esc(u.edificios?.nombre||'')+'</div><div class="mobile-unit-sub">'+esc(u.tipos_unidad?.nombre||'Sin categoría')+'</div></div><button type="button" class="mobile-clean-state '+cleanClass+'" onclick="abrirLimp(\''+u.id+'\')" title="Ver estado de limpieza">'+cleanLabel+'</button></div>';
-  h+='<div class="mobile-unit-actions"><button type="button" class="p" onclick="abrirNueva({unidad:\''+u.id+'\',entrada:\''+inicio+'\',salida:\''+addD(inicio,1)+'\'})">＋ Reserva</button><button type="button" onclick="abrirNueva({unidad:\''+u.id+'\',entrada:\''+inicio+'\',salida:\''+addD(inicio,1)+'\',bloqueo:1})">Bloqueo</button></div><div class="mobile-availability-title">Disponibilidad de esta unidad</div><div class="mobile-availability">';
-  for(const x of diaDatos){
-   const estado=mobileEstadoDisponibilidad(u,x.fecha),texto=estado==='libre'?'Libre':estado==='bloqueada'?'Bloqueada':'Ocupada',dow=x.dt.toLocaleDateString('es-CL',{weekday:'short',timeZone:'UTC'}).replace('.','');
-   h+='<div class="mobile-av-day '+estado+'" title="'+x.fecha+': '+texto+'"><small>'+dow+'</small><b>'+x.dt.getUTCDate()+'</b><span class="mobile-av-state">'+texto+'</span></div>';
-  }
-  h+='</div><div class="mobile-res-list">';
-  if(!rr.length)h+='<div class="mobile-empty">Sin reservas en este período</div>';
+  h+='<div class="m-unit'+(abierta?' open':'')+'"><div class="m-row"><button type="button" class="m-lab" onclick="mobileToggleUnidad(\''+u.id+'\')" aria-expanded="'+abierta+'"><span class="m-code"><i class="m-dot '+esc(est)+'" title="Limpieza: '+esc(cleanLabel)+'"></i><span>'+esc(u.codigo)+'</span></span><small>'+esc(u.tipos_unidad?.nombre||'Sin categoría')+'</small></button>';
+  dias.forEach((x,i)=>{h+='<button type="button" class="m-cell'+(x.finde?' m-we':'')+(x.fecha===hoy?' m-today':'')+'" style="grid-column:'+(i+2)+'" aria-label="Reservar '+esc(u.codigo)+' el '+x.fecha+'" onclick="abrirNueva({unidad:\''+u.id+'\',entrada:\''+x.fecha+'\',salida:\''+addD(x.fecha,1)+'\'})"></button>'});
   for(const r of rr){
-   const bloqueo=r.estado==='bloqueado',saldo=S.saldo?.[r.id]||{total:0,pagado:0},debe=Math.max(0,(+saldo.total||0)-(+saldo.pagado||0)),nombre=bloqueo?(r.observaciones||'Bloqueo'):(r.huesped_nombre_copia||'Huésped'),estado=String(r.estado||'').replace(/_/g,' '),f1=new Date(r.fecha_entrada+'T00:00:00Z').toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',timeZone:'UTC'}),f2=new Date(r.fecha_salida+'T00:00:00Z').toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',timeZone:'UTC'});
-   h+='<button type="button" class="mobile-reservation '+esc(r.estado)+(r.estado==='en_casa'&&debe>0?' saldo-pendiente':'')+'" onclick="abrirDr(\''+r.id+'\')"><div class="mobile-res-top"><span class="mobile-res-name">'+(r.usa_estacionamiento?' ':'')+esc(nombre)+'</span><span class="mobile-res-status">'+esc(estado)+'</span></div><div class="mobile-res-meta">'+f1+' → '+f2+' · '+Math.max(0,diff(r.fecha_entrada,r.fecha_salida))+' noche(s)'+(r.canal?' · '+esc(r.canal):'')+'</div>'+(bloqueo?'':'<div class="mobile-res-money">Saldo: '+clp(debe)+' · Total: '+clp(saldo.total)+'</div>')+'</button>'
+   const s=Math.max(0,diff(inicio,r.fecha_entrada)),e=Math.min(7,diff(inicio,r.fecha_salida)),bloqueo=r.estado==='bloqueado';
+   const saldo=S.saldo?.[r.id]||{total:0,pagado:0},debe=Math.max(0,(+saldo.total||0)-(+saldo.pagado||0));
+   const nombre=bloqueo?'Bloqueo':(r.huesped_nombre_copia||'Huésped'),txt=e-s<2?mobileIniciales(nombre):nombre;
+   h+='<button type="button" class="m-bar '+esc(r.estado)+(r.fecha_entrada<inicio?' cont-l':'')+(r.fecha_salida>fin?' cont-r':'')+(r.estado==='en_casa'&&debe>0?' debe':'')+'" style="grid-column:'+(s+2)+' / '+(e+2)+'" onclick="abrirDr(\''+r.id+'\')" title="'+esc(nombre)+'"><span>'+esc(txt)+'</span></button>';
   }
-  h+='</div></article>'
+  h+='</div>';
+  if(abierta){
+   h+='<div class="m-detail"><div class="m-detail-actions"><button type="button" class="p" onclick="abrirNueva({unidad:\''+u.id+'\',entrada:\''+inicio+'\',salida:\''+addD(inicio,1)+'\'})">'+pmsIcon('plus')+'Reservar</button><button type="button" onclick="abrirNueva({unidad:\''+u.id+'\',entrada:\''+inicio+'\',salida:\''+addD(inicio,1)+'\',bloqueo:1})">'+pmsIcon('lock')+'Bloquear</button><button type="button" class="m-clean '+esc(est)+'" onclick="abrirLimp(\''+u.id+'\')">'+pmsIcon('sparkle')+esc(cleanLabel)+'</button></div>';
+   if(!rr.length)h+='<div class="m-empty">Sin reservas esta semana</div>';
+   for(const r of rr){
+    const bloqueo=r.estado==='bloqueado',saldo=S.saldo?.[r.id]||{total:0,pagado:0},debe=Math.max(0,(+saldo.total||0)-(+saldo.pagado||0)),nombre=bloqueo?(r.observaciones||'Bloqueo'):(r.huesped_nombre_copia||'Huésped'),n=Math.max(0,diff(r.fecha_entrada,r.fecha_salida));
+    const f1=mobileFecha(r.fecha_entrada,{day:'numeric',month:'short'}),f2=mobileFecha(r.fecha_salida,{day:'numeric',month:'short'});
+    h+='<button type="button" class="m-res '+esc(r.estado)+'" onclick="abrirDr(\''+r.id+'\')"><i class="m-res-mark"></i><span class="m-res-main"><b>'+esc(nombre)+'</b><small>'+f1+' → '+f2+' · '+n+(n===1?' noche':' noches')+(r.canal?' · '+esc(r.canal):'')+(r.usa_estacionamiento?' · Estac.':'')+'</small></span><span class="m-res-side"><span class="m-badge '+esc(r.estado)+'">'+esc(MOBILE_ESTADOS[r.estado]||String(r.estado||'').replace(/_/g,' '))+'</span>'+(bloqueo?'':debe>0?'<small class="m-debe">Debe '+clp(debe)+'</small>':(+saldo.total?'<small class="m-ok">Pagado</small>':''))+'</span></button>';
+   }
+   h+='</div>';
+  }
+  h+='</div>';
  }
- h+='</section>';const g=$('#gw');if(g)g.innerHTML=h;const d=$('#mobileDate');if(d)d.value=inicio;
- const strip=g?.querySelector('.mobile-days');
- if(strip){
-  if(MOBILE_DAY_SCROLL===null||!Number.isFinite(MOBILE_DAY_SCROLL))MOBILE_DAY_SCROLL=Math.max(0,(diff(S.ini,inicio)-3)*79);
-  strip.scrollLeft=MOBILE_DAY_SCROLL;
-  strip.addEventListener('scroll',()=>{
-   MOBILE_DAY_SCROLL=strip.scrollLeft;
-   clearTimeout(MOBILE_EDGE_TIMER);
-   MOBILE_EDGE_TIMER=setTimeout(()=>{
-    if(MOBILE_EDGE_LOADING||!strip.isConnected)return;
-    const max=Math.max(0,strip.scrollWidth-strip.clientWidth);
-    if(strip.scrollLeft<80)mobileAmpliarVentana(-1);
-    else if(max-strip.scrollLeft<160)mobileAmpliarVentana(1);
-   },100);
-  },{passive:true});
- }
+ h+='</section>';
+ const g=$('#gw');if(g)g.innerHTML=h;const d=$('#mobileDate');if(d)d.value=inicio;
 }
 async function mobileAmpliarVentana(dir){
  if(MOBILE_EDGE_LOADING||!esVistaMovil()||!S.perfil||rolNormalizado(S.perfil.rol)==='limpieza')return;
@@ -2181,7 +2393,7 @@ async function abrirDr(id){
  const u=S.unidades.find(x=>x.id===r.unidad_id);
  if(!u||!puedeVerEdificio(u.edificio_id)){msg('No tienes permiso para ver este edificio',1);return cerrarDr()}
  S.cur=r;const uidReservaPromise=obtenerUidReservaReal(r);const D=$('#dr');D.style.display='block';
- const topConUid=uid=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>${esc(uid)} · ${esc(u.edificios.nombre)} ${esc(u.codigo)}</b><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">${AUDR.includes(S.perfil?.rol)?'<button class="hue29-audit" onclick="audHistReservaActual()">◷ Ver historial de auditoría</button>':''}<button type="button" onclick="abrirModalPoliticasLink(S.cur.id)">Políticas y firma</button><button onclick="cerrarDr()">✕</button></div></div>`;
+ const topConUid=uid=>`<div class="dr-top" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b class="dr-uid">${esc(uid)} · ${esc(u.edificios.nombre)} ${esc(u.codigo)}</b><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">${AUDR.includes(S.perfil?.rol)?'<button class="hue29-audit" onclick="audHistReservaActual()">◷ Ver historial de auditoría</button>':''}<button type="button" onclick="abrirModalPoliticasLink(S.cur.id)">Políticas y firma</button><button class="dr-close" onclick="cerrarDr()" aria-label="Cerrar">✕</button></div></div>`;
  if(r.estado==='bloqueado'){
   const uidReservaReal=await uidReservaPromise;r.uid_reserva=uidReservaReal;
   D.innerHTML=topConUid(uidReservaReal)+`<p> ${esc(r.observaciones)}</p><p>${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)}</p><button class="r" onclick="accion('del')">Quitar bloqueo</button>`;
@@ -2200,17 +2412,17 @@ async function abrirDr(id){
    const [gr,mi]=await Promise.all([sb.from('reserva_grupos').select('nombre,estado').eq('id',gm.grupo_id).maybeSingle(),sb.from('reserva_grupo_miembros').select('reserva_id,orden').eq('grupo_id',gm.grupo_id).order('orden')]);
    const ids=(mi.data||[]).map(x=>x.reserva_id);
    const {data:rrg}=ids.length?await sb.from('reservas').select('id,uid_reserva,unidad_id,fecha_entrada,fecha_salida,huesped_nombre_copia').in('id',ids):{data:[]};
-   grupoHtml='<div class="sec c3" style="margin:8px 0"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>▦ Grupo: '+esc(gr.data?.nombre||'Reserva grupal')+'</b> · '+(mi.data||[]).length+' reservas vinculadas'+(gr.data?.estado?' · '+esc(gr.data.estado):'')+'</div><button class="p" type="button" onclick="abrirGestionGrupoDesdeReserva(\''+gm.grupo_id+'\')"> Revisar grupo</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">'+(rrg||[]).map(x=>{const uu=S.unidades.find(z=>z.id===x.unidad_id);return '<button '+(x.id===id?'disabled':'')+' onclick="abrirDr(\''+x.id+'\')">'+esc(uu?.edificios?.nombre||'Edificio')+' · '+esc(uu?.codigo||'Unidad')+' · '+esc(x.huesped_nombre_copia||'Huésped')+' · '+esc(fmtFechaDia(x.fecha_entrada))+' → '+esc(fmtFechaDia(x.fecha_salida))+'</button>'}).join('')+'</div></div>';
+   grupoHtml='<div class="sec c3" style="margin:8px 0"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>Grupo: '+esc(gr.data?.nombre||'Reserva grupal')+'</b> · '+(mi.data||[]).length+' reservas vinculadas'+(gr.data?.estado?' · '+esc(gr.data.estado):'')+'</div><button class="p" type="button" onclick="abrirGestionGrupoDesdeReserva(\''+gm.grupo_id+'\')"> Revisar grupo</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">'+(rrg||[]).map(x=>{const uu=S.unidades.find(z=>z.id===x.unidad_id);return '<button '+(x.id===id?'disabled':'')+' onclick="abrirDr(\''+x.id+'\')">'+esc(uu?.edificios?.nombre||'Edificio')+' · '+esc(uu?.codigo||'Unidad')+' · '+esc(x.huesped_nombre_copia||'Huésped')+' · '+esc(fmtFechaDia(x.fecha_entrada))+' → '+esc(fmtFechaDia(x.fecha_salida))+'</button>'}).join('')+'</div></div>';
   }else{
-   grupoHtml='<div class="sec c3" style="margin:8px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>▦ Esta reserva no pertenece a un grupo</b><div class="mu" style="margin-top:3px">Puedes vincularla a un grupo activo o crear uno nuevo.</div></div><button class="p" type="button" onclick="abrirAgregarReservaGrupo()">＋ Agregar a grupo</button></div>';
+   grupoHtml='<div class="sec c3" style="margin:8px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>Sin grupo</b><div class="mu" style="margin-top:3px">Puedes vincularla a un grupo activo o crear uno nuevo.</div></div><button class="p" type="button" onclick="abrirAgregarReservaGrupo()">＋ Agregar a grupo</button></div>';
   }
   const G=g.data||{},sa=s.data||{},pmL=pmRows||[],parkDates=fechasParkingReserva(r,pd.data||[]);r._parkingDates=parkDates.slice();const dead=['cancelada','no_show'].includes(r.estado),cgs=c.data||[],esCar=x=>['cancelacion','no_show'].includes(x.tipo),cargoCan=cgs.filter(esCar).reduce((a,x)=>a+(+x.total||0),0),totOrig=(r.noches||0)*(r.tarifa_noche||0)+cgs.filter(x=>!esCar(x)).reduce((a,x)=>a+(+x.total||0),0),pagado=dead?(p.data||[]).reduce((a,x)=>a+(+x.monto_clp||0),0):(sa.total_pagado||0),total=dead?totOrig:(sa.total_a_pagar||0),pend=dead?Math.max(0,cargoCan-pagado):Math.max(0,total-pagado);
  const faltaCargoParking=!!r.usa_estacionamiento&&!cgs.some(x=>x.tipo==='estacionamiento');
   const nsOK=r.fecha_entrada<=hoyStr(),B=({confirmada:[['in','Check-in','p'],['ns','No-show',''],['can','Cancelar','r']],tentativa:[['conf','Confirmar','p'],['ns','No-show',''],['can','Cancelar','r']],en_casa:[['out','Check-out','p']]}[r.estado]||[]).filter(b=>b[0]!=='ns'||nsOK),
  gv=gq.data,aviso=antec(hq.data||[]),
  cobro=dead?`<div class="al ${pend?'r':''}">${r.estado==='cancelada'?'Reserva cancelada':'No-show'}${r.motivo_cancelacion?': '+esc(r.motivo_cancelacion):''}${r.no_show_nota?': '+esc(r.no_show_nota):''}${pend?` · cargo pendiente de cobro <b>${clp(pend)}</b> (conviene cobrarlo, pero no es obligatorio)`:''}</div>`:'';
- D.innerHTML=topConUid(uidReservaReal)+grupoHtml+`<div style="margin:10px 0 4px"><b style="font-size:20px">${esc(r.huesped_nombre_copia)}</b> <span class="tp" style="display:inline">${esc(G.uid_huesped||'')}</span><br><span class="mu">${r.estado.replace('_',' ')} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)} · ${r.noches} noches${r.entrada_real?' · entró '+fmtFechaHoraSantiago(r.entrada_real):''}${r.salida_real?' · salió '+fmtFechaHoraSantiago(r.salida_real):''}</span></div>${r.observaciones?`<div class="al" style="font-size:13px;padding:10px 12px;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere"> <b>Observaciones de la reserva:</b> ${esc(r.observaciones)}</div>`:''}
- <div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<button onclick="abrirExtensionEstadia()"> Extender estadía</button><button onclick="editarObservacionesReserva()">Observaciones</button><button onclick="notaNueva()">＋ Nota al huésped</button><button onclick="abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button onclick="abrirCambioUnidad()">⇄ Cambiar unidad</button>':''}${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big" style="background:#16a34a;border-color:#16a34a" onclick="guardarCambiosReservaDetalle()">Guardar Cambios</button>':''}${esAdminPlus(S.perfil?.rol)?'<button class="r" style="margin-left:auto" onclick="abrirBorrar()">Borrar</button>':''}</div>
+ D.innerHTML=topConUid(uidReservaReal)+grupoHtml+`<div class="dr-head" style="margin:10px 0 4px"><b style="font-size:20px">${esc(r.huesped_nombre_copia)}</b> <span class="tp" style="display:inline">${esc(G.uid_huesped||'')}</span><br><span class="mu">${r.estado.replace('_',' ')} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)} · ${r.noches} noches${r.entrada_real?' · entró '+fmtFechaHoraSantiago(r.entrada_real):''}${r.salida_real?' · salió '+fmtFechaHoraSantiago(r.salida_real):''}</span></div>${r.observaciones?`<div class="al" style="font-size:13px;padding:10px 12px;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere"> <b>Observaciones de la reserva:</b> ${esc(r.observaciones)}</div>`:''}
+ <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<button class="dr-sec" onclick="abrirExtensionEstadia()"> Extender estadía</button><button class="dr-sec" onclick="editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="notaNueva()">＋ Nota al huésped</button><button class="dr-sec" onclick="abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="abrirCambioUnidad()">⇄ Cambiar unidad</button>':''}${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" style="background:#16a34a;border-color:#16a34a" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}${esAdminPlus(S.perfil?.rol)?'<button class="r dr-sec dr-del" style="margin-left:auto" onclick="abrirBorrar()">Borrar</button>':''}</div>
  ${aviso}${cobro}${(n.data||[]).map(x=>`<div class="al ${x.gravedad>1?'r':''}"> ${esc(x.nota)} <span class="mu">${fmtFechaSantiago(x.creado_en)}</span></div>`).join('')}
  <div class="dg"><div>
  <div class="sec c1"><h4 class="st"> Huésped</h4>${u.edificios.requiere_documento?'':'<p class="mu" style="margin-top:0">Acceso remoto: documento no requerido</p>'}<div class="g2">${F('gname','Nombre completo',G.nombre_completo||r.huesped_nombre_copia)}${SEL('gd','Tipo doc.',['','rut','pasaporte','dni','otro'],G.tipo_documento||'')}${F('gn','N° documento',G.numero_documento)}${F('gt','Teléfono',G.telefono)}${F('gna','Nacionalidad',G.nacionalidad)}${F('gc','Ciudad',G.ciudad_origen)}</div></div>
@@ -4630,7 +4842,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.11.0';
+const VERSION_ACTUAL='3.12.0';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
@@ -4872,7 +5084,7 @@ const FAQ_PMS = [
  {cat:'Reservas y disponibilidad',icon:'',items:[
   ['¿Cómo creo una reserva individual o grupal?','Desde «＋ Reservas» elige «Nueva Reserva» para una estadía individual o «Gestionar Grupos» para crear reservas vinculadas bajo un mismo nombre. En el flujo grupal puedes ingresar datos comunes, añadir unidades y duplicar una reserva para crear otras más rápido. Revisa siempre los datos individuales antes de guardar cada una.'],
   ['¿Qué debo revisar antes de guardar una reserva?','Confirma nombre y datos del huésped, edificio y unidad, fechas y horas, tarifa, cantidad de personas, canal, estacionamiento y observaciones. Verifica que la unidad esté disponible durante toda la estadía y que el precio corresponda al acuerdo con el huésped.'],
-  ['¿Puedo modificar una reserva después de crearla?','Sí, según tu rol y el estado de la reserva. Abre la ficha, cambia los campos autorizados y pulsa «Guardar Cambios». Luego vuelve a comprobar las fechas, la tarifa y los demás datos importantes.'],
+  ['¿Puedo modificar una reserva después de crearla?','Sí, según tu rol y el estado de la reserva. Abre la ficha, cambia los campos autorizados y pulsa «Guardar cambios». Luego vuelve a comprobar las fechas, la tarifa y los demás datos importantes.'],
   ['¿Cómo extiendo una estadía?','Abre la ficha de la reserva y utiliza «Extender estadía» cuando el huésped solicite quedarse más noches. Indica la nueva fecha de salida y revisa la disponibilidad posterior, el importe adicional y si hay otra reserva que ocupe esa unidad. Si la unidad no está disponible para todo el período, no fuerces la extensión: evalúa el botón «Cambiar unidad» o la reacomodación inteligente. Verifica que la nueva fecha haya quedado guardada.'],
   ['¿Qué significan tentativa, confirmada, en casa y check-out?','«Tentativa» es una reserva aún no confirmada; «confirmada» significa que la estadía está confirmada; «en casa» indica que se registró el check-in y el huésped está alojado; «check-out» indica que la salida fue registrada. La confirmación no significa que la reserva esté pagada por completo.'],
   ['¿Qué diferencia hay entre cancelar y marcar no-show?','Cancelar registra que la reserva no se realizará. No-show corresponde a cuando el huésped no se presenta según lo previsto y se debe registrar esa ausencia. Usa el estado que refleje lo ocurrido y agrega el motivo cuando corresponda.'],
