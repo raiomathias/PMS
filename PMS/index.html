@@ -790,11 +790,155 @@ button:disabled .button-lucide-icon{opacity:.7}
 [data-theme=dark] .m-bar.tentativa{color:#fbbf24}
 body:has(#app[style*="none"]) #mailBell{display:none!important}
 </style>
+<style id="pms-desktop-v313">
+/* ===== PMS v3.13 · sistema visual común y escritorio ===== */
+#themeButton{display:none!important}
+.pms-date{position:relative;display:inline-block;min-width:0;max-width:100%;vertical-align:middle}
+.pms-date.pms-date-block{display:block;width:100%}
+.pms-date>input[type=date]{width:100%;min-width:0;max-width:100%;box-sizing:border-box;color:transparent!important;margin:0}
+.pms-date>input[type=date]::-webkit-datetime-edit{color:transparent}
+.pms-date-txt{position:absolute;left:0;top:0;bottom:0;right:34px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;pointer-events:none;color:var(--tx);font-variant-numeric:tabular-nums}
+.pms-date-txt.vacio{color:var(--mu)}
+.pms-date-txt.off{opacity:.6}
+h4{border-bottom:1px solid var(--bd);padding-bottom:8px;font-weight:700;letter-spacing:-.005em}
+.rec-box h4{color:var(--tx);border-bottom:1px solid var(--bd)}
+/* Secciones neutras (sin bordes ni títulos de color) */
+.sec{border:1px solid var(--bd);border-left-width:1px;background:var(--pn);border-radius:12px;padding:16px;margin:0 0 14px;box-shadow:none}
+.sec h4.st,.sec .st,.sec>h4:first-child{color:var(--tx);border:0;font-size:15px;font-weight:700;margin:0 0 12px;padding:0;letter-spacing:-.005em}
+.sec h4.st .mu{font-weight:500}
+/* Menús desplegables */
+.menu-drop{min-width:230px;padding:6px;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16)}
+.menu-drop.menu-right{left:auto;right:0}
+.menu-drop button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;font-size:14px;font-weight:500;color:var(--tx);white-space:nowrap}
+.menu-drop button .pms-ic{width:17px;height:17px;min-width:17px;color:var(--mu)}
+.menu-drop button.danger,.menu-drop button.danger .pms-ic,.menu-drop .dr-del{color:#dc2626}
+#dr .dr-save,#dr .dr-save.p{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+@media(max-width:900px){
+ #dr .dr-more,#dr .dr-more .menu-drop{display:contents!important}
+ #dr .dr-more .dr-more-btn,#dr .dr-more .menu-sep{display:none}
+ #dr .dr-actions .dr-sec{justify-content:center;text-align:center}
+}
+@media(min-width:901px){
+ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+ /* Encabezado */
+ #app>header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;min-height:60px;padding:0 20px;background:var(--pn);border-bottom:1px solid var(--bd);box-shadow:none;box-sizing:border-box}
+ #app>header>#hu{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+ .hd-nav{display:flex;align-items:center;gap:4px;margin-left:8px}
+ .hd-icon{display:grid;place-items:center;width:36px;height:36px;min-width:0;padding:0;border:1px solid var(--bd);border-radius:9px;background:var(--pn);color:var(--tx)}
+ .hd-icon .pms-ic{width:18px;height:18px}
+ .hd-today{height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:9px;background:var(--pn);color:var(--tx);font-size:14px;font-weight:600}
+ .hd-nav #hf{height:36px;box-sizing:border-box;margin-left:6px;padding:0 10px;border-radius:9px;font-size:14px}
+ .hd-nav>*{flex:none}
+ .hd-nav .pms-date{margin-left:6px;width:150px!important}
+ .hd-nav .pms-date #hf{margin-left:0}
+ .hd-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+ .hd-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--tx);font-size:14px;font-weight:600;white-space:nowrap}
+ .hd-btn:hover,.hd-avatar-btn:hover,.hd-icon:hover,.hd-today:hover{background:var(--bg)}
+ .hd-btn .pms-ic{width:17px;height:17px;min-width:17px;color:var(--mu)}
+ .hd-btn .pms-ic:last-child:not(:first-child){width:14px;height:14px;min-width:14px;margin-left:-2px}
+ .hd-btn.hd-primary{background:var(--ac);border-color:var(--ac);color:#fff;margin-right:6px}
+ .hd-btn.hd-primary:hover{background:color-mix(in srgb,var(--ac) 88%,#000)}
+ .hd-btn.hd-primary .pms-ic{color:#fff}
+ .hd-user{margin-left:6px}
+ .hd-avatar-btn{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 6px 0 2px;border:0;border-radius:99px;background:transparent;color:var(--mu)}
+ .hd-avatar-btn .pms-ic{width:14px;height:14px}
+ .hd-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,var(--pn));color:var(--ac);font-size:13px;font-weight:700}
+ .hd-user-head{padding:8px 10px 6px}
+ .hd-user-head b{display:block;font-size:14px}
+ .hd-user-head small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+ /* Leyenda compacta */
+ #app>.hd-legend{display:flex!important;align-items:center;gap:16px!important;min-height:38px;padding:0 20px!important;background:var(--pn);border-bottom:1px solid var(--bd);font-size:12px;box-sizing:border-box}
+ .lg-items{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;color:var(--mu)}
+ .lg-items>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+ .lg-items i{width:10px;height:10px;border-radius:3px}
+ .lg-items i.lg-dot{border-radius:99px;width:8px;height:8px}
+ .lg-items i.lg-tent{background:#fef3c7;box-shadow:inset 0 0 0 1.5px #d97706}
+ .lg-items i.lg-blq{background:repeating-linear-gradient(135deg,#64748b 0 3px,#374151 3px 6px)}
+ .lg-sep{width:1px;height:14px;background:var(--bd)}
+ .lg-title{font-weight:600;color:var(--tx)}
+ .lg-hint{margin-left:auto;white-space:nowrap;color:var(--mu);cursor:help}
+ #versionStatus{margin-left:12px!important;font-weight:600!important;color:var(--mu)}
+ .lg-hint+#versionStatus{margin-left:12px!important}
+ /* Barra de selección flotante */
+ #bar{display:none!important}
+ #bar.on{display:flex!important;position:fixed;z-index:25;left:50%;bottom:24px;transform:translateX(-50%);height:auto;min-height:52px;max-width:calc(100vw - 48px);box-sizing:border-box;flex-wrap:wrap;gap:8px;padding:8px 8px 8px 16px;background:var(--tx);color:var(--pn);border:0;border-radius:14px;box-shadow:0 16px 40px rgba(15,23,42,.35);font-size:13px}
+ #bar.on .tp{background:color-mix(in srgb,var(--pn) 18%,transparent);color:inherit}
+ #bar.on button{height:36px;padding:0 12px;border:1px solid color-mix(in srgb,var(--pn) 25%,transparent);border-radius:9px;background:transparent;color:inherit;font-size:13px;font-weight:600}
+ #bar.on button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+ #bar.on button:disabled{opacity:.4}
+ /* Calendario */
+ #gw{height:calc(100vh - 126px);margin:14px 20px;border-radius:12px}
+ .cab .d{font-size:10px;font-weight:600;line-height:1.15;padding-top:4px}
+ .cab .d b{display:inline;font-size:15px;font-weight:700;line-height:1.2}
+ .et{padding:6px 14px}
+ .et b{font-size:14px;font-weight:700}
+ .et .tp{background:none!important;padding:0!important;display:block!important;font-size:12px;color:var(--mu)}
+ .ed .et{font-size:11px;font-weight:700;letter-spacing:.06em}
+ .blq{overflow:clip;border-radius:7px;padding:0;font-size:12px;box-shadow:0 1px 2px rgba(15,23,42,.18)}
+ .blq .blq-in{display:block;max-width:100%;box-sizing:border-box;padding:6px 9px;overflow:hidden;will-change:transform}
+ .blq.has-parking .blq-in{padding-right:28px}
+ .blq b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .blq small{font-size:11px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .blq small strong{font-weight:700}
+ .blq.tentativa{background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1.5px #d97706}
+ [data-theme=dark] .blq.tentativa{background:#3b2a0a;color:#fbbf24}
+ .blq.bloqueado{background:repeating-linear-gradient(135deg,#64748b 0 6px,#4b5563 6px 12px)}
+ .park-badge{top:6px!important;right:6px!important}
+ /* Ficha de reserva */
+ #dr{padding:0 28px 96px;box-shadow:-16px 0 48px rgba(15,23,42,.18);border-left:1px solid var(--bd)}
+ #dr .dr-top{position:sticky;top:0;z-index:8;margin:0 -28px;padding:12px 20px 12px 28px;background:var(--pn);border-bottom:1px solid var(--bd)}
+ #dr .dr-top .dr-uid{font-size:13px;font-weight:600;color:var(--mu)}
+ #dr .dr-top>div>button{height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:var(--pn);color:var(--tx);font-size:13px;font-weight:600}
+ #dr .dr-top .dr-close{width:34px;padding:0;font-size:15px}
+ #dr .sec.c3:has(>div>.p),#dr .sec.c3:has(>.p){display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0!important;padding:10px 14px;background:var(--bg)}
+ #dr .sec.c3 button.p{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600}
+ #dr .dr-head{margin:20px 0 6px!important}
+ #dr .dr-head>b{font-size:26px!important;font-weight:700;letter-spacing:-.02em}
+ #dr .dr-actions{align-items:center;gap:8px!important;margin:14px 0 18px!important}
+ #dr .dr-actions button{height:40px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:600}
+ #dr .dr-actions .dr-main.r{background:var(--pn);color:#dc2626;border:1px solid color-mix(in srgb,#dc2626 35%,var(--bd))}
+ #dr .dr-more-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--pn);color:var(--tx)}
+ #dr .dr-more-btn .pms-ic{width:15px;height:15px}
+ #dr .dr-more .menu-drop button{height:36px;border:0;border-radius:8px;font-size:14px;font-weight:500}
+ #dr .dr-save{position:fixed;z-index:12;right:32px;bottom:24px;height:46px!important;padding:0 26px!important;border-radius:12px!important;font-size:15px!important;box-shadow:0 10px 28px rgba(22,163,74,.35)}
+ #dr .dg{gap:20px;margin-top:8px}
+ #dr .tot{gap:10px}
+ #dr .tot>div{border:1px solid var(--bd);background:var(--pn)}
+ #dr input,#dr select,#dr textarea{min-height:38px;box-sizing:border-box}
+ #dr input[type=checkbox],#dr input[type=radio]{min-height:0}
+ /* Nueva reserva */
+ #mo .ir-booking label,#mo .ir-guest label{min-width:0}
+ #mo .ir-booking input:not([type=checkbox]):not([type=radio]),#mo .ir-booking select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ #mo .ir-booking label:has(>input[type=checkbox]){display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
+ #mo .ir-booking label:has(>input[type=checkbox])>input{width:auto;margin:0}
+ #mo .ir-booking .sec{padding:16px}
+ /* Administración: listas como tabla */
+ #mo.admin-full #pc .admin-list-header{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:0!important;padding:10px 16px;border:1px solid var(--bd);border-bottom:0;border-radius:10px 10px 0 0;background:var(--bg);box-shadow:none}
+ #mo.admin-full #pc .admin-list-header>span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:12px;margin:0!important;padding:8px 16px;border:1px solid var(--bd);border-top:0;border-radius:0;background:var(--pn);box-shadow:none}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row:last-of-type{border-radius:0 0 10px 10px}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row:hover{background:var(--bg)}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row .admin-field{min-width:0;flex:none}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row .admin-field>span:first-child{display:none}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row .admin-field-value{min-height:0;padding:0;border:0;background:transparent;font-size:13px;font-weight:600}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row input:not([type=checkbox]),#mo.admin-full #pc .admin-list-header~.admin-fields-row select{height:34px;min-height:0}
+ #mo.admin-full #pc .admin-list-header~.admin-fields-row .admin-field-action button{height:34px;min-height:0}
+ /* Hospedados */
+ .hos-card{border-left-width:1px;padding:14px 16px;position:relative;overflow:hidden}
+ .hos-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+ .hos-card.house::before{background:#16a34a}.hos-card.in::before{background:#7c3aed}.hos-card.out::before{background:#ea580c}.hos-card.tent::before{background:#d97706}
+ .hos-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .hos-meta>div{padding:6px 9px;font-size:11px;color:var(--mu)}
+ .hos-meta b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hos-tools{flex-direction:column;align-items:flex-start;gap:10px}
+ .hos-tabs button{height:34px;padding:0 13px;font-size:13px;font-weight:600}
+}
+</style>
 </head><body>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.12.0</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.13.1</div></div>
 <div id="app" style="display:none">
-<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><button id="btnMoverAtras" onclick="mover(-15)" aria-label="Semana anterior">‹</button><button onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" onclick="mover(15)" aria-label="Semana siguiente">›</button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)"><div class="main-menu"><button class="p big" onclick="toggleMenu('mreservas')">＋ Reservas ▾</button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirNueva()">＋ Nueva Reserva</button><button onclick="cerrarMenus();abrirGestionGrupos()">Gestionar Grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()">Revisar Disponibilidad</button></div></div><button class="big" onclick="abrirBuscar()">Buscar</button><div class="main-menu"><button class="big" onclick="toggleMenu('mih')">In-House ▾</button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()">Catálogo</button><button onclick="cerrarMenus();abrirEst()">Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()">Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()">Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="big" onclick="toggleMenu('madmin')">Administración ▾</button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()">Panel Administrativo</button><button onclick="cerrarMenus();abrirReclamos()">Reclamos y Sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()">Estadísticas</button></div></div><div class="main-menu"><button class="big" onclick="toggleMenu('miperfil')">Mi perfil ▾</button><div id="miperfil" class="menu-drop"><button onclick="cerrarMenus();abrirMiPerfil()">Ver mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()">Restablecer contraseña</button><button onclick="cerrarMenus();abrirFAQ()">Ayuda</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema">☾</button><button onclick="salir()">Salir</button></header>
-<div class="mu" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span><span style="color:#2563eb">■</span> Confirmada · <span style="color:#16a34a">■</span> En casa · <span style="color:#6b7280">■</span> Check-out · <span style="color:#f59e0b">■</span> Tentativa · <span style="color:#4b5563">■</span> Bloqueo · <span style="color:#dc2626">■</span> Garantía pendiente &nbsp;|&nbsp; Limpieza (ayer y hoy): <span style="color:#16a34a">■</span> limpia · <span style="color:#2563eb">■</span> en proceso · <span style="color:#dc2626">■</span> sucia · <span style="color:#eab308">■</span> defectuosa</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.12.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
+<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.13.1</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
@@ -1449,7 +1593,7 @@ async function iniciar(){
  const [pe,pei,configResult]=await Promise.all([cargarPermisosEdificios(),cargarPermisosEdicion(),configPromise]);
  if(!pe||!pei)return;
  $('#login').style.display='none';$('#app').style.display='block';
- $('#hu').textContent='PMS · '+p.nombre_completo+' ('+p.rol+')';
+ $('#hu').textContent='PMS';{const ini=String(p.nombre_completo||'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();const a=$('#hdAvatar');if(a)a.textContent=ini||'·';const n=$('#hdUserName');if(n)n.textContent=p.nombre_completo||'';const r=$('#hdUserRole');if(r)r.textContent=nombreRol(p.rol)}
  $('#madm').style.display=esGerenciaPlus(p.rol)?'inline-flex':'none';
  iniciarRealtime();
  if(p.rol==='limpieza')return vistaLimpieza();
@@ -1670,6 +1814,33 @@ const PMS_ICONS={
 // La clase button-lucide-icon evita que el inyector de Lucide agregue un segundo icono al mismo botón.
 function pmsIcon(n,cls){return '<svg class="button-lucide-icon pms-ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(PMS_ICONS[n]||'')+'</svg>'}
 document.querySelectorAll('[data-ic]').forEach(el=>{el.outerHTML=pmsIcon(el.dataset.ic)});
+// ===== Fechas en formato chileno (DD/MM/AAAA) =====
+// El selector nativo muestra el orden según el idioma del navegador (p. ej. MM/DD/YYYY en inglés).
+// Se mantiene el input nativo (su value sigue siendo AAAA-MM-DD) y se superpone el texto en DD/MM/AAAA.
+const PMS_DATE_VALUE=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function pmsDateTexto(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
+function pmsDateEnhance(inp){
+ if(!inp||inp.dataset.pmsDate||inp.id==='mobileDate'||!inp.parentNode)return;
+ inp.dataset.pmsDate='1';
+ const cs=getComputedStyle(inp),par=inp.parentElement,w=document.createElement('span'),o=document.createElement('span');
+ const lleno=cs.display==='block'||(inp.offsetWidth>0&&par&&Math.abs(inp.offsetWidth-par.clientWidth)<8)||(!inp.offsetWidth);
+ w.className='pms-date'+(lleno?' pms-date-block':'');
+ if(!lleno&&inp.offsetWidth)w.style.width=inp.offsetWidth+'px';
+ if(cs.flexGrow&&cs.flexGrow!=='0')w.style.flex=cs.flex;
+ if(inp.style.cssText)w.style.cssText+=';'+inp.style.cssText.replace(/(^|;)\s*(display|position)\s*:[^;]*/g,'');
+ o.className='pms-date-txt';o.setAttribute('aria-hidden','true');
+ o.style.paddingLeft='calc('+cs.paddingLeft+' + '+cs.borderLeftWidth+')';
+ o.style.fontSize=cs.fontSize;
+ inp.parentNode.insertBefore(w,inp);w.appendChild(inp);w.appendChild(o);
+ const upd=()=>{const t=pmsDateTexto(PMS_DATE_VALUE.get.call(inp));o.textContent=t||'dd/mm/aaaa';o.classList.toggle('vacio',!t);o.classList.toggle('off',inp.disabled||inp.readOnly)};
+ Object.defineProperty(inp,'value',{configurable:true,get(){return PMS_DATE_VALUE.get.call(this)},set(v){PMS_DATE_VALUE.set.call(this,v);upd()}});
+ inp.addEventListener('input',upd);inp.addEventListener('change',upd);
+ inp.addEventListener('click',()=>{if(inp.disabled||inp.readOnly)return;try{inp.showPicker&&inp.showPicker()}catch(e){}});
+ upd();
+}
+function pmsDateScan(root){if(!root||!root.querySelectorAll)return;if(root.matches&&root.matches('input[type=date]'))pmsDateEnhance(root);root.querySelectorAll('input[type=date]').forEach(pmsDateEnhance)}
+pmsDateScan(document.body);
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)pmsDateScan(n)}).observe(document.body,{childList:true,subtree:true});
 const MOBILE_ESTADOS={confirmada:'Confirmada',en_casa:'En casa',check_out:'Check-out',tentativa:'Tentativa',bloqueado:'Bloqueo'};
 function mobileMenuItem(icon,label,action,extra){return '<button type="button" class="mobile-menu-item '+(extra||'')+'" onclick="mobileMenuAction(\''+action+'\')">'+pmsIcon(icon)+'<span class="mm-label">'+label+'</span>'+(extra==='danger'?'':pmsIcon('right','mm-chev'))+'</button>'}
 function mobileMenuGroup(title,items){return '<section class="mobile-menu-group"><h4>'+title+'</h4><div class="mobile-menu-grid">'+items.join('')+'</div></section>'}
@@ -1804,12 +1975,24 @@ function dibujar(){
   for(const r of S.res.filter(x=>x.unidad_id===u.id)){
    const a=diff(S.ini,r.fecha_entrada),z=diff(S.ini,r.fecha_salida),left=Math.max(a,0)*W,right=Math.min(z,ND)*W;
    const sr=S.saldo[r.id]||{total:0,pagado:0},debe=Math.max(0,sr.total-sr.pagado);
-   const txt=r.estado==='bloqueado'?' '+esc(r.observaciones||'Bloqueo'):`<b>${esc(r.huesped_nombre_copia)}</b><small><strong>${clp(debe)}</strong> · ${r.noches} noche${r.noches>1?'s':''} · ${esc(r.canal)} · ${clp(sr.total)}</small>`;
+   const nN=r.noches||Math.max(0,diff(r.fecha_entrada,r.fecha_salida));
+   const txt='<span class="blq-in">'+(r.estado==='bloqueado'?'<b>'+esc(r.observaciones||'Bloqueo')+'</b>':`<b>${esc(r.huesped_nombre_copia)}</b><small>${debe>0?'<strong>Debe '+clp(debe)+'</strong> · ':''}${nN} noche${nN===1?'':'s'}${r.canal?' · '+esc(r.canal):''}</small>`)+'</span>';
    const parkIcon=r.usa_estacionamiento?'<span class="park-badge" title="Esta reserva tiene estacionamiento" aria-label="Estacionamiento">P</span>':'';
    b+=`<div class="blq ${r.estado}${r.estado==='en_casa'&&debe>0?' saldo-pendiente':''}${S.gar[r.id]?' gar':''}${parkIcon?' has-parking':''}" data-r="${r.id}" style="left:${left}px;width:${right-left-2}px" title="${esc(r.huesped_nombre_copia||'')} · ${r.estado} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)}">${parkIcon}${txt}${MOV.includes(r.estado)&&z<=ND?'<span class="rz" title="Arrastra para extender o acortar"></span>':''}</div>`}
   h+=`<div class="fila"><div class="et" data-u="${u.id}" style="cursor:pointer" title="Limpieza"><div><b>${esc(u.codigo)}</b><span class="tp">${esc(u.tipos_unidad?.nombre||'')}</span></div></div><div class="dias" data-u="${u.id}" style="width:${ND*W}px">${b}${selHtml(u.id)}</div></div>`}
- $('#gw').innerHTML=h;barra();
+ $('#gw').innerHTML=h;barra();blqStick();
 }
+// Desplaza el texto de las barras que comienzan antes del borde visible para que el nombre siga a la vista.
+function blqStick(){
+ const g=$('#gw');if(!g||document.body.classList.contains('mobile-pms'))return;
+ const sl=g.scrollLeft;
+ g.querySelectorAll('.blq').forEach(b=>{
+  const i=b.querySelector('.blq-in');if(!i)return;
+  const l=b.offsetLeft,w=b.offsetWidth,off=Math.max(0,Math.min(sl-l,w-48));
+  i.style.transform=off?'translateX('+off+'px)':'';i.style.maxWidth=off?(w-off)+'px':'';
+ });
+}
+$('#gw').addEventListener('scroll',()=>{if(!window.__blqRaf)window.__blqRaf=requestAnimationFrame(()=>{window.__blqRaf=0;blqStick()})},{passive:true});
 $('#gw').onclick=e=>{if(DRGsup)return;const et=e.target.closest('.et[data-u]');if(et)return abrirLimp(et.dataset.u);const lc=e.target.closest('.lc[data-u]');if(lc){S.sel={u:lc.dataset.u,a:lc.dataset.date,b:lc.dataset.date};dibujar();return}const b=e.target.closest('.blq');if(b)return abrirDr(b.dataset.r);
  const d=e.target.closest('.dias[data-u]');if(d){const f=addD(S.ini,Math.floor((e.clientX-d.getBoundingClientRect().left)/W)),q=S.sel;S.sel=e.shiftKey&&q&&q.u===d.dataset.u?{u:q.u,a:q.a,b:f}:{u:d.dataset.u,a:f,b:f};dibujar()}};
 // ---------- Scroll horizontal nativo + expansión por bordes ----------
@@ -2268,7 +2451,8 @@ function celdasLimp(uid,hi){
 }
 const ord=q=>q.a<q.b?[q.a,q.b]:[q.b,q.a];
 function barra(){const q=S.sel,B=$('#bar');
- if(!q){B.innerHTML='<span class="mu">Haz clic en una celda para seleccionar una noche · Shift+clic amplía el rango en la misma unidad</span>';return}
+ B.classList.toggle('on',!!q);
+ if(!q){B.innerHTML='';return}
  const [a,z]=ord(q),n=diff(a,z)+1,u=S.unidades.find(x=>x.id===q.u),obs=observacionLimpiezaSeleccionada(q);
  const obsBox=obs?`<span class="lim-obs" title="${esc(obs)}"> <span>${esc(obs)}</span></span>`:'';
  const hoySeleccionado=a<=hoyStr()&&hoyStr()<=z,l=S.lim?.[q.u],puedeMarcarLimpia=hoySeleccionado&&!!l?.limpieza_id&&l.estado!=='limpia';
@@ -2422,7 +2606,7 @@ async function abrirDr(id){
  gv=gq.data,aviso=antec(hq.data||[]),
  cobro=dead?`<div class="al ${pend?'r':''}">${r.estado==='cancelada'?'Reserva cancelada':'No-show'}${r.motivo_cancelacion?': '+esc(r.motivo_cancelacion):''}${r.no_show_nota?': '+esc(r.no_show_nota):''}${pend?` · cargo pendiente de cobro <b>${clp(pend)}</b> (conviene cobrarlo, pero no es obligatorio)`:''}</div>`:'';
  D.innerHTML=topConUid(uidReservaReal)+grupoHtml+`<div class="dr-head" style="margin:10px 0 4px"><b style="font-size:20px">${esc(r.huesped_nombre_copia)}</b> <span class="tp" style="display:inline">${esc(G.uid_huesped||'')}</span><br><span class="mu">${r.estado.replace('_',' ')} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)} · ${r.noches} noches${r.entrada_real?' · entró '+fmtFechaHoraSantiago(r.entrada_real):''}${r.salida_real?' · salió '+fmtFechaHoraSantiago(r.salida_real):''}</span></div>${r.observaciones?`<div class="al" style="font-size:13px;padding:10px 12px;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere"> <b>Observaciones de la reserva:</b> ${esc(r.observaciones)}</div>`:''}
- <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<button class="dr-sec" onclick="abrirExtensionEstadia()"> Extender estadía</button><button class="dr-sec" onclick="editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="notaNueva()">＋ Nota al huésped</button><button class="dr-sec" onclick="abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="abrirCambioUnidad()">⇄ Cambiar unidad</button>':''}${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" style="background:#16a34a;border-color:#16a34a" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}${esAdminPlus(S.perfil?.rol)?'<button class="r dr-sec dr-del" style="margin-left:auto" onclick="abrirBorrar()">Borrar</button>':''}</div>
+ <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioUnidad()">Cambiar unidad</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
  ${aviso}${cobro}${(n.data||[]).map(x=>`<div class="al ${x.gravedad>1?'r':''}"> ${esc(x.nota)} <span class="mu">${fmtFechaSantiago(x.creado_en)}</span></div>`).join('')}
  <div class="dg"><div>
  <div class="sec c1"><h4 class="st"> Huésped</h4>${u.edificios.requiere_documento?'':'<p class="mu" style="margin-top:0">Acceso remoto: documento no requerido</p>'}<div class="g2">${F('gname','Nombre completo',G.nombre_completo||r.huesped_nombre_copia)}${SEL('gd','Tipo doc.',['','rut','pasaporte','dni','otro'],G.tipo_documento||'')}${F('gn','N° documento',G.numero_documento)}${F('gt','Teléfono',G.telefono)}${F('gna','Nacionalidad',G.nacionalidad)}${F('gc','Ciudad',G.ciudad_origen)}</div></div>
@@ -4842,7 +5026,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.12.0';
+const VERSION_ACTUAL='3.13.1';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
