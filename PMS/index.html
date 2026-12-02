@@ -934,11 +934,84 @@ h4{border-bottom:1px solid var(--bd);padding-bottom:8px;font-weight:700;letter-s
  .hos-tabs button{height:34px;padding:0 13px;font-size:13px;font-weight:600}
 }
 </style>
+<style id="pms-limpieza-v314">
+/* ===== PMS v3.14 · vista de Limpieza ===== */
+body.limp-mode #mailBell{display:none!important}
+body.limp-mode{background:var(--bg)}
+body.limp-mode #app>header.lim-head{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:6px;min-height:60px;padding:8px 10px 8px 16px;background:var(--pn);border-bottom:1px solid var(--bd);box-shadow:none;box-sizing:border-box}
+.lim-title{display:grid;gap:1px;margin-right:auto;min-width:0}
+.lim-title b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.lim-title small{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lim-head .lim-mail-tools{display:flex;align-items:center}
+.lim-head .lim-icon,.lim-head .lim-mail-tools .mail-bell.lim-icon{position:relative!important;left:auto!important;bottom:auto!important;display:grid!important;place-items:center;width:42px;height:42px;min-width:0;padding:0;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--tx)}
+.lim-head .lim-icon:hover{background:var(--bg)}
+.lim-head .lim-icon .pms-ic{width:22px;height:22px}
+.lim-head .mail-badge{top:4px;right:4px}
+.lim-wrap{max-width:1180px;margin:0 auto;padding:14px 16px 40px;box-sizing:border-box}
+.lim-chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}
+.lim-chips::-webkit-scrollbar{display:none}
+.lim-chips .m-chip{flex:none;height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:99px;background:var(--pn);color:var(--tx);font-size:14px;font-weight:600;white-space:nowrap}
+.lim-chips .m-chip.active{background:var(--tx);border-color:var(--tx);color:var(--pn)}
+.lt-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.lt-kpi{display:grid;gap:2px;justify-items:start;min-width:0;padding:10px 10px;border:0;border-radius:0;background:var(--pn);color:var(--tx);text-align:left;font:inherit;cursor:pointer}
+.lt-kpi:hover{background:var(--bg)}
+.lt-kpi b{font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.lt-kpi span{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lt-kpi.bad b{color:#dc2626}.lt-kpi.info b{color:var(--ac)}.lt-kpi.ok b{color:#16a34a}
+.lt-kpi.cero b{color:var(--mu)}
+.lt-sec{margin-top:22px}
+.lt-sec h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);border:0;padding:0}
+.lt-sec h2 span{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:var(--bd);color:var(--tx);font-size:11px;letter-spacing:0}
+#lts-urgentes h2{color:#dc2626}
+details.lt-sec>summary{list-style:none;cursor:pointer}
+details.lt-sec>summary::-webkit-details-marker{display:none}
+details.lt-sec>summary h2::after{content:"Mostrar";margin-left:auto;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ac)}
+details.lt-sec[open]>summary h2::after{content:"Ocultar"}
+.lt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.lt-card{--c:#dc2626;position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 16px 14px 18px;background:var(--pn);border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.lt-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.lt-card.st-en_proceso{--c:#2563eb}.lt-card.st-defectuosa{--c:#d97706}.lt-card.st-limpia{--c:#16a34a}.lt-card.st-ocupada{--c:#94a3b8}
+.lt-card.st-ocupada,.lt-card.st-limpia{box-shadow:none}
+.lt-card.st-ocupada{background:color-mix(in srgb,var(--bg) 60%,var(--pn))}
+.lt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lt-id{min-width:0}
+.lt-unit{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lt-sub{font-size:13px;color:var(--mu);margin-top:3px}
+.lt-badge{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);white-space:nowrap}
+.lt-card.st-ocupada .lt-badge{color:var(--mu);background:var(--bg)}
+.lt-alert{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#dc2626 10%,var(--pn));color:#b91c1c;font-size:14px;font-weight:700}
+.lt-alert .pms-ic{width:17px;height:17px}
+.lt-alert.ok{background:var(--bg);color:var(--mu);font-weight:600}
+[data-theme=dark] .lt-alert{color:#fca5a5}
+.lt-facts{margin:0;font-size:14px;line-height:1.45;color:var(--tx)}
+body.limp-mode #tl{max-width:none;margin:0;padding:0}
+.lt-note{font-size:13px;line-height:1.45;padding:8px 10px;border-radius:10px;background:var(--bg);color:var(--tx)}
+.lt-note.mine{color:var(--mu)}
+.lt-wait{font-size:13px;color:var(--mu)}
+.lt-actions{display:flex;gap:8px;margin-top:2px}
+.lt-actions button{flex:1;height:48px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:700;white-space:nowrap}
+.lt-actions button.p{background:var(--ac);border:1px solid var(--ac);color:#fff}
+.lt-actions button.sec{flex:0 1 auto;background:var(--pn);border:1px solid color-mix(in srgb,#dc2626 35%,var(--bd));color:#dc2626;font-weight:600}
+.lt-empty{display:grid;gap:4px;margin-top:40px;padding:28px 16px;text-align:center;color:var(--mu);font-size:14px;background:var(--pn);border:1px dashed var(--bd);border-radius:14px}
+.lt-empty b{font-size:16px;color:var(--tx)}
+@media(max-width:600px){
+ .lim-wrap{padding:12px 12px 32px}
+ .lt-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .lt-kpi{padding:8px 6px}
+ .lt-kpi b{font-size:19px}
+ .lt-kpi span{font-size:10px}
+ .lt-grid{grid-template-columns:1fr}
+ .lt-actions{flex-direction:column}
+ .lt-actions button,.lt-actions button.sec{flex:none;width:100%;height:48px}
+ .lt-actions button.sec{height:44px}
+ body.limp-mode .mail-box{left:8px!important;right:8px!important;top:68px;bottom:8px!important;width:auto!important;height:auto!important;max-height:none!important}
+}
+</style>
 </head><body>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.13.1</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.14.0</div></div>
 <div id="app" style="display:none">
 <header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
-<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.13.1</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.14.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
@@ -3392,22 +3465,31 @@ async function activarNotificacionesLimpieza(){
  if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))return msg('Este navegador no admite notificaciones push.',1);
  if(PUSH_VAPID_PUBLIC_KEY.startsWith('CONFIGURAR_'))return msg('Falta configurar VAPID: revisa las instrucciones de notificaciones push en SQL.txt.',1);
  if(await Notification.requestPermission()!=='granted')return msg('Debes permitir las notificaciones en el navegador.',1);
- try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)});const {error}=await sb.from('push_subscriptions').upsert({user_id:S.perfil.id,endpoint:sub.endpoint,subscription:sub.toJSON(),user_agent:navigator.userAgent,updated_at:new Date().toISOString()},{onConflict:'endpoint'});if(error)throw error;msg('Notificaciones activadas en este dispositivo');const b=$('#pushLimpBtn');if(b)b.textContent=' Activadas'}catch(e){msg('No se pudieron activar las notificaciones: '+e.message,1)}
+ try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)});const {error}=await sb.from('push_subscriptions').upsert({user_id:S.perfil.id,endpoint:sub.endpoint,subscription:sub.toJSON(),user_agent:navigator.userAgent,updated_at:new Date().toISOString()},{onConflict:'endpoint'});if(error)throw error;msg('Notificaciones activadas en este dispositivo');const b=$('#pushLimpBtn');if(b)b.innerHTML=pmsIcon('bell')+'Avisos activados'}catch(e){msg('No se pudieron activar las notificaciones: '+e.message,1)}
 }
 async function notificarLimpiezaPush(reservaId){try{const {error}=await sb.functions.invoke('notificar-limpieza',{body:{reserva_id:reservaId}});if(error)console.warn(error)}catch(e){console.warn(e)}}
 // ---------- Limpieza: vista móvil (rol limpieza) ----------
 let LB={e:''};const hm=t=>t?String(t).slice(0,5):'';
 async function vistaLimpieza(){
- const lk='le_limpieza_'+S.perfil.id;
- $('#app').innerHTML=`<header><b> Limpieza · ${esc(S.perfil.nombre_completo)}</b><div class="lim-mail-tools"><button id="mailBellLimp" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span id="mailBadgeLimp" class="mail-badge" style="display:none">0</span></button></div><button onclick="salir()">Salir</button></header><div style="padding:10px 12px;max-width:560px;margin:0 auto"><div style="display:flex;gap:8px;align-items:center"><select id="le" style="width:100%;font-size:16px;padding:10px" onchange="LB.e=this.value;try{localStorage.setItem('${lk}',this.value)}catch(e){};tareasLimp()"></select><button id="pushLimpBtn" onclick="activarNotificacionesLimpieza()" style="flex:none;font-size:12px;padding:9px">Avisos</button></div><div id="lr" class="mu" style="margin-top:8px"></div></div><div id="tl"></div><div id="mailBoxLimp" class="mail-box" style="display:none"></div>`;
+ const lk='le_limpieza_'+S.perfil.id;LB.lk=lk;
+ document.body.classList.add('limp-mode');
+ const hoy=new Date(hoyStr()+'T12:00:00Z').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+ $('#app').innerHTML=`<header class="lim-head"><div class="lim-title"><b>Limpieza</b><small>${esc(hoy.charAt(0).toUpperCase()+hoy.slice(1))} · ${esc(S.perfil.nombre_completo)}</small></div><div class="lim-mail-tools"><button id="mailBellLimp" class="mail-bell lim-icon" type="button" onclick="toggleBuzon()" title="Mensajes" aria-label="Abrir o cerrar mensajes">${pmsIcon('bell')}<span id="mailBadgeLimp" class="mail-badge" style="display:none">0</span></button></div><div class="main-menu"><button class="lim-icon" type="button" onclick="toggleMenu('limMenu')" aria-label="Menú">${pmsIcon('menu')}</button><div id="limMenu" class="menu-drop menu-right"><button id="pushLimpBtn" onclick="cerrarMenus();activarNotificacionesLimpieza()">${pmsIcon('bell')}Activar avisos</button><button onclick="cerrarMenus();tema()">${pmsIcon('moon')}Cambiar tema</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()">${pmsIcon('logout')}Cerrar sesión</button></div></div></header><main class="lim-wrap"><div id="le" class="m-chips lim-chips" role="tablist" aria-label="Filtrar por edificio"></div><div id="lr"></div><div id="tl"></div></main><div id="mailBoxLimp" class="mail-box" style="display:none"></div>`;
  const E=S.edificiosPermitidos||[];
- if(!E.length){$('#le').innerHTML='<option value="">Sin edificios autorizados</option>';$('#tl').innerHTML='<p class="mu" style="padding:20px;text-align:center">No tienes edificios asignados para limpieza.</p>';return}
+ if(!E.length){$('#tl').innerHTML='<div class="lt-empty"><b>Sin edificios asignados</b>Pide a administración que te asigne edificios para limpieza.</div>';return}
  let sv='';try{sv=localStorage.getItem(lk)||''}catch(e){}
  LB.e=sv&&E.some(x=>x.id===sv)?sv:'';
- $('#le').innerHTML='<option value="">Todos mis edificios</option>'+E.map(x=>`<option value="${x.id}">${esc(x.nombre)}</option>`).join('');$('#le').value=LB.e;
+ limpChips();
  await tareasLimp();
  iniciarBuzon('limpieza');registrarSWLimpieza();
 }
+function limpChips(){
+ const E=S.edificiosPermitidos||[],c=$('#le');if(!c)return;
+ c.style.display=E.length>1?'':'none';
+ c.innerHTML=`<button type="button" class="m-chip${!LB.e?' active':''}" onclick="limpEdificio('')">Todos</button>`+E.map(x=>`<button type="button" class="m-chip${LB.e===x.id?' active':''}" onclick="limpEdificio('${x.id}')">${esc(x.nombre)}</button>`).join('');
+}
+function limpEdificio(id){LB.e=id||'';try{localStorage.setItem(LB.lk,LB.e)}catch(e){}limpChips();tareasLimp()}
+function limpIr(id){const el=document.getElementById(id);if(!el)return;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}
 async function cambiarLimp(id,estado){
  let o=null;
  if(estado==='defectuosa'){o=await pmsPrompt('¿Qué problema encontraste?');if(!o||!o.trim())return}
@@ -3415,6 +3497,22 @@ async function cambiarLimp(id,estado){
  const {error}=await sb.rpc('actualizar_limpieza',{p_limpieza_id:id,p_estado:estado,p_observacion:o&&o.trim()?o.trim():null});
  if(error)return msg(error.message,1);
  await tareasLimp();
+}
+function limpGrupo(t){if(t.estado==='limpia')return 'listas';if(t.reserva_estado==='en_casa')return 'ocupadas';if(t.estado==='en_proceso')return 'proceso';return t.hay_ingreso?'urgentes':'pendientes'}
+function limpTarjeta(t){
+ const oc=t.reserva_estado==='en_casa',lim=t.estado==='limpia',id=t.limpieza_id;
+ const est=oc?'ocupada':(t.estado||'sucia');
+ const etq={ocupada:'Ocupada',sucia:'Por limpiar',en_proceso:'En proceso',defectuosa:'Con problema',limpia:'Limpia'}[est]||'Pendiente';
+ const ad=Number(t.adultos??1),me=Number(t.menores||0);
+ const pers=t.fecha_salida?`${ad} ${ad===1?'adulto':'adultos'}${me>0?`, ${me} ${me===1?'niño':'niños'}`:''}`:'';
+ const hs=hm(t.hora_salida_aprox);
+ const salida=t.fecha_salida?(oc?`Sale hoy${hs?' · aprox. '+hs:''}`:`Check-out hecho${hs?' · salida aprox. '+hs:''}`):'Pendiente desde '+(t.pendiente_desde?fm(new Date(t.pendiente_desde).toLocaleDateString('sv',{timeZone:'America/Santiago'})):'hoy');
+ const llega=t.hay_ingreso?`<div class="lt-alert${lim?' ok':''}">${pmsIcon('bell')}Llega huésped ${t.hora_llegada?'a las '+hm(t.hora_llegada):'hoy (sin hora)'}</div>`:'';
+ const bt=oc||!id?[]:{sucia:[['en_proceso','Iniciar limpieza','p']],defectuosa:[['en_proceso','Iniciar de nuevo','p']],en_proceso:[['limpia','Marcar como limpia','p'],['defectuosa','Reportar problema','sec']]}[t.estado]||[];
+ return `<article class="lt-card st-${esc(est)}"><div class="lt-top"><div class="lt-id"><div class="lt-unit">${esc(t.unidad_codigo)}</div><div class="lt-sub">${esc(t.edificio)} · ${esc(t.categoria||'')}</div></div><span class="lt-badge">${etq}</span></div>${llega}
+ <p class="lt-facts">${[salida,pers,t.hay_ingreso?'':'Sin ingreso hoy'].filter(Boolean).map(esc).join(' · ')}</p>
+ ${t.observacion_recepcion?`<div class="lt-note"><b>Recepción:</b> ${esc(t.observacion_recepcion)}</div>`:''}${t.observacion_limpieza?`<div class="lt-note mine"><b>Tu observación:</b> ${esc(t.observacion_limpieza)}</div>`:''}
+ ${oc?'<div class="lt-wait">Aún hay huéspedes. Podrás limpiar después del check-out.</div>':''}${bt.length?`<div class="lt-actions">${bt.map(b=>`<button class="${b[2]}" onclick="cambiarLimp('${id}','${b[0]}')">${b[1]}</button>`).join('')}</div>`:''}</article>`;
 }
 async function tareasLimp(){
  let data=[],error=null;
@@ -3426,24 +3524,16 @@ async function tareasLimp(){
  }
  if(error)return msg(error.message,1);
  data=data.filter(t=>puedeVerEdificio(t.edificio_id));
- const g=t=>t.reserva_estado==='en_casa'?1:t.estado==='limpia'?2:0;
- const L=data.slice().sort((a,b)=>g(a)-g(b)||(b.hay_ingreso-a.hay_ingreso)||String(a.hora_llegada||'99').localeCompare(String(b.hora_llegada||'99'))||a.edificio.localeCompare(b.edificio)||a.unidad_codigo.localeCompare(b.unidad_codigo,'es',{numeric:true}));
- const n0=L.filter(t=>g(t)===0).length,n1=L.filter(t=>g(t)===1).length,n2=L.length-n0-n1;
- $('#lr').textContent=L.length?`Por limpiar: ${n0} · Aún ocupadas: ${n1} · Limpias: ${n2}`:'Sin tareas pendientes';
- $('#tl').innerHTML=L.length?L.map(t=>{
-  const oc=t.reserva_estado==='en_casa',lim=t.estado==='limpia',Lm=LIM[t.estado],id=t.limpieza_id;
-  const col=oc?'#9ca3af':lim?'#16a34a':t.estado==='sucia'?'#dc2626':t.estado==='en_proceso'?'#2563eb':'#eab308';
-  const bg=oc?'rgba(156,163,175,.10)':lim?'rgba(22,163,74,.10)':t.estado==='sucia'?'rgba(220,38,38,.14)':t.estado==='en_proceso'?'rgba(37,99,235,.08)':'rgba(234,179,8,.14)';
-  const etq=oc?'Sin iniciar':(Lm?Lm[0]+' '+Lm[3]:'Pendiente');
-  const fch=t.fecha_salida?fm(t.fecha_salida)+' · hoy':'Pendiente desde '+(t.pendiente_desde?fm(new Date(t.pendiente_desde).toLocaleDateString('sv',{timeZone:'America/Santiago'})):'hoy');
-  const ing=t.hay_ingreso?(t.hora_llegada?hm(t.hora_llegada):'Sin hora'):'Nadie hoy';
-  const bt=oc||!id?[]:{sucia:[['en_proceso','Iniciar','p']],defectuosa:[['en_proceso','Iniciar de nuevo','p']],en_proceso:[['limpia','Terminar','p'],['defectuosa','Hay un problema','r']]}[t.estado]||[];
-  const K=(l,v,x='')=>`<div class="mu">${l}<br><b style="color:var(--tx);font-size:15px;${x}">${v}</b></div>`;
-  return `<div class="tk" style="border-left-color:${col};background:${bg}${oc?';border-style:dashed':''}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3 style="margin:0">${esc(t.unidad_codigo)} <span class="mu" style="font-size:13px;font-weight:500">${esc(t.categoria)}${t.fecha_salida?` · ${Number(t.adultos??1)} ${Number(t.adultos??1)===1?'adulto':'adultos'}${Number(t.menores||0)>0?` · ${Number(t.menores)} ${Number(t.menores)===1?'niño':'niños'}`:''}`:''}</span></h3><span class="bd" style="background:${col};color:${t.estado==='sucia'&&!oc?'#422006':'#fff'};white-space:nowrap">${etq}</span></div>
-  <div class="mu">${esc(t.edificio)}</div>
-  <div class="g2" style="margin-top:10px">${K('Check-out',fch)}${K('Salida aprox.',hm(t.hora_salida_aprox)||'—')}${K('Ingresan hoy',ing,t.hay_ingreso?'color:#dc2626':'')}${K('Ocupación',t.fecha_salida?(oc?'Aún ocupada':'Check-out hecho'):'Desocupada')}</div>
-  ${t.observacion_recepcion?`<p style="margin:10px 0 0"> ${esc(t.observacion_recepcion)}</p>`:''}${t.observacion_limpieza?`<p class="mu" style="margin:6px 0 0">Tu observación: ${esc(t.observacion_limpieza)}</p>`:''}
-  <div class="bt">${bt.map(b=>`<button class="${b[2]}" onclick="cambiarLimp('${id}','${b[0]}')">${b[1]}</button>`).join('')}</div></div>`}).join(''):'<p class="mu" style="padding:20px;text-align:center">No hay unidades con check-out hoy ni pendientes de limpieza.</p>';
+ const L=data.slice().sort((a,b)=>(b.hay_ingreso-a.hay_ingreso)||String(a.hora_llegada||'99').localeCompare(String(b.hora_llegada||'99'))||a.edificio.localeCompare(b.edificio)||a.unidad_codigo.localeCompare(b.unidad_codigo,'es',{numeric:true}));
+ const G={urgentes:[],proceso:[],pendientes:[],ocupadas:[],listas:[]};L.forEach(t=>G[limpGrupo(t)].push(t));
+ const secs=[['urgentes','Urgentes · llega huésped hoy'],['proceso','En proceso'],['pendientes','Por limpiar'],['ocupadas','Aún ocupadas'],['listas','Listas hoy']];
+ const kp=[['urgentes','Urgentes',G.urgentes.length,'bad'],['pendientes','Por limpiar',G.pendientes.length,''],['proceso','En proceso',G.proceso.length,'info'],['ocupadas','Ocupadas',G.ocupadas.length,''],['listas','Listas',G.listas.length,'ok']];
+ $('#lr').innerHTML=L.length?`<div class="lt-kpis">${kp.map(k=>`<button type="button" class="lt-kpi ${k[3]}${k[2]?'':' cero'}" onclick="limpIr('lts-${k[0]}')"><b>${k[2]}</b><span>${k[1]}</span></button>`).join('')}</div>`:'';
+ if(!L.length){$('#tl').innerHTML='<div class="lt-empty"><b>Todo al día</b>No hay unidades con check-out hoy ni pendientes de limpieza.</div>';return}
+ $('#tl').innerHTML=secs.filter(s=>G[s[0]].length).map(s=>{
+  const body=`<div class="lt-grid">${G[s[0]].map(limpTarjeta).join('')}</div>`;
+  return s[0]==='listas'?`<details class="lt-sec" id="lts-${s[0]}"><summary><h2>${s[1]}<span>${G[s[0]].length}</span></h2></summary>${body}</details>`:`<section class="lt-sec" id="lts-${s[0]}"><h2>${s[1]}<span>${G[s[0]].length}</span></h2>${body}</section>`;
+ }).join('');
 }
 // ---------- Limpieza: recepción (clic en el código de unidad) ----------
 function abrirLimp(uid){
@@ -5026,7 +5116,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.13.1';
+const VERSION_ACTUAL='3.14.0';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
