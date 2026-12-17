@@ -2679,7 +2679,7 @@ async function abrirDr(id){
  gv=gq.data,aviso=antec(hq.data||[]),
  cobro=dead?`<div class="al ${pend?'r':''}">${r.estado==='cancelada'?'Reserva cancelada':'No-show'}${r.motivo_cancelacion?': '+esc(r.motivo_cancelacion):''}${r.no_show_nota?': '+esc(r.no_show_nota):''}${pend?` · cargo pendiente de cobro <b>${clp(pend)}</b> (conviene cobrarlo, pero no es obligatorio)`:''}</div>`:'';
  D.innerHTML=topConUid(uidReservaReal)+grupoHtml+`<div class="dr-head" style="margin:10px 0 4px"><b style="font-size:20px">${esc(r.huesped_nombre_copia)}</b> <span class="tp" style="display:inline">${esc(G.uid_huesped||'')}</span><br><span class="mu">${r.estado.replace('_',' ')} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)} · ${r.noches} noches${r.entrada_real?' · entró '+fmtFechaHoraSantiago(r.entrada_real):''}${r.salida_real?' · salió '+fmtFechaHoraSantiago(r.salida_real):''}</span></div>${r.observaciones?`<div class="al" style="font-size:13px;padding:10px 12px;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere"> <b>Observaciones de la reserva:</b> ${esc(r.observaciones)}</div>`:''}
- <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioUnidad()">Cambiar unidad</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
+ <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioUnidad()">Cambiar unidad</button>':''}${esAdminPlus(S.perfil?.rol)&&['tentativa','confirmada','en_casa','check_out'].includes(r.estado)?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioEstadoReserva()">Cambiar estado de reserva</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
  ${aviso}${cobro}${(n.data||[]).map(x=>`<div class="al ${x.gravedad>1?'r':''}"> ${esc(x.nota)} <span class="mu">${fmtFechaSantiago(x.creado_en)}</span></div>`).join('')}
  <div class="dg"><div>
  <div class="sec c1"><h4 class="st"> Huésped</h4>${u.edificios.requiere_documento?'':'<p class="mu" style="margin-top:0">Acceso remoto: documento no requerido</p>'}<div class="g2">${F('gname','Nombre completo',G.nombre_completo||r.huesped_nombre_copia)}${SEL('gd','Tipo doc.',['','rut','pasaporte','dni','otro'],G.tipo_documento||'')}${F('gn','N° documento',G.numero_documento)}${F('gt','Teléfono',G.telefono)}${F('gna','Nacionalidad',G.nacionalidad)}${F('gc','Ciudad',G.ciudad_origen)}</div></div>
@@ -3004,6 +3004,46 @@ async function cancelarReservaFallbackPMS(r,motivo){
   (rpc.error?'. Error RPC: '+rpc.error.message:'. El RPC terminó sin error, pero no cambió el estado.')
  )};
 }
+function abrirCambioEstadoReserva(){
+ const r=S.cur;
+ if(!r?.id||!esAdminPlus(S.perfil?.rol))return msg('Solo Administración, Gerencia y SysAdmin pueden cambiar el estado.',1);
+ const estados=[['tentativa','Tentativa'],['confirmada','Confirmada'],['en_casa','En casa · Check-in'],['check_out','Check-out']];
+ if(!estados.some(x=>x[0]===r.estado))return msg('Esta reserva no admite cambios manuales de estado.',1);
+ const sugerido=r.estado==='confirmada'?'en_casa':r.estado==='en_casa'?'check_out':'confirmada';
+ const opciones=estados.map(([v,t])=>'<option value="'+v+'" '+(v===sugerido?'selected':'')+'>'+t+'</option>').join('');
+ const aviso=r.estado==='check_out'
+  ?'<div class="al" style="margin-top:12px">La reserva ya tiene un check-out registrado. Al reactivarla se limpiarán sus marcas de entrada/salida; la tarea de limpieza existente no se eliminará automáticamente.</div>'
+  :'<div class="al" style="margin-top:12px">Los cambios se registrarán en la auditoría. Al elegir Check-in se guardará la hora real de entrada. Al elegir Check-out se ejecutará el proceso completo y se generará/actualizará la tarea de limpieza.</div>';
+ $('#mo').innerHTML=`<div style="width:min(540px,95vw);max-height:90vh;overflow:auto;background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:20px;box-sizing:border-box">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h3 style="margin:0 0 5px">Cambiar estado de reserva</h3><p class="mu" style="margin:0">${esc(r.uid_reserva||'')} · ${esc(r.huesped_nombre_copia||'')}</p></div><button type="button" onclick="cerrar()" aria-label="Cerrar">✕</button></div>
+  <div class="sec c1" style="margin-top:14px"><div class="mu" style="font-size:12px">Estado actual</div><b style="font-size:16px">${esc((estados.find(x=>x[0]===r.estado)||[r.estado,r.estado])[1])}</b></div>
+  <label style="margin-top:12px">Nuevo estado<select id="adminNuevoEstado" style="width:100%;box-sizing:border-box">${opciones}</select></label>
+  <div class="sec c2" style="margin-top:12px"><h4 class="st">Datos del check-out</h4><p class="mu" style="margin-top:0">Solo se utilizarán si el estado elegido es Check-out.</p><label>Nota para el perfil del huésped (opcional)<textarea id="adminEstadoNota" rows="2" placeholder="Ej.: observación sobre la estadía"></textarea></label><label style="margin-top:8px">Observaciones para limpieza (opcional)<textarea id="adminEstadoLimpieza" rows="3" placeholder="Ej.: estado de la habitación, objetos olvidados…"></textarea></label></div>
+  ${aviso}
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button type="button" onclick="cerrar()">Cancelar</button><button type="button" class="p" onclick="guardarCambioEstadoReserva()">Aplicar cambio</button></div>
+ </div>`;
+ $('#mo').style.display='grid';
+}
+async function guardarCambioEstadoReserva(){
+ const r=S.cur;
+ if(!r?.id||!esAdminPlus(S.perfil?.rol))return msg('No tienes permiso para cambiar el estado de esta reserva.',1);
+ const estado=$('#adminNuevoEstado')?.value;
+ if(!['tentativa','confirmada','en_casa','check_out'].includes(estado))return msg('Selecciona un estado válido.',1);
+ if(estado===r.estado)return msg('Selecciona un estado distinto al actual.',1);
+ const nota=$('#adminEstadoNota')?.value?.trim()||null;
+ const limpieza=$('#adminEstadoLimpieza')?.value?.trim()||null;
+ if(estado==='check_out'&&!await pmsConfirm('Se ejecutará el check-out completo: se registrará la salida, se guardará la nota indicada y se generará/actualizará la tarea de limpieza. ¿Continuar?'))return;
+ const id=r.id;
+ const {error}=await sb.rpc('administracion_cambiar_estado_reserva',{p_reserva_id:id,p_estado:estado,p_nota:nota,p_obs_limpieza:limpieza});
+ if(error)return msg(errTxt(error),1);
+ cerrar();
+ const ok=await sincronizarReservaUI(id,true);
+ if(ok!==false){
+  msg('Estado de la reserva actualizado a '+({tentativa:'Tentativa',confirmada:'Confirmada',en_casa:'En casa',check_out:'Check-out'}[estado]));
+  if(estado==='check_out')notificarLimpiezaPush(id).catch(()=>{});
+ }
+}
+
 async function accion(k){
  const r0=S.cur;if(!r0)return;
  let cancelacionFallback=false,cargoCancelacion=null,motivoCancelacionUsado=null,cancelacionPreSaveFallida=false;
