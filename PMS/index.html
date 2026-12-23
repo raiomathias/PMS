@@ -30,8 +30,12 @@ header b{margin-right:auto}
 .confirmada{background:#2563eb}.en_casa{background:#16a34a}.check_out{background:#6b7280}
 .tentativa{background:repeating-linear-gradient(45deg,#d97706,#d97706 6px,#f59e0b 6px,#f59e0b 12px)}
 /* v3.15.0 · Tentativas sin confirmar: parpadeo amarillo/blanco desde las 13:00 del día de check-in (o siempre si la fecha ya pasó) */
-@keyframes tentParpadeo{0%,100%{background:#facc15;color:#422006}50%{background:#ffffff;color:#92400e}}
-body.tent-13 .tent-hoy,.tent-vencida{animation:tentParpadeo 1.2s ease-in-out infinite}
+/* v3.17.1 · Anima solo la opacidad de una capa blanca: animar el color de fondo repintaba toda la grilla en cada cuadro */
+@keyframes tentParpadeo{0%,100%{opacity:0}50%{opacity:1}}
+body.tent-13 .tent-hoy,.tent-vencida{background:#facc15!important;color:#422006!important;isolation:isolate}
+body.tent-13 .tent-hoy::before,.tent-vencida::before{content:'';position:absolute;inset:1.5px;z-index:-1;border-radius:5px;background:#fff;pointer-events:none;will-change:opacity;animation:tentParpadeo 1.2s ease-in-out infinite}
+.gar.tentativa::before{inset:3px!important}
+.m-res.tent-hoy,.m-res.tent-vencida{position:relative}
 .cl-hora{display:grid;grid-template-columns:48px 1fr 32px;gap:8px;align-items:center;font-size:12px;margin:4px 0}.cl-hora-bar{display:block;height:10px;border-radius:5px;background:var(--bd)}.cl-hora-bar i{display:block;height:100%;border-radius:5px}.cl-hora b{text-align:right}
 #mo.stats-full>.cl-m{padding:0!important;background:var(--bg)!important;overflow:auto;-webkit-overflow-scrolling:touch}
 .cl-m{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
@@ -915,10 +919,10 @@ h4{border-bottom:1px solid var(--bd);padding-bottom:8px;font-weight:700;letter-s
  .et .tp{background:none!important;padding:0!important;display:block!important;font-size:12px;color:var(--mu)}
  .ed .et{font-size:11px;font-weight:700;letter-spacing:.06em}
  .blq{overflow:clip;border-radius:7px;padding:0;font-size:12px;box-shadow:0 1px 2px rgba(15,23,42,.18)}
- .blq .blq-in{display:block;max-width:100%;box-sizing:border-box;padding:6px 9px;overflow:hidden;will-change:transform}
+ .blq .blq-in{display:block;max-width:100%;box-sizing:border-box;padding:6px 9px}
  .blq.has-parking .blq-in{padding-right:28px}
- .blq b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .blq small{font-size:11px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .blq b{font-weight:600;overflow:clip;text-overflow:ellipsis;white-space:nowrap}
+ .blq small{font-size:11px;opacity:.9;overflow:clip;text-overflow:ellipsis;white-space:nowrap}
  .blq small strong{font-weight:700}
  .blq.tentativa{background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1.5px #d97706}
  [data-theme=dark] .blq.tentativa{background:#3b2a0a;color:#fbbf24}
@@ -1048,10 +1052,10 @@ body.limp-mode #tl{max-width:none;margin:0;padding:0}
 }
 </style>
 </head><body>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.17.0</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.17.1</div></div>
 <div id="app" style="display:none">
 <header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span class="sr-badge" data-sr-badge hidden></span><span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button><button onclick="cerrarMenus();abrirSinRespaldo()"><span data-ic="alert"></span>Sin respaldo<span class="sr-badge" data-sr-badge hidden></span></button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span class="sr-badge" data-cd-badge hidden></span><span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirControlDiario()"><span data-ic="alert"></span>Control diario<span class="sr-badge" data-cd-badge hidden></span></button><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
-<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.17.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.17.1</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span><span class="m-nav-badge" data-mas-badge hidden></span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
@@ -1123,7 +1127,7 @@ const ED_ROLES_TODOS=['administracion','gerencia','sysadmin','system_admin','sys
 const MOV=['tentativa','confirmada','en_casa'];let DRG=null,DRGsup=false,PT=null;
 const LIM={sucia:['','S','#dc2626','Sucia'],en_proceso:['','P','#2563eb','En proceso'],limpia:['','L','#16a34a','Limpia'],defectuosa:['','D','#eab308','Defectuosa']};
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clp=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n||0);
+const CLP_FMT=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}),clp=n=>CLP_FMT.format(n||0);
 const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const diff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
 const ZONA_HORARIA_PMS='America/Santiago';
@@ -2116,19 +2120,34 @@ function dibujar(){
    const parkIcon=r.usa_estacionamiento?'<span class="park-badge" title="Esta reserva tiene estacionamiento" aria-label="Estacionamiento">P</span>':'';
    b+=`<div class="blq ${r.estado}${tentClase(r)}${r.estado==='en_casa'&&debe>0?' saldo-pendiente':''}${S.gar[r.id]?' gar':''}${parkIcon?' has-parking':''}" data-r="${r.id}" style="left:${left}px;width:${right-left-2}px" title="${esc(r.huesped_nombre_copia||'')} · ${r.estado} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)}">${parkIcon}${txt}${MOV.includes(r.estado)&&z<=ND?'<span class="rz" title="Arrastra para extender o acortar"></span>':''}</div>`}
   h+=`<div class="fila"><div class="et" data-u="${u.id}" style="cursor:pointer" title="Limpieza"><div><b>${esc(u.codigo)}</b><span class="tp">${esc(u.tipos_unidad?.nombre||'')}</span></div></div><div class="dias" data-u="${u.id}" style="width:${ND*W}px">${b}${selHtml(u.id)}</div></div>`}
- $('#gw').innerHTML=h;barra();blqStick();
+ $('#gw').innerHTML=h;barra();blqMedir();blqStick();
 }
 // Desplaza el texto de las barras que comienzan antes del borde visible para que el nombre siga a la vista.
+// v3.17.1 · Se ejecuta en cada cuadro del scroll: no lee medidas del DOM y solo escribe en las barras que cruzan el borde.
+let BLQ_GEO=[],BLQ_SL=null,BLQ_VIS=null;
+// Oculta las barras lejanas: el navegador solo pinta lo visible más un margen a cada lado.
+function blqVentana(sl,vw){
+ BLQ_VIS=sl;const a=sl-vw*.35,z=sl+vw*1.35;
+ for(const x of BLQ_GEO){const v=(x.l+x.w>a&&x.l<z)||x.b===DRG?.b;if(v!==x.v){x.v=v;x.b.style.display=v?'':'none'}}
+}
+function blqMedir(){
+ const antes=BLQ_SL;BLQ_SL=BLQ_VIS=null;BLQ_GEO=[];
+ document.querySelectorAll('#gw .blq').forEach(b=>{const i=b.querySelector('.blq-in');if(i)BLQ_GEO.push({b,v:true,i,l:parseFloat(b.style.left)||0,w:parseFloat(b.style.width)||0,off:0})});
+ if(antes!==null)blqVentana(antes,innerWidth); // antes de que el navegador calcule posiciones
+}
 function blqStick(){
  const g=$('#gw');if(!g||document.body.classList.contains('mobile-pms'))return;
- const sl=g.scrollLeft;
- g.querySelectorAll('.blq').forEach(b=>{
-  const i=b.querySelector('.blq-in');if(!i)return;
-  const l=b.offsetLeft,w=b.offsetWidth,off=Math.max(0,Math.min(sl-l,w-48));
-  i.style.transform=off?'translateX('+off+'px)':'';i.style.maxWidth=off?(w-off)+'px':'';
- });
+ const sl=g.scrollLeft;if(sl===BLQ_SL)return; // scroll vertical: nada que mover
+ BLQ_SL=sl;
+ if(BLQ_VIS===null||Math.abs(sl-BLQ_VIS)>160)blqVentana(sl,innerWidth);
+ for(const x of BLQ_GEO){
+  if(!x.v)continue;
+  const off=Math.max(0,Math.min(sl-x.l,x.w-48));if(off===x.off)continue;
+  x.off=off;x.i.style.transform=off?'translateX('+off+'px)':'';x.i.style.maxWidth=off?(x.w-off)+'px':'';
+ }
 }
 $('#gw').addEventListener('scroll',()=>{if(!window.__blqRaf)window.__blqRaf=requestAnimationFrame(()=>{window.__blqRaf=0;blqStick()})},{passive:true});
+window.addEventListener('resize',()=>{BLQ_SL=BLQ_VIS=null;blqStick()});
 $('#gw').onclick=e=>{if(DRGsup)return;const et=e.target.closest('.et[data-u]');if(et)return abrirLimp(et.dataset.u);const lc=e.target.closest('.lc[data-u]');if(lc){S.sel={u:lc.dataset.u,a:lc.dataset.date,b:lc.dataset.date};dibujar();return}const b=e.target.closest('.blq');if(b)return abrirDr(b.dataset.r);
  const d=e.target.closest('.dias[data-u]');if(d){const f=addD(S.ini,Math.floor((e.clientX-d.getBoundingClientRect().left)/W)),q=S.sel;S.sel=e.shiftKey&&q&&q.u===d.dataset.u?{u:q.u,a:q.a,b:f}:{u:d.dataset.u,a:f,b:f};dibujar()}};
 // ---------- Scroll horizontal nativo + expansión por bordes ----------
@@ -5396,7 +5415,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.17.0';
+const VERSION_ACTUAL='3.17.1';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
