@@ -203,7 +203,15 @@ h4{font-size:16px;margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 .nd.on{border-color:var(--ac);outline:2px solid var(--ac)}
 .nd .bar{width:100%;height:44px;background:var(--bg);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}.nd .bar i{display:block;width:100%}
 /* ---- Garantía / arrastre / cancelaciones ---- */
-.blq.gar{background:#dc2626!important}
+.blq.gar:not(.tentativa){background:#dc2626!important}
+.blq.gar.tentativa{box-shadow:inset 0 0 0 3px #dc2626} /* conserva el color y el parpadeo de la tentativa */
+.sr-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;line-height:1;box-sizing:border-box}
+[data-sr-badge][hidden]{display:none!important}.m-nav-badge[data-sr-badge]{display:grid}.menu-drop button .sr-badge{margin-left:auto}
+.sr-tel{display:inline-flex;align-items:center;min-height:44px;color:#2563eb;font-weight:600;text-decoration:none}[data-theme=dark] .sr-tel{color:#93c5fd}
+.sr-card{padding:0}.sr-card>button{display:grid;gap:3px;width:100%;border:0;background:transparent;color:inherit;text-align:left;font-weight:400;white-space:normal;padding:10px 12px}
+.sr-card>.sr-tel{padding:0 12px;margin-top:-6px}.sr-chips{grid-template-columns:repeat(2,1fr)}
+.stats-table .sr-tel{min-height:0}.mobile-menu-item .mm-label .sr-badge{font-size:11px!important;line-height:1!important;vertical-align:middle;margin-left:6px}
+.sr-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sr-tools button.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .rz{position:absolute;right:0;top:0;bottom:0;width:10px;cursor:ew-resize;border-radius:0 8px 8px 0;touch-action:none}
 .rz:hover{background:rgba(255,255,255,.4)}
 .blq.arr{opacity:.88;z-index:6;pointer-events:none;box-shadow:0 8px 18px rgba(0,0,0,.35)}
@@ -734,6 +742,7 @@ button:disabled .button-lucide-icon{opacity:.7}
  .m-bar.cont-r{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
  .m-bar.debe::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:99px;background:#fde047;box-shadow:0 0 0 1.5px var(--c)}
  :is(.m-bar,.m-res,.m-badge,.m-legend i).confirmada{--c:#2563eb}:is(.m-bar,.m-res,.m-badge,.m-legend i).en_casa{--c:#16a34a}:is(.m-bar,.m-res,.m-badge,.m-legend i).tentativa{--c:#d97706}:is(.m-bar,.m-res,.m-badge,.m-legend i).check_out{--c:#64748b}:is(.m-bar,.m-res,.m-badge,.m-legend i).bloqueado{--c:#475569}
+ .m-bar.gar:not(.tentativa){background:#dc2626}.m-bar.gar.tentativa{box-shadow:inset 0 0 0 2.5px #dc2626}.m-legend i.gar{background:#dc2626}
  .m-bar.bloqueado{background:repeating-linear-gradient(135deg,#64748b 0 6px,#475569 6px 12px)}
  .m-legend i.bloqueado{background:repeating-linear-gradient(135deg,#64748b 0 3px,#475569 3px 6px)}
  .m-bar.tentativa{background:color-mix(in srgb,#d97706 16%,var(--pn));color:#b45309;box-shadow:inset 0 0 0 1.5px #d97706}
@@ -1039,12 +1048,12 @@ body.limp-mode #tl{max-width:none;margin:0;padding:0}
 }
 </style>
 </head><body>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.15.3</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.16.0</div></div>
 <div id="app" style="display:none">
-<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
-<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.15.3</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
+<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span class="sr-badge" data-sr-badge hidden></span><span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button><button onclick="cerrarMenus();abrirSinRespaldo()"><span data-ic="alert"></span>Sin respaldo<span class="sr-badge" data-sr-badge hidden></span></button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.16.0</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
-<div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
+<div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span><span class="m-nav-badge" data-sr-badge hidden></span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
 // ====== CONFIGURACIÓN: pega aquí tus datos (Supabase → Project Settings → API) ======
 const SB_URL='https://pnakzbuncxsgxmbtjwuf.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBuYWt6YnVuY3hzZ3htYnRqd3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3MzA3MTgsImV4cCI6MjEwNjMwNjcxOH0.ppQrMVI79xNEhHC1-llQ7hzq4JOwPHEJisEnRJ1nFZU';
@@ -1250,7 +1259,7 @@ try{document.documentElement.dataset.theme=localStorage.t||(matchMedia('(prefers
 
 // ---------- Sesión ----------
 const emailDe=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'.')+'@pms.local';
-// v3.15.3 · Inicio de sesión: estado "Entrando…" y mensajes distintos para clave incorrecta y servidor sin respuesta.
+// v3.15.2 · Inicio de sesión: estado "Entrando…" y mensajes distintos para clave incorrecta y servidor sin respuesta.
 const PMS_TIMEOUT_LOGIN=15000,MSG_SIN_SERVIDOR='No hay conexión con el servidor. Intenta de nuevo en unos minutos.';
 function conTiempoLimite(pr,ms){let t;return Promise.race([Promise.resolve(pr).finally(()=>clearTimeout(t)),new Promise((_,rej)=>{t=setTimeout(()=>rej(Object.assign(new Error('Tiempo de espera agotado'),{pmsTimeout:true})),ms)})])}
 const esErrorConexion=e=>!!e&&(!!e.pmsTimeout||e.name==='AuthRetryableFetchError'||Number(e.status)>=500||/failed to fetch|load failed|network|timeout|fetch/i.test(String(e.message||'')));
@@ -1426,7 +1435,7 @@ async function refrescarSaldosGrid(){
  S.saldo=Object.fromEntries((sv.data||[]).map(x=>[x.reserva_id,{total:+x.total_a_pagar||0,pagado:+x.total_pagado||0}]));
  S.gar=Object.fromEntries((gp.data||[]).filter(x=>x.pagado<x.monto).map(x=>[x.reserva_id,1]));
  const grid=$('#gw'),scroll=grid?grid.scrollLeft:null;
- dibujar();
+ dibujar();srProgramar();
  if(grid&&Number.isFinite(scroll))grid.scrollLeft=scroll;
 }
 
@@ -1865,6 +1874,7 @@ async function cargar(op={}){
  S.lh={};
  if(lh.error){if(!S.lhMsg){S.lhMsg=1;msg('Falta correr el SQL de limpieza: '+lh.error.message,1)}}else(lh.data||[]).filter(x=>uids.includes(x.unidad_id)).forEach(x=>(S.lh[x.unidad_id]=S.lh[x.unidad_id]||[]).push(x));
  Object.values(S.lh).forEach(a=>a.sort((p,q)=>Date.parse(p.creado_en)-Date.parse(q.creado_en)));
+ srProgramar();
  const gBeforeDraw=$('#gw'),liveScroll=gBeforeDraw?gBeforeDraw.scrollLeft:null;
  dibujar();
  let target=null;
@@ -1911,6 +1921,7 @@ function mobileNuevaReserva(){cerrarMenus();toggleMobileMenu(false);abrirNueva()
 function mobileBuscar(){cerrarMenus();toggleMobileMenu(false);abrirBuscar()}
 // ===== PMS v3.12 · interfaz móvil (iconos, menú y calendario por filas) =====
 const PMS_ICONS={
+ alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
  calendar:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  calendarCheck:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
  plus:'<path d="M5 12h14M12 5v14"/>',
@@ -1971,11 +1982,11 @@ function mobileMenuItem(icon,label,action,extra){return '<button type="button" c
 function mobileMenuGroup(title,items){return '<section class="mobile-menu-group"><h4>'+title+'</h4><div class="mobile-menu-grid">'+items.join('')+'</div></section>'}
 function renderMobileMenu(){
  const c=$('#mobileMenuContent');if(!c)return;const p=S.perfil||{},a=[];
- a.push(mobileMenuGroup('Reservas',[mobileMenuItem('plus','Nueva reserva','nueva'),mobileMenuItem('calendarCheck','Revisar disponibilidad','disponibilidad'),mobileMenuItem('search','Buscar reserva','buscar'),mobileMenuItem('group','Gestionar grupos','grupos')]));
+ a.push(mobileMenuGroup('Reservas',[mobileMenuItem('plus','Nueva reserva','nueva'),mobileMenuItem('calendarCheck','Revisar disponibilidad','disponibilidad'),mobileMenuItem('search','Buscar reserva','buscar'),mobileMenuItem('group','Gestionar grupos','grupos'),mobileMenuItem('alert','Sin respaldo <span class="sr-badge" data-sr-badge hidden></span>','sinrespaldo')]));
  a.push(mobileMenuGroup('In-House',[mobileMenuItem('grid','Catálogo','catalogo'),mobileMenuItem('car','Estacionamiento','estacionamiento'),mobileMenuItem('bed','Hospedados','hospedados'),mobileMenuItem('users','Huéspedes','huespedes')]));
  if(esGerenciaPlus(p.rol))a.push(mobileMenuGroup('Administración',[mobileMenuItem('sliders','Panel administrativo','administracion'),mobileMenuItem('message','Reclamos y sugerencias','reclamos'),mobileMenuItem('chart','Estadísticas','estadisticas'),mobileMenuItem('calendarCheck','Confirmación de llegadas','confirmaciones')]));
  a.push(mobileMenuGroup('Cuenta',[mobileMenuItem('user','Mi perfil','perfil'),mobileMenuItem('lock','Cambiar contraseña','clave'),mobileMenuItem('moon','Cambiar tema','tema'),mobileMenuItem('help','Ayuda','ayuda'),mobileMenuItem('logout','Cerrar sesión','salir','danger')]));
- c.innerHTML=a.join('');
+ c.innerHTML=a.join('');srPintarBadge();
  const nombre=p.nombre_completo||'',ini=nombre.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
  const av=$('#mobileMenuAvatar');if(av)av.textContent=ini||'·';
  const nm=$('#mobileMenuName');if(nm)nm.textContent=nombre;
@@ -1986,7 +1997,7 @@ function toggleMobileMenu(force){
 }
 function mobileMenuAction(action){
  toggleMobileMenu(false);cerrarMenus();
- const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),confirmaciones:()=>abrirConfirmacionesLlegada(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
+ const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),confirmaciones:()=>abrirConfirmacionesLlegada(),sinrespaldo:()=>abrirSinRespaldo(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
  if(actions[action])actions[action]()
 }
 function mobileCambiarEdificio(id){
@@ -2037,7 +2048,7 @@ function dibujarMovil(){
   +'<div class="m-kpi"><b>'+llegadas+'</b><span>Llegadas</span></div>'
   +'<div class="m-kpi"><b>'+salidas+'</b><span>Salidas</span></div>'
   +'<div class="m-kpi'+(sucias?' warn':'')+'"><b>'+sucias+'</b><span>Por limpiar</span></div></div>'
-  +'<div class="m-legend"><span><i class="confirmada"></i>Confirmada</span><span><i class="en_casa"></i>En casa</span><span><i class="tentativa"></i>Tentativa</span><span><i class="check_out"></i>Check-out</span><span><i class="bloqueado"></i>Bloqueo</span></div>'
+  +'<div class="m-legend"><span><i class="confirmada"></i>Confirmada</span><span><i class="en_casa"></i>En casa</span><span><i class="tentativa"></i>Tentativa</span><span><i class="check_out"></i>Check-out</span><span><i class="bloqueado"></i>Bloqueo</span><span><i class="gar"></i>Garantía pendiente</span></div>'
   +'</section><section class="m-grid" aria-label="Calendario de unidades">';
  h+='<div class="m-row m-head"><div class="m-lab">Unidad</div>';
  dias.forEach((x,i)=>{h+='<div class="m-dh'+(x.fecha===hoy?' m-today':'')+(x.finde?' m-we':'')+'" style="grid-column:'+(i+2)+'"><small>'+mobileFecha(x.fecha,{weekday:'short'}).slice(0,3)+'</small><b>'+x.dt.getUTCDate()+'</b><span title="Unidades libres">'+x.libres+'</span></div>'});
@@ -2054,7 +2065,7 @@ function dibujarMovil(){
    const s=Math.max(0,diff(inicio,r.fecha_entrada)),e=Math.min(7,diff(inicio,r.fecha_salida)),bloqueo=r.estado==='bloqueado';
    const saldo=S.saldo?.[r.id]||{total:0,pagado:0},debe=Math.max(0,(+saldo.total||0)-(+saldo.pagado||0));
    const nombre=bloqueo?'Bloqueo':(r.huesped_nombre_copia||'Huésped'),txt=e-s<2?mobileIniciales(nombre):nombre;
-   h+='<button type="button" class="m-bar '+esc(r.estado)+tentClase(r)+(r.fecha_entrada<inicio?' cont-l':'')+(r.fecha_salida>fin?' cont-r':'')+(r.estado==='en_casa'&&debe>0?' debe':'')+'" style="grid-column:'+(s+2)+' / '+(e+2)+'" onclick="abrirDr(\''+r.id+'\')" title="'+esc(nombre)+'"><span>'+esc(txt)+'</span></button>';
+   h+='<button type="button" class="m-bar '+esc(r.estado)+tentClase(r)+(r.fecha_entrada<inicio?' cont-l':'')+(r.fecha_salida>fin?' cont-r':'')+(r.estado==='en_casa'&&debe>0?' debe':'')+(S.gar[r.id]?' gar':'')+'" style="grid-column:'+(s+2)+' / '+(e+2)+'" onclick="abrirDr(\''+r.id+'\')" title="'+esc(nombre)+(S.gar[r.id]?' · Garantía pendiente':'')+'"><span>'+esc(txt)+'</span></button>';
   }
   h+='</div>';
   if(abierta){
@@ -3715,6 +3726,53 @@ function renderConfirmacionesMovil(){
  const dias=(d.por_dia||[]).map(x=>`<div class="cl-m-dia"><b>${esc(fmtFechaDia(x.fecha))}</b><span>${stN(x.total)}</span><span class="ok">✓ ${stN(x.a_tiempo)}</span><span class="warn">${stN(x.tarde)} tarde</span><span class="bad">${stN(x.sin_confirmar)} sin conf.</span></div>`).join('')||'<p class="mu">Sin datos.</p>';
  body.innerHTML=hero+pendHtml+kpis+`<section class="cl-m-sec"><h4>No confirmadas a las 15:00 <span>${filas.length}</span></h4>${lista}</section><section class="cl-m-sec"><h4>Hora de confirmación</h4>${clHorasHtml(d)}<p class="mu cl-m-ley">Azul: antes de 13:00 · Naranjo: 13:00–15:00 · Rojo: después de 15:00</p></section><section class="cl-m-sec"><h4>Por edificio</h4>${eds}</section><section class="cl-m-sec"><h4>Por día</h4>${dias}</section>`;
 }
+// ---------- v3.16.0 · Reservas futuras sin respaldo (todos menos Limpieza) ----------
+// Directas sin ningún pago y reservas en fechas con garantía exigida que no cubren la primera noche.
+const SR={filas:[],dias:7,ed:'',timer:0,seq:0};
+const srPuedeVer=()=>!!S.perfil&&['recepcion',...ADM].includes(rolNormalizado(S.perfil.rol));
+const srProximas=(filas,dias)=>dias?filas.filter(x=>x.fecha_entrada<=addD(hoyStr(),dias)):filas;
+function srPintarBadge(){
+ const n=srPuedeVer()?srProximas(SR.filas,7).length:0;
+ document.querySelectorAll('[data-sr-badge]').forEach(b=>{b.hidden=!n;b.textContent=n>99?'99+':String(n);b.title=n+' reserva(s) sin respaldo que llegan en los próximos 7 días'});
+}
+// Agrupa los refrescos seguidos (navegar el calendario, tiempo real) en una sola consulta.
+function srProgramar(){if(!srPuedeVer())return;clearTimeout(SR.timer);SR.timer=setTimeout(()=>srCargar(),1500)}
+async function srCargar(){
+ if(!srPuedeVer())return null;const seq=++SR.seq;
+ const {data,error}=await sb.rpc('reservas_sin_respaldo');
+ if(seq!==SR.seq)return null;
+ if(error){console.warn('Sin respaldo:',error.message);return error}
+ SR.filas=data||[];srPintarBadge();if($('#sr_body'))srDibujar();return null;
+}
+async function abrirSinRespaldo(){
+ if(!srPuedeVer())return msg('Tu perfil no puede ver las reservas sin respaldo',1);
+ SR.dias=7;SR.ed='';const movil=clMovil();
+ const ed=(S.edificiosPermitidos||[]).map(x=>`<option value="${x.id}">${esc(x.nombre)}</option>`).join(''),sel=`<select id="sr_ed" aria-label="Edificio" onchange="SR.ed=this.value;srDibujar()"><option value="">Todos los edificios</option>${ed}</select>`;
+ const chips=[[7,'Próximos 7 días'],[0,'Todas']].map(x=>`<button type="button" data-sr-dias="${x[0]}" class="${x[0]===7?'on':''}" aria-pressed="${x[0]===7}" onclick="srRango(${x[0]})">${x[1]}</button>`).join('');
+ $('#mo').innerHTML=movil
+  ?`<div class="cl-m"><div class="cl-m-top"><div class="cl-m-title"><b>Sin respaldo</b><small>Llegadas sin abono o garantía</small></div><button type="button" class="cl-m-close" onclick="cerrar()" aria-label="Cerrar">✕</button></div><div class="cl-m-filtros"><div class="cl-m-chips sr-chips" role="group" aria-label="Período">${chips}</div>${sel}</div><div id="sr_body" style="padding:8px 14px 0">Cargando…</div></div>`
+  :`<div class="stats-shell"><div class="stats-head"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin:0">Reservas sin respaldo</h3><span class="mu">Directas sin ningún pago y reservas con garantía exigida que no cubren la primera noche. Es un aviso: no bloquea ni cancela.</span></div><button onclick="cerrar()" aria-label="Cerrar">✕</button></div><div class="sr-tools">${chips}${sel}</div></div><div id="sr_body" style="padding-top:12px">Cargando…</div></div>`;
+ $('#mo').classList.add('stats-full');$('#mo').style.display='grid';
+ const error=await srCargar();
+ if(error&&$('#sr_body'))$('#sr_body').innerHTML=`<div class="al r"><b>No se pudo cargar la lista.</b><br>${esc(errTxt(error))}</div>`;
+}
+function srRango(d){SR.dias=d;document.querySelectorAll('[data-sr-dias]').forEach(b=>{const on=+b.dataset.srDias===d;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});srDibujar()}
+function srAbrir(id){cerrar();abrirDr(id)}
+function srDibujar(){
+ const body=$('#sr_body');if(!body)return;
+ const L=srProximas(SR.filas,SR.dias).filter(x=>!SR.ed||x.edificio_id===SR.ed),total=L.reduce((a,x)=>a+stN(x.falta),0),hoy=hoyStr(),man=addD(hoy,1);
+ const CAN={directo:'Directa',booking:'Booking',airbnb:'Airbnb',expedia:'Expedia'},canal=x=>CAN[x.canal]||x.canal;
+ const dia=f=>(f===hoy?'Hoy · ':f===man?'Mañana · ':'')+fmtFechaDia(f),motivo=x=>x.exigida?'Garantía exigida'+(stN(x.pagado)?' · pagó '+clp(x.pagado):''):'Sin abono';
+ const tel=x=>{const t=String(x.telefono||'').trim(),n=t.replace(/[^\d+]/g,'');return n.length>=8?`<a class="sr-tel" href="tel:${esc(n)}">${esc(t)}</a>`:''};
+ if(!L.length){body.innerHTML='<div class="cl-m-hero ok"><b>✓</b><span>No hay reservas sin respaldo'+(SR.dias?' en los próximos 7 días':'')+'</span></div>';return}
+ const hero=`<div class="cl-m-hero bad"><b>${L.length}</b><span>reserva${L.length===1?'':'s'} sin respaldo · falta${L.length===1?'':'n'} ${clp(total)} por la primera noche</span></div>`;
+ if(document.querySelector('#mo .cl-m')){
+  let ult='';
+  body.innerHTML=hero+L.map(x=>{const cab=x.fecha_entrada!==ult?`<div class="cl-m-fecha">${esc(dia(x.fecha_entrada))}</div>`:'';ult=x.fecha_entrada;return cab+`<div class="cl-m-card sr-card"><button type="button" onclick="srAbrir('${esc(x.reserva_id)}')"><span class="cl-m-card-top"><b>${esc(x.edificio)} · ${esc(x.unidad)}</b><em>${clp(x.falta)}</em></span><span class="cl-m-card-name">${esc(x.huesped||'Huésped')}</span><small>${esc(canal(x))} · ${stN(x.noches)} noche${stN(x.noches)===1?'':'s'} · ${esc(motivo(x))}${tel(x)?'':' · Sin teléfono'}</small></button>${tel(x)}</div>`}).join('');
+ }else{
+  body.innerHTML=hero+'<div class="stats-card"><div style="overflow:auto"><table class="stats-table"><thead><tr><th>Llegada</th><th>Edificio</th><th>Unidad</th><th>Huésped</th><th>Teléfono</th><th>Canal</th><th>Motivo</th><th class="num">Noches</th><th class="num">Falta</th><th></th></tr></thead><tbody>'+L.map(x=>`<tr><td>${esc(dia(x.fecha_entrada))}</td><td>${esc(x.edificio)}</td><td>${esc(x.unidad)}</td><td>${esc(x.huesped||'Huésped')}</td><td>${tel(x)||'<span class="mu">Sin teléfono</span>'}</td><td>${esc(canal(x))}</td><td>${esc(motivo(x))}</td><td class="num">${stN(x.noches)}</td><td class="num"><b>${clp(x.falta)}</b></td><td><button type="button" onclick="srAbrir('${esc(x.reserva_id)}')">Abrir</button></td></tr>`).join('')+'</tbody></table></div></div>';
+ }
+}
 async function abrirEstadisticas(){
  if(!esGerenciaPlus(S.perfil?.rol))return msg('Solo Gerencia+ puede ver las estadísticas',1);
  ST.tab='resumen';const ed=S.edificiosPermitidos||[];
@@ -4164,7 +4222,7 @@ const ADM=['administracion','gerencia','sysadmin','system_admin','systemadmin'];
 function garHtml(r,v){
  if(!v||!v.requiere||!['tentativa','confirmada','en_casa','check_out'].includes(r.estado))return'';
  const falta=Math.max(0,v.monto-v.pagado),adm=esAdminPlus(S.perfil?.rol);
- if(v.pagado>=v.monto)return`<div class="gar-box ok"><div class="gt"> GARANTÍA PAGADA</div><div class="gm">${clp(v.pagado)}</div><div class="mu">Cuenta como pago de la primera noche y ya está descontada del total. No se devuelve.</div></div>`;
+ if(v.pagado>=v.monto)return`<div class="gar-box ok"><div class="gt"> GARANTÍA CUBIERTA</div><div class="gm">${clp(v.monto)}</div><div class="mu">Los pagos de la reserva (${clp(v.pagado)}) cubren la primera noche y ya están descontados del total. No se devuelve.</div></div>`;
  if(v.omitida)return`<div class="gar-box om"><div class="gt">GARANTÍA OMITIDA</div><div class="gm">${clp(v.monto)}</div><div class="mu">Omitida por <b>${esc(v.omitida_por_nombre||'—')}</b>${v.omitida_en?' · '+v.omitida_en.slice(0,10):''}<br>Motivo: ${esc(v.omitida_motivo||'')}</div>${adm?'<button style="margin-top:8px" onclick="reactivarGarantia()">Volver a exigir garantía</button>':''}</div>`;
  return`<div class="gar-box no"><div class="gt"> GARANTÍA PENDIENTE</div><div class="gm">${clp(falta)}</div><div class="mu">Equivale a la primera noche${v.pagado?' · ya pagado '+clp(v.pagado):''}. Al registrarla se descuenta del total de la estadía (no se devuelve). Es solo un aviso: la reserva sigue su curso.</div>
  <div class="g2" style="margin-top:8px">${SEL('gk','Método',['efectivo','transferencia','webpay','tarjeta_debito','tarjeta_credito'],'efectivo')}${F('gx','ID transacción (si no es efectivo)')}</div>
@@ -4526,7 +4584,7 @@ async function pGar(){
  const fechaTxt=f=>new Date(f+'T00:00:00Z').toLocaleDateString('es-CL',{day:'numeric',month:'long',timeZone:'UTC'});
  const fechaRango=(a,b)=>a===b?fechaTxt(a):fechaTxt(a)+' – '+fechaTxt(b)+(a.slice(0,4)!==b.slice(0,4)?' de '+b.slice(0,4):'');
  $('#pc').innerHTML=`<h4 style="margin-top:0">Exigir garantía en fechas y unidades</h4>
- <p class="mu">Si alguna noche de una reserva cae en una fecha marcada para su unidad, la reserva pide garantía: el valor de su primera noche, que se descuenta del total y no se devuelve. Es solo un aviso (la reserva se puede hacer igual) y la reserva se ve en rojo en la grilla.</p>
+ <p class="mu">Si alguna noche de una reserva cae en una fecha marcada para su unidad, la reserva pide garantía: el valor de su primera noche, que se descuenta del total y no se devuelve. Se cumple con cualquier pago que cubra ese valor. Es solo un aviso (la reserva se puede hacer igual) y la reserva se ve en rojo en la grilla.</p>
  <div class="g2"><label>Desde<input type="date" id="gf1" value="${hoy}"></label><label>Hasta (inclusive)<input type="date" id="gf2" value="${hoy}"></label></div>
  <label style="${cb};margin:10px 0 4px"><input type="checkbox" onchange="gSelAll(this)"> <b>Seleccionar todas las unidades</b></label>
  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px">${h}</div>
@@ -5282,7 +5340,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.15.3';
+const VERSION_ACTUAL='3.16.0';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
@@ -5517,7 +5575,7 @@ window.gmPuedeGestionarFinanzas = gmPuedeGestionarFinanzas;
 const FAQ_PMS = [
  {cat:'Primeros pasos',icon:'',items:[
   ['¿Qué es el PMS y qué puedo gestionar aquí?','Es el sistema de gestión hotelera para administrar reservas, huéspedes, grupos, pagos, cargos adicionales, estacionamiento, limpieza y tareas administrativas. Las opciones visibles dependen de tu rol y de los edificios que tengas autorizados.'],
-  ['¿Qué significan los colores de la planilla?','En las reservas, azul indica confirmada; verde indica huésped en casa; gris indica check-out; naranjo indica tentativa; gris oscuro identifica bloqueos y rojo puede indicar garantía pendiente. En limpieza: verde es limpia, azul es en proceso, rojo es sucia y amarillo es defectuosa. Además, una reserva de huésped que está en casa y mantiene saldo pendiente puede destacarse en amarillo: revisa el saldo en la ficha, porque ese amarillo es una advertencia de pago, no el estado de limpieza.'],
+  ['¿Qué significan los colores de la planilla?','En las reservas, azul indica confirmada; verde indica huésped en casa; gris indica check-out; naranjo indica tentativa; gris oscuro identifica bloqueos y rojo indica garantía pendiente (en una tentativa se ve como borde rojo). En limpieza: verde es limpia, azul es en proceso, rojo es sucia y amarillo es defectuosa. Además, una reserva de huésped que está en casa y mantiene saldo pendiente puede destacarse en amarillo: revisa el saldo en la ficha, porque ese amarillo es una advertencia de pago, no el estado de limpieza.'],
   ['¿Qué significa que una operación se esté guardando?','El PMS está intentando registrar los cambios. Espera a que termine y no pulses repetidamente el botón. Después, verifica que el cambio aparezca en la ficha; si tarda o falla, comprueba el resultado antes de volver a intentar.'],
   ['¿Debo recargar la página después de cada operación?','No debería ser necesario en el uso normal. Espera unos segundos y comprueba la vista o vuelve a abrir el registro. Si solo se actualiza después de recargar, informa el problema: puede ser una falla de sincronización visual.']
  ]},
