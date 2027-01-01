@@ -144,6 +144,27 @@ begin
   limit greatest(1, least(coalesce(p_limite, 6), 20));
 end $f$;
 
+-- Reservas activas del huésped que se cruzan con esas fechas. De otro edificio solo se sabe que existe.
+create or replace function public.reservas_cruzadas_huesped(p_huesped uuid, p_entrada date, p_salida date)
+returns table(id uuid, nombre text, unidad text, entrada date, salida date, estado text)
+language plpgsql stable security definer
+set search_path to 'pg_catalog', 'public', 'auth', 'pg_temp'
+as $f$
+begin
+  if auth.uid() is null or coalesce(public.pms_rol(), '') not in ('recepcion', 'administracion', 'gerencia', 'sysadmin') then
+    raise exception 'Sesión o rol no autorizado';
+  end if;
+  return query
+  select case when v.ve then r.id end, h.nombre_completo, case when v.ve then e.nombre || ' ' || u.codigo end,
+    case when v.ve then r.fecha_entrada end, case when v.ve then r.fecha_salida end, case when v.ve then r.estado::text end
+  from public.reservas r join public.huespedes h on h.id = r.huesped_id
+  join public.unidades u on u.id = r.unidad_id join public.edificios e on e.id = u.edificio_id
+  cross join lateral (select public.puede_ver_edificio(u.edificio_id) ve) v
+  where r.huesped_id = p_huesped and r.estado in ('tentativa', 'confirmada', 'en_casa')
+    and r.fecha_entrada < p_salida and r.fecha_salida > p_entrada
+  order by v.ve desc, r.fecha_entrada, r.id limit 10;
+end $f$;
+
 -- Reserva grupal: única diferencia con la versión anterior, aceptar una ficha de otro edificio.
 CREATE OR REPLACE FUNCTION public.crear_reserva_grupal_completa(p_nombre_grupo text, p_reservas jsonb, p_pago jsonb DEFAULT NULL::jsonb, p_observaciones_grupo text DEFAULT NULL::text)
  RETURNS jsonb
@@ -271,8 +292,10 @@ $function$;
 revoke all on function public.pms_clave_nombre(text), public.pms_clave_telefono(text) from public, anon;
 grant execute on function public.pms_clave_nombre(text), public.pms_clave_telefono(text) to authenticated;
 revoke all on function public.buscar_huespedes_parecidos(text, text, text), public.pms_huesped_existe(uuid),
+  public.reservas_cruzadas_huesped(uuid, date, date),
   public.registrar_huesped_distinto(uuid, uuid[], text), public.buscar_huespedes_reserva(text, text, integer) from public, anon;
 grant execute on function public.buscar_huespedes_parecidos(text, text, text), public.pms_huesped_existe(uuid),
+  public.reservas_cruzadas_huesped(uuid, date, date),
   public.registrar_huesped_distinto(uuid, uuid[], text), public.buscar_huespedes_reserva(text, text, integer) to authenticated, service_role;
 
 commit;

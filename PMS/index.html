@@ -108,7 +108,7 @@ label{display:grid;gap:2px;font-size:12px;color:var(--mu)}
 #pmsNativeDialog .pnd-title{margin:0 0 12px;font-size:20px}
 #pmsNativeDialog .pnd-message{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px;line-height:1.5}
 #pmsNativeDialog .pnd-field{display:block;width:100%;min-height:110px;box-sizing:border-box;resize:vertical;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:0}
-#pmsNativeDialog .par-l{display:grid;gap:8px}#pmsNativeDialog .par-c{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}#pmsNativeDialog .par-c>div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}#pmsNativeDialog .par-c button{min-height:44px}
+#pmsNativeDialog .par-l{display:grid;gap:8px}#pmsNativeDialog .par-c{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}#pmsNativeDialog .par-c>div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}#pmsNativeDialog .par-c button{min-height:44px}#pmsNativeDialog .par-o{display:block;width:100%;text-align:left;padding:12px;min-height:44px;border-radius:10px;white-space:normal}#pmsNativeDialog .par-o small{display:block;font-weight:400;font-size:13px;color:var(--mu);margin-top:2px}
 #pmsNativeDialog .pnd-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
 #pmsNativeDialog .pnd-actions button{min-width:92px}
 #pmsNativeDialog .pnd-peligro{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}#pmsNativeDialog .pnd-falta{color:var(--mal-t);margin:8px 0 0;font-weight:600}
@@ -1145,10 +1145,10 @@ body:not(.mobile-pms):not(.limp-mode) #gw::after{content:"";display:block;height
 </style>
 </head><body>
 <div id="arranque" role="status"><b>PMS</b><span id="arranqueTxt">Cargando tus reservas…</span><button id="arranqueBtn" class="p" style="display:none" onclick="iniciar()">Reintentar</button><a id="arranqueEm" href="./emergencia.html" style="display:none">Ver planilla de emergencia</a></div><script>(()=>{let s=false;try{s=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(s)document.documentElement.classList.add('arrancando')})()</script>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.27.0</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.28.0</div></div>
 <div id="app" style="display:none">
 <header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span class="sr-badge" data-sr-badge hidden></span><span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button><button onclick="cerrarMenus();abrirSinRespaldo()"><span data-ic="alert"></span>Sin respaldo<span class="sr-badge" data-sr-badge hidden></span></button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>Hospedaje<span class="sr-badge" data-cd-badge hidden></span><span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirControlDiario()"><span data-ic="alert"></span>Control diario<span class="sr-badge" data-cd-badge hidden></span></button><button onclick="cerrarMenus();abrirDeudas()"><span data-ic="alert"></span>Deudas</button><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
-<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:var(--ok)"></i>En casa</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i class="ch ch-g">G</i>Garantía</span><span><i class="ch ch-d">$</i>Deuda</span><span><i class="ch ch-p">P</i>Estacionamiento</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:var(--ok)"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.27.0</span></div>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:var(--ok)"></i>En casa</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i class="ch ch-g">G</i>Garantía</span><span><i class="ch ch-d">$</i>Deuda</span><span><i class="ch ch-p">P</i>Estacionamiento</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:var(--ok)"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.28.0</span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Mensajes" aria-label="Abrir o cerrar mensajes"><span data-ic="bell"></span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span><span class="m-nav-badge" data-mas-badge hidden></span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
@@ -2628,6 +2628,7 @@ async function rmGuardar(){
  const sinTel=v.rows.map((r,i)=>telSirve(r.t)?0:i+1).filter(Boolean);
  if(!await exigirTelefono(RM,sinTel.length>0,()=>{const x=[...document.querySelectorAll('#mo .rm-tel,#rmGHtel')].find(e=>e.offsetParent&&!telSirve(e.value));x?.scrollIntoView({block:'center'});x?.focus()},'Sin teléfono: reserva '+sinTel.join(', ')+'.'))return;
  if(!await rmRevisarParecidos(v.rows))return;
+ if(!await revisarCruce(RM,v.rows.map(r=>({h:r.hid,e:r.e,s:r.s})),false))return;
  const cero=v.rows.map((r,i)=>r.tarifa>0||r.precio?0:i+1).filter(Boolean);
  if(cero.length&&!await pmsConfirm('Sin tarifa: reserva '+cero.join(', ')+'. Quedará'+(cero.length>1?'n':'')+' en $0 y sin deuda. ¿Guardar igual?'))return;
  for(const r of v.rows){if(r.parking){const u=S.unidades.find(x=>String(x.id)===String(r.unidad)),cupo=await avisoCupoFechas(u?.edificio_id,r.parkingFechas);if(!cupo)return;r.permitirSobrecupo=!!cupo.permitirSobrecupo}}
@@ -3070,6 +3071,7 @@ async function elegirH(id){
    }
   }
   N.distinto=N.distintos?.[clave]||null;
+  if(hid){const c=await revisarCruce(N,[{h:hid,e:fe,s:fs}],true);if(!c)return;if(c.abrir){cerrar();return abrirDr(c.abrir)}}
   if(!hid){
    if(doc){const {data:du,error:de}=await sb.from('huespedes').select('id,nombre_completo').eq('numero_documento',doc).neq('id',N.gid).limit(1);if(de)return msg(errTxt(de),1);if(du?.length)return msg('Ya existe un huésped con ese documento ('+du[0].nombre_completo+'). Búscalo y selecciónalo para evitar duplicados.',1)}
    const {data:g,error:e1}=await sb.from('huespedes').insert({id:N.gid,nombre_completo:nom,tipo_documento:doc?$('#hd').value:null,numero_documento:doc||null,telefono:$('#ht').value.trim()||null,correo:$('#hemail')?.value.trim()||null,nacionalidad:$('#hna').value.trim()||null,ciudad_origen:$('#hc').value.trim()||null}).select('id').single();
@@ -3124,7 +3126,7 @@ async function terminarReservaReintentada(ya){
 // ---------- Huéspedes repetidos ----------
 // Otra reserva para la misma persona, sin volver a crear su ficha.
 async function ponerHuespedNueva(p){
- const E=N;if(p.canal&&[...$('#nc').options].some(o=>o.value===p.canal)){$('#nc').value=p.canal;syncBookingRef();precioNueva()}
+ const E=N;E.adicional=p.huesped;if(p.canal&&[...$('#nc').options].some(o=>o.value===p.canal)){$('#nc').value=p.canal;syncBookingRef();precioNueva()}
  $('#irGuestStatus').textContent='Cargando huésped…';
  const {data:g,error}=await sb.from('huespedes').select('*').eq('id',p.huesped).maybeSingle();
  if(N!==E||!$('#nq'))return;
@@ -3163,6 +3165,43 @@ function dialogoParecidos(L,quien){
   document.addEventListener('keydown',tecla,true);document.body.appendChild(o);o.querySelector('.par-c button,[data-v]').focus();
  });
 }
+// Pregunta con varias salidas: devuelve el valor de la opción pulsada, o null para volver.
+function pmsOpciones({titulo,mensaje='',opciones}){
+ return new Promise(resolve=>{
+  document.getElementById('pmsNativeDialog')?.remove();
+  const o=document.createElement('div');o.id='pmsNativeDialog';
+  o.innerHTML='<div class="pnd-card" role="dialog" aria-modal="true" aria-labelledby="pndTitle"><h3 class="pnd-title" id="pndTitle">'+esc(titulo)+'</h3>'+(mensaje?'<p class="pnd-message">'+esc(mensaje)+'</p>':'')+'<div class="par-l">'+opciones.map((x,i)=>'<button type="button" class="par-o" data-i="'+i+'"><b>'+esc(x.t)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</button>').join('')+'</div><div class="pnd-actions"><button type="button" data-v>Volver</button></div></div>';
+  let fin=false;
+  const out=v=>{if(fin)return;fin=true;document.removeEventListener('keydown',tecla,true);o.remove();resolve(v)};
+  const tecla=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();out(null)}};
+  o.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===o||b?.hasAttribute('data-v'))out(null);else if(b)out(opciones[+b.dataset.i].v)});
+  document.addEventListener('keydown',tecla,true);document.body.appendChild(o);o.querySelector('.par-o').focus();
+ });
+}
+// Otra reserva activa del mismo huésped en esas fechas: suele ser la misma, creada dos veces.
+// pares: [{h,e,s}]. Devuelve true para seguir, false para volver, o {abrir:id}.
+async function revisarCruce(E,pares,puedeAbrir){
+ const P=[...new Map(pares.filter(x=>x.h&&x.h!==E.adicional).map(x=>[x.h+x.e+x.s,x])).values()],k=P.map(x=>x.h+x.e+x.s).join();
+ if(!P.length||E.cruceOk===k)return true;
+ const q=await Promise.all(P.map(x=>sb.rpc('reservas_cruzadas_huesped',{p_huesped:x.h,p_entrada:x.e,p_salida:x.s}))),err=q.find(x=>x.error)?.error;
+ if(err){if(err.code==='PGRST202')return true;msg('No se pudo comprobar si el huésped ya tiene una reserva. No se guardó: '+errTxt(err),1);return false}
+ const L=[...new Map(q.flatMap(x=>x.data||[]).map((x,i)=>[x.id||'x'+i,x])).values()];if(!L.length)return true;
+ const v=await pmsOpciones({titulo:L[0].nombre+(L.length>1?' ya tiene '+L.length+' reservas en esas fechas':' ya tiene una reserva en esas fechas'),
+  mensaje:L.map(x=>'• '+(x.id?x.unidad+' · '+fmtFechaDia(x.entrada)+' → '+fmtFechaDia(x.salida)+' · '+etq(x.estado):'Otro edificio que no ves')).join('\n')+'\n\n'+(L.some(x=>x.id)?'Si hay un error, corrige esa reserva: no la canceles para crear otra.':'Si hay que mover esa reserva aquí, pídelo a Administración o Gerencia en vez de crear otra.'),
+  opciones:[...(puedeAbrir?L.filter(x=>x.id).slice(0,4).map(x=>({t:'Abrir la de '+x.unidad,d:'Cierra este formulario sin guardar. Ahí puedes cambiar la unidad o las fechas.',v:{abrir:x.id}})):[]),{t:'Es una reserva adicional',d:'El huésped necesita las dos. Se guarda esta también.',v:true}]});
+ if(v===true)E.cruceOk=k;
+ return v||false;
+}
+// Antes de cancelar o marcar no-show: un error de unidad o fechas se corrige, no se cancela.
+async function preguntarQuePaso(noShow){
+ return pmsOpciones({titulo:noShow?'¿Qué pasó con esta reserva?':'¿Por qué quieres cancelarla?',opciones:[
+  noShow?{t:'El huésped no llegó',d:'Se marca como no-show.',v:'sigue'}:{t:'El huésped canceló',d:'O no se puede recibir.',v:'sigue'},
+  {t:'Está en la unidad equivocada',d:'Se cambia la unidad. Conserva pagos, notas y huésped.',v:'unidad'},
+  {t:'Las fechas u otros datos están mal',d:'Se corrigen en esta misma ficha.',v:'datos'},
+  {t:'Está repetida',d:'Hay otra reserva igual y esta sobra.',v:'rep'}]});
+}
+function irADatosReserva(){const el=$('#rhent');if(!el)return;el.scrollIntoView({block:'center'});el.focus({preventScroll:true});msg('Corrige las fechas o los datos y pulsa «Guardar cambios».')}
+
 // La ficha guardada manda; lo recién escrito completa lo que falta, y el teléfono nuevo es el vigente.
 const unirHuesped=(g,d)=>({nombre_completo:g.nombre_completo,tipo_documento:g.numero_documento?g.tipo_documento:d.docTipo||'rut',numero_documento:g.numero_documento||d.doc||'',telefono:telSirve(d.t)?d.t:g.telefono||'',correo:g.correo||d.email||'',nacionalidad:g.nacionalidad||d.nat||'',ciudad_origen:g.ciudad_origen||d.city||''});
 // Después de guardar, la ficha ya es visible aunque viniera de otro edificio: se completan los datos vacíos y el teléfono.
@@ -3249,7 +3288,7 @@ async function abrirDr(id,op={}){
  const grupoAbajo=esVistaMovil();
  D.innerHTML=topConUid(uidReservaReal)+(grupoAbajo?'':grupoHtml)+`<div class="dr-head" style="margin:10px 0 4px"><b style="font-size:20px">${esc(r.huesped_nombre_copia)}</b> <span class="tp" style="display:inline">${esc(G.uid_huesped||'')}</span><br><span class="mu">${etq(r.estado)} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)} · ${r.noches} noches${r.entrada_real?' · entró '+fmtFechaHoraSantiago(r.entrada_real):''}${r.salida_real?' · salió '+fmtFechaHoraSantiago(r.salida_real):''}</span></div>${avisoConfirmacionLlegadaHtml(r)}${r.observaciones?`<div class="al" style="font-size:14px;padding:10px 12px;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere"> <b>Observaciones de la reserva:</b> ${esc(r.observaciones)}</div>`:''}
  ${pend>0?`<div class="dr-saldo"><div>Debe<b>${clp(pend)}</b></div><button type="button" class="p" onclick="cobrarSaldo(${pend})">Cobrar</button></div>`:''}
- <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<button type="button" class="big dr-main wa-btn" onclick="abrirWhatsApp(S.cur.id)">WhatsApp</button><div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button>${r.huesped_id?'<button class="dr-sec" onclick="cerrarMenus();otraReservaHuesped(S.cur)">Otra reserva para este huésped</button>':''}<button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioUnidad()">Cambiar unidad</button>':''}${esAdminPlus(S.perfil?.rol)&&['tentativa','confirmada','en_casa','check_out'].includes(r.estado)?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioEstadoReserva()">Cambiar estado de reserva</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
+ <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}${['tentativa','confirmada'].includes(r.estado)?'<button type="button" class="big dr-main" onclick="abrirCambioUnidad()">Cambiar unidad</button>':''}<button type="button" class="big dr-main wa-btn" onclick="abrirWhatsApp(S.cur.id)">WhatsApp</button><div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button>${r.huesped_id?'<button class="dr-sec" onclick="cerrarMenus();otraReservaHuesped(S.cur)">Otra reserva para este huésped</button>':''}<button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${esAdminPlus(S.perfil?.rol)&&['tentativa','confirmada','en_casa','check_out'].includes(r.estado)?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioEstadoReserva()">Cambiar estado de reserva</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
  ${grupoAbajo?grupoHtml:''}${aviso}${cobro}${(n.data||[]).map(x=>`<div class="al ${x.gravedad>1?'r':''}"> ${esc(x.nota)} <span class="mu">${fmtFechaSantiago(x.creado_en)}</span></div>`).join('')}
  <div class="dg"><div>
  <div class="sec c1"><h4 class="st"> Huésped</h4>${u.edificios.requiere_documento?'':'<p class="mu" style="margin-top:0">Acceso remoto: documento no requerido</p>'}<div class="g2">${F('gname','Nombre completo',G.nombre_completo||r.huesped_nombre_copia)}${SEL('gd','Tipo doc.',['','rut','pasaporte','dni','otro'],G.tipo_documento||'')}${F('gn','N° documento',G.numero_documento)}${F('gt','Teléfono',G.telefono)}${F('gna','Nacionalidad',G.nacionalidad)}${F('gc','Ciudad',G.ciudad_origen)}</div></div>
@@ -3671,7 +3710,8 @@ function textoCargoCancelar(r,noShow,d){
  if(!d.error){const extra=Math.max(0,d.total-totalEstadia(r)),debe=cargo+extra;if(extra)L.push('Otros cargos de la reserva: '+clp(extra));L.push('Ya pagó: '+clp(d.pagado));if(d.pagado>debe)L.push('Por devolver o a favor: '+clp(d.pagado-debe));else if(debe>d.pagado)L.push('Quedará debiendo: '+clp(debe-d.pagado))}
  return L.join('\n');
 }
-async function accion(k){
+const MOTIVO_REPETIDA='Reserva repetida: ya estaba creada otra vez';
+async function accion(k,motivo=''){
  const r0=S.cur;if(!r0)return;
  if(k==='del'&&!await pmsDialog({title:'Quitar bloqueo',message:nomU(r0.unidad_id)+' · '+fmtFechaDia(r0.fecha_entrada)+' → '+fmtFechaDia(r0.fecha_salida)+(r0.observaciones?'\n«'+r0.observaciones+'»':'')+'\n\nLa unidad quedará libre en esas fechas.',confirmLabel:'Quitar bloqueo',cancelLabel:'Volver',peligro:true}))return;
  let filaNueva=null,cancelacionFallback=false,cargoCancelacion=null,motivoCancelacionUsado=null,cancelacionPreSaveFallida=false;
@@ -3720,7 +3760,11 @@ async function accion(k){
  if(k==='can'){
   if(!['confirmada','tentativa'].includes(r.estado))
    return msg('Solo se pueden cancelar reservas en estado tentativa o confirmada. Estado actual: '+etq(r.estado||'sin estado'),1);
-  const m=await pmsDialog({title:'Cancelar la reserva',kind:'prompt',message:textoCargoCancelar(r,false,await deudaReserva(r.id)),campo:'Motivo (obligatorio)',obligatorio:'Escribe el motivo para poder cancelar.',confirmLabel:'Cancelar reserva',cancelLabel:'Volver',peligro:true});
+  const q=motivo?'rep':await preguntarQuePaso(false);if(!q)return;
+  if(q==='unidad')return abrirCambioUnidad();
+  if(q==='datos')return irADatosReserva();
+  if(q==='rep')motivo=MOTIVO_REPETIDA;
+  const m=await pmsDialog({title:'Cancelar la reserva',kind:'prompt',value:motivo,message:textoCargoCancelar(r,false,await deudaReserva(r.id)),campo:'Motivo (obligatorio)',obligatorio:'Escribe el motivo para poder cancelar.',confirmLabel:'Cancelar reserva',cancelLabel:'Volver',peligro:true});
   if(m===null)return;
   motivoCancelacionUsado=m.trim();
   const x=await sb.rpc('cancelar_reserva',{p_reserva_id:r.id,p_motivo:motivoCancelacionUsado});
@@ -3746,6 +3790,10 @@ async function accion(k){
   return msg('Llegada confirmada. La reserva no pasará a tentativa el día del check-in.');
  }
  if(k==='ns'){
+  const q=await preguntarQuePaso(true);if(!q)return;
+  if(q==='unidad')return abrirCambioUnidad();
+  if(q==='datos')return irADatosReserva();
+  if(q==='rep')return accion('can',MOTIVO_REPETIDA);
   const n=await pmsDialog({title:'Marcar no-show',kind:'prompt',message:textoCargoCancelar(r,true,await deudaReserva(r.id)),campo:'Nota (opcional)',confirmLabel:'Marcar no-show',cancelLabel:'Volver',peligro:true});if(n===null)return;
   const x=await sb.rpc('marcar_no_show',{p_reserva_id:r.id,p_nota:n});e=x.error;
   if(!e)msg('No-show registrado. Cargo aplicado: '+clp(x.data)+'. Se recomienda cobrarlo, pero no es obligatorio.')
@@ -5828,6 +5876,8 @@ async function deshacerMovimiento(id,antes,despues){
 }
 async function abrirCambioUnidad(){
  const r=S.cur;if(r.estado==='en_casa')return msg('Una reserva en casa nunca puede ser movida de unidad',1);
+ // El servidor exige este permiso al final: avisar antes de elegir la unidad.
+ if(esRecepcion()){const q=await sb.from('perfiles_permisos_edicion').select('campo').eq('perfil_id',S.perfil.id).eq('campo','building_category_unit').eq('permitido',true);if(!q.error&&!q.data.length)return msg('No tienes permiso para cambiar de unidad. Pídelo a Administración o Gerencia; no canceles la reserva para crearla de nuevo.',1)}
  const {data,error}=await sb.from('reservas').select('id,unidad_id,uid_reserva,huesped_nombre_copia,fecha_entrada,fecha_salida,estado,no_mover_unidad').lt('fecha_entrada',r.fecha_salida).gt('fecha_salida',r.fecha_entrada).in('estado',['tentativa','confirmada','en_casa','bloqueado']);
  if(error)return msg(error.message,1);
  const ocupadas=(data||[]).reduce((m,x)=>(m[x.unidad_id]=[...(m[x.unidad_id]||[]),x],m),{});
@@ -5846,7 +5896,7 @@ async function abrirCambioUnidad(){
   const txt=libre?'Libre':c.ok?'Ocupada · reacomodación inteligente posible':'Ocupada · no se puede liberar automáticamente';
   h+='<button class="cand" '+(disabled?'disabled':'')+' style="text-align:left;'+(libre?'':c.ok?'border-style:dashed':'opacity:.45;cursor:not-allowed;background:var(--bg)')+'" '+(disabled?'title="'+esc(c.motivo)+'"':'onclick="cambiarUnidad(\''+u.id+'\')"')+'><b>'+esc(u.codigo)+'</b> <span class="mu">'+esc(u.tipos_unidad?.nombre||'')+'</span><div class="dinero mu">'+clp(u.tipos_unidad?.tarifa_base)+' por noche · '+txt+'</div></button>';
  }
- $('#mo').innerHTML='<div style="width:860px"><div style="display:flex;justify-content:space-between"><h3 style="margin:0 0 10px">⇄ Cambiar de unidad</h3><button onclick="cerrar()">✕</button></div><p class="mu">Actual: '+esc(nomU(r.unidad_id))+' · '+fm(r.fecha_entrada)+' → '+fm(r.fecha_salida)+'. Solo puedes seleccionar unidades libres o aquellas para las que el sistema encontró una reacomodación completa. Las demás aparecen deshabilitadas.</p><div class="cg" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">'+h+'</div></div>';
+ $('#mo').innerHTML='<div style="width:860px"><div style="display:flex;justify-content:space-between"><h3 style="margin:0 0 10px">⇄ Cambiar de unidad</h3><button onclick="cerrar()">✕</button></div><p class="mu">Actual: '+esc(nomU(r.unidad_id))+' · '+fm(r.fecha_entrada)+' → '+fm(r.fecha_salida)+'. Solo puedes seleccionar unidades libres o aquellas para las que el sistema encontró una reacomodación completa. Las demás aparecen deshabilitadas.'+(esRecepcion()?' Si va a un edificio que no aparece aquí, pide el cambio a Administración o Gerencia.':'')+'</p><div class="cg" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">'+h+'</div></div>';
  $('#mo').style.display='grid';
 }
 async function cambiarUnidad(uid){
@@ -6760,7 +6810,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.27.0';
+const VERSION_ACTUAL='3.28.0';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 // Aviso de versión nueva: arriba y al centro. «Mostrar después» lo oculta 5 minutos.
 let VERSION_PAUSA=0;
