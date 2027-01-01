@@ -34,7 +34,7 @@ header b{margin-right:auto}
 .confirmada{background:#2563eb}.en_casa{background:var(--ok)}.check_out{background:#6b7280}
 .tentativa{background:repeating-linear-gradient(45deg,#d97706,#d97706 6px,#f59e0b 6px,#f59e0b 12px)}
 /* v3.15.0 · Tentativas sin confirmar: parpadeo amarillo/blanco desde las 13:00 del día de check-in (o siempre si la fecha ya pasó) */
-/* v3.23.0 · Anima solo la opacidad de una capa blanca: animar el color de fondo repintaba toda la grilla en cada cuadro */
+/* v3.24.0 · Anima solo la opacidad de una capa blanca: animar el color de fondo repintaba toda la grilla en cada cuadro */
 @keyframes tentParpadeo{0%,100%{opacity:0}50%{opacity:1}}
 body.tent-13 .tent-hoy,.tent-vencida{background:#facc15!important;color:#422006!important;isolation:isolate}
 body.tent-13 .tent-hoy::before,.tent-vencida::before{content:'';position:absolute;inset:1.5px;z-index:-1;border-radius:5px;background:var(--pn);pointer-events:none;will-change:opacity;animation:tentParpadeo 1.2s ease-in-out infinite}
@@ -221,7 +221,16 @@ h4{font-size:16px;margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 .sr-tel{display:inline-flex;align-items:center;min-height:44px;color:var(--ac-t);font-weight:600;text-decoration:none}[data-theme=dark] .sr-tel{color:#93c5fd}
 .sr-card{padding:0;box-sizing:border-box;max-width:100%}.sr-card>button{display:grid;gap:3px;width:100%;border:0;background:transparent;color:inherit;text-align:left;font-weight:400;white-space:normal;padding:10px 12px}
 .sr-card>.sr-tel{padding:0 12px;margin-top:-6px}.sr-chips{grid-template-columns:repeat(2,1fr)}
-.stats-table .sr-tel{min-height:0}.mobile-menu-item .mm-label .sr-badge{font-size:12px!important;line-height:1!important;vertical-align:middle;margin-left:6px}
+.stats-table .sr-tel{min-height:0}
+.sr-contacto{display:flex;align-items:center;justify-content:space-between;gap:10px}.sr-card>.sr-contacto{padding:0 12px 8px}.stats-table .sr-contacto{justify-content:flex-start;white-space:nowrap}
+.wa-btn{color:var(--ok-t)!important;border-color:currentColor!important;background:transparent!important;font-weight:600}.cl-m .wa-btn{min-height:44px;margin-left:auto}
+.wa-tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.wa-tipos button{min-height:44px;white-space:normal}.wa-tipos button.on{background:#2563eb;border-color:#2563eb;color:#fff}.wa-nota{margin:8px 0;min-height:1.2em}.wa-nota button{display:block;margin-top:6px}
+#pmsNativeDialog .wa-card{width:min(640px,96vw)}#pmsNativeDialog .wa-card .pnd-actions>*{min-height:44px;box-sizing:border-box}
+.wa-abrir{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:8px;background:#15803d;color:#fff;font-weight:600;text-decoration:none}.wa-abrir[aria-disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){.wa-tipos{grid-template-columns:1fr 1fr}#pmsNativeDialog .wa-abrir{flex:1 1 100%;order:-1}}
+.wa-adm label{display:grid;gap:4px;margin:0 0 10px}.wa-adm input,.wa-adm textarea{width:100%;box-sizing:border-box;font:inherit}.wa-adm .sec{margin-bottom:12px}
+.in-cal{min-height:44px}.in-alerta{margin:0 0 8px;font-weight:700;color:var(--mal-t)}.in-fila{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:8px 0;color:var(--tx);font-weight:400;white-space:normal}.in-fila:last-child{border-bottom:0}.in-fila>span{flex:1;min-width:0}.in-fila b{display:block;font-size:16px}.in-fila small{font-size:12px;color:var(--mu)}.in-fila em{font-style:normal;font-weight:700;font-size:18px;white-space:nowrap}.in-fila.bad em{color:var(--mal-t)}.in-fila.warn em{color:var(--avi-t)}.in-fija em{margin-right:0}
+.in-dia{display:grid;grid-template-columns:62px 1fr 44px;gap:2px 10px;align-items:center;padding:6px 0;font-size:14px}.in-dia b{text-align:right}.in-dia small{grid-column:2/-1;font-size:12px;color:var(--mu)}.in-bar{display:block;height:10px;border-radius:5px;background:var(--bd);overflow:hidden}.in-bar i{display:block;height:100%;background:#2563eb}.mobile-menu-item .mm-label .sr-badge{font-size:12px!important;line-height:1!important;vertical-align:middle;margin-left:6px}
 .sr-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sr-tools button.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .rz{position:absolute;right:0;top:0;bottom:0;width:10px;cursor:ew-resize;border-radius:0 8px 8px 0;touch-action:none}
 .rz:hover{background:rgba(255,255,255,.4)}
@@ -1111,10 +1120,10 @@ button{border-radius:8px}button.p,.us-primary,.dr-save{background:var(--ac)!impo
 </style>
 </head><body>
 <div id="arranque" role="status"><b>PMS</b><span id="arranqueTxt">Cargando tus reservas…</span><button id="arranqueBtn" class="p" style="display:none" onclick="iniciar()">Reintentar</button></div><script>(()=>{let s=false;try{s=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(s)document.documentElement.classList.add('arrancando')})()</script>
-<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.23.0</div></div>
+<div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.24.0</div></div>
 <div id="app" style="display:none">
 <header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span class="sr-badge" data-sr-badge hidden></span><span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button><button onclick="cerrarMenus();abrirSinRespaldo()"><span data-ic="alert"></span>Sin respaldo<span class="sr-badge" data-sr-badge hidden></span></button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>Hospedaje<span class="sr-badge" data-cd-badge hidden></span><span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirControlDiario()"><span data-ic="alert"></span>Control diario<span class="sr-badge" data-cd-badge hidden></span></button><button onclick="cerrarMenus();abrirDeudas()"><span data-ic="alert"></span>Deudas</button><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><button id="mailBell" class="hd-icon hd-campana" type="button" onclick="toggleBuzon()" title="Mensajes" aria-label="Abrir o cerrar mensajes"><span data-ic="bell"></span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
-<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:var(--ok)"></i>En casa</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i class="ch ch-g">G</i>Garantía</span><span><i class="ch ch-d">$</i>Deuda</span><span><i class="ch ch-p">P</i>Estacionamiento</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:var(--ok)"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.23.0</span><span id="versionUpdateNotice" style="display:none;color:var(--avi-t);font-weight:700;white-space:nowrap"></span></div>
+<div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:var(--ok)"></i>En casa</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i class="ch ch-g">G</i>Garantía</span><span><i class="ch ch-d">$</i>Deuda</span><span><i class="ch ch-p">P</i>Estacionamiento</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:var(--ok)"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.24.0</span><span id="versionUpdateNotice" style="display:none;color:var(--avi-t);font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span><span class="m-nav-badge" data-mas-badge hidden></span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
 <script>
@@ -1846,7 +1855,7 @@ async function iniciar(){
  iniciarRealtime();
  if(p.rol==='limpieza'){verArranque(false);return vistaLimpieza()}
  S.cfg=Object.fromEntries((configResult?.data||[]).map(x=>[x.clave,x.valor]));
- try{await cargar({scrollAnchor:30*W})}finally{verArranque(false)}
+ try{await cargar({scrollAnchor:30*W});if(esVistaMovil()&&esGerenciaPlus(p.rol)&&S.unidades?.length&&IN.visto!==p.id){IN.visto=p.id;abrirInicio()}}finally{verArranque(false)}
  iniciarBuzon();
  await pmsBookingNotifCheck();clearInterval(PMS_BOOKING_NOTIF_TIMER);PMS_BOOKING_NOTIF_TIMER=setInterval(pmsBookingNotifCheck,60000);
 
@@ -2116,7 +2125,7 @@ function mobileMenuItem(icon,label,action,extra){return '<button type="button" c
 function mobileMenuGroup(title,items){return '<section class="mobile-menu-group"><h4>'+title+'</h4><div class="mobile-menu-grid">'+items.join('')+'</div></section>'}
 function renderMobileMenu(){
  const c=$('#mobileMenuContent');if(!c)return;const p=S.perfil||{},a=[];
- a.push(mobileMenuGroup('Reservas',[mobileMenuItem('plus','Nueva reserva','nueva'),mobileMenuItem('calendarCheck','Revisar disponibilidad','disponibilidad'),mobileMenuItem('search','Buscar reserva','buscar'),mobileMenuItem('group','Gestionar grupos','grupos'),mobileMenuItem('alert','Sin respaldo <span class="sr-badge" data-sr-badge hidden></span>','sinrespaldo')]));
+ a.push(mobileMenuGroup('Reservas',[...(esGerenciaPlus(p.rol)?[mobileMenuItem('chart','Resumen del día','inicio')]:[]),mobileMenuItem('plus','Nueva reserva','nueva'),mobileMenuItem('calendarCheck','Revisar disponibilidad','disponibilidad'),mobileMenuItem('search','Buscar reserva','buscar'),mobileMenuItem('group','Gestionar grupos','grupos'),mobileMenuItem('alert','Sin respaldo <span class="sr-badge" data-sr-badge hidden></span>','sinrespaldo')]));
  a.push(mobileMenuGroup('In-House',[mobileMenuItem('alert','Control diario <span class="sr-badge" data-cd-badge hidden></span>','control'),mobileMenuItem('alert','Deudas','deudas'),mobileMenuItem('grid','Catálogo','catalogo'),mobileMenuItem('car','Estacionamiento','estacionamiento'),mobileMenuItem('bed','Hospedados','hospedados'),mobileMenuItem('users','Huéspedes','huespedes')]));
  if(esGerenciaPlus(p.rol))a.push(mobileMenuGroup('Administración',[mobileMenuItem('sliders','Panel administrativo','administracion'),mobileMenuItem('message','Reclamos y sugerencias','reclamos'),mobileMenuItem('chart','Estadísticas','estadisticas'),mobileMenuItem('calendarCheck','Confirmación de llegadas','confirmaciones')]));
  a.push(mobileMenuGroup('Cuenta',[mobileMenuItem('user','Mi perfil','perfil'),mobileMenuItem('lock','Cambiar contraseña','clave'),mobileMenuItem('moon','Cambiar tema','tema'),mobileMenuItem('help','Ayuda','ayuda'),mobileMenuItem('logout','Cerrar sesión','salir','danger')]));
@@ -2131,7 +2140,7 @@ function toggleMobileMenu(force){
 }
 function mobileMenuAction(action){
  toggleMobileMenu(false);cerrarMenus();
- const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),confirmaciones:()=>abrirConfirmacionesLlegada(),sinrespaldo:()=>abrirSinRespaldo(),control:()=>abrirControlDiario(),deudas:()=>abrirDeudas(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
+ const actions={inicio:()=>abrirInicio(),nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),confirmaciones:()=>abrirConfirmacionesLlegada(),sinrespaldo:()=>abrirSinRespaldo(),control:()=>abrirControlDiario(),deudas:()=>abrirDeudas(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
  if(actions[action])actions[action]()
 }
 function mobileCambiarEdificio(id){
@@ -2256,7 +2265,7 @@ function dibujar(){
  $('#gw').innerHTML=h;barra();blqMedir();blqStick();
 }
 // Desplaza el texto de las barras que comienzan antes del borde visible para que el nombre siga a la vista.
-// v3.23.0 · Se ejecuta en cada cuadro del scroll: no lee medidas del DOM y solo escribe en las barras que cruzan el borde.
+// v3.24.0 · Se ejecuta en cada cuadro del scroll: no lee medidas del DOM y solo escribe en las barras que cruzan el borde.
 let BLQ_GEO=[],BLQ_SL=null,BLQ_VIS=null;
 // Oculta las barras lejanas: el navegador solo pinta lo visible más un margen a cada lado.
 function blqVentana(sl,vw){
@@ -2556,11 +2565,13 @@ async function rmGuardar(){
   if(ya?.length){const gid=ya[0].grupo_id;await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);cerrar();await cargar();return msg('El grupo ya había quedado guardado con '+ya.length+' reservas. No se creó otro.')}
  }
  const v=await rmValidar();if(!v.ok)return;
+ const sinTel=v.rows.map((r,i)=>telSirve(r.t)?0:i+1).filter(Boolean);
+ if(!await exigirTelefono(RM,sinTel.length>0,()=>{const x=[...document.querySelectorAll('#mo .rm-tel,#rmGHtel')].find(e=>e.offsetParent&&!telSirve(e.value));x?.scrollIntoView({block:'center'});x?.focus()},'Sin teléfono: reserva '+sinTel.join(', ')+'.'))return;
  const cero=v.rows.map((r,i)=>r.tarifa>0?0:i+1).filter(Boolean);
  if(cero.length&&!await pmsConfirm('Sin tarifa: reserva '+cero.join(', ')+'. Quedará'+(cero.length>1?'n':'')+' en $0 y sin deuda. ¿Guardar igual?'))return;
  for(const r of v.rows){if(r.parking){const u=S.unidades.find(x=>String(x.id)===String(r.unidad)),cupo=await avisoCupoFechas(u?.edificio_id,r.parkingFechas);if(!cupo)return;r.permitirSobrecupo=!!cupo.permitirSobrecupo}}
 const btn=[...document.querySelectorAll('#mo button')].find(x=>x.getAttribute('onclick')==='rmGuardar()');if(btn){btn.disabled=true;btn.textContent='Guardando grupo…'}
-const payload=v.rows.map(r=>({huesped_id:r.hid||null,huesped_compartido:r.huespedCompartido===true,huesped:{nombre_completo:r.n,tipo_documento:r.docTipo,numero_documento:r.doc,telefono:r.t,correo:r.email,nacionalidad:r.nat,ciudad_origen:r.city},reserva:{id:r.rid,unidad_id:r.unidad,fecha_entrada:r.e,fecha_salida:r.s,estado:'confirmada',canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null,adultos:r.a,menores:r.m,tarifa_noche:r.tarifa,otro_total:r.otro,usa_estacionamiento:r.parking,noches_estacionamiento:r.parkingFechas.length,modelo_vehiculo:r.parking?r.modelo:null,patente_vehiculo:r.parking?r.patente:null,no_mover_unidad:r.noMover,observaciones:r.obs,hora_llegada_aprox:r.horaE||null,hora_salida_aprox:r.horaS||null},parking_fechas:r.parking?r.parkingFechas:[],permitir_sobrecupo:r.permitirSobrecupo===true,pago_asignado_clp:$('#rmPagoActivo').checked?r.pago:0,plan:r.plan||[]}));
+const payload=v.rows.map(r=>({huesped_id:r.hid||null,huesped_compartido:r.huespedCompartido===true,huesped:{nombre_completo:r.n,tipo_documento:r.docTipo,numero_documento:r.doc,telefono:r.t,correo:r.email,nacionalidad:r.nat,ciudad_origen:r.city},reserva:{id:r.rid,unidad_id:r.unidad,fecha_entrada:r.e,fecha_salida:r.s,estado:'confirmada',canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null,adultos:r.a,menores:r.m,tarifa_noche:r.tarifa,otro_total:r.otro,usa_estacionamiento:r.parking,noches_estacionamiento:r.parkingFechas.length,modelo_vehiculo:r.parking?r.modelo:null,patente_vehiculo:r.parking?r.patente:null,no_mover_unidad:r.noMover,observaciones:RM.telMotivo&&!telSirve(r.t)?[r.obs,'Sin teléfono: '+RM.telMotivo].filter(Boolean).join('\n'):r.obs,hora_llegada_aprox:r.horaE||null,hora_salida_aprox:r.horaS||null},parking_fechas:r.parking?r.parkingFechas:[],permitir_sobrecupo:r.permitirSobrecupo===true,pago_asignado_clp:$('#rmPagoActivo').checked?r.pago:0,plan:r.plan||[]}));
 let pago=null;if($('#rmPagoActivo').checked){if($('#rmMetodo').value!=='efectivo'&&!$('#rmTransaccion').value.trim())return msg(campoConError('rmTransaccion','Escribe el ID de transacción del pago. Solo el efectivo puede ir sin él.').message,1);const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value),c=Number($('#rmCambio').value)||null;pago={metodo:$('#rmMetodo').value,moneda,monto_original:m,tipo_cambio:moneda==='USD'?c:null,monto_clp:moneda==='USD'?Math.round(m*c):Math.round(m),id_transaccion:$('#rmTransaccion').value.trim()||null,referencia:$('#rmReferencia').value.trim()||null}}
 RM.intentada=true;const {data,error}=await sb.rpc('crear_reserva_grupal_completa',{p_nombre_grupo:$('#rmNombre').value.trim()||'Reserva grupal',p_reservas:payload,p_pago:pago,p_observaciones_grupo:$('#rmObsGrupo').value.trim()||null});if(error){if(btn){btn.disabled=false;btn.textContent='Guardar grupo completo'}return msg(esErrorRed(error)?AVISO_CORTE:'No se creó ninguna reserva del grupo: '+errTxt(error),1)}const count=data?.reservas?.length||v.rows.length;const gid=data?.grupo_id;if(gid){await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);const ids=(data?.reservas||[]).map(x=>x.reserva_id).filter(Boolean);if(ids.length)await sb.from('reservas').update({canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null}).in('id',ids);if(data?.pago_compartido_id)await sb.from('pagos_compartidos').update({grupo_id:gid}).eq('id',data.pago_compartido_id)}cerrar();await cargar();msg('Grupo guardado: '+count+' reservas individuales'+(data?.pago_compartido_id?' y pago compartido distribuido sin duplicar el total en caja.':'.'))}
 
@@ -2973,6 +2984,7 @@ async function elegirH(id){
  if($('#nt').value!=='b'){
   if(!hid&&N.modoHuesped!=='nuevo')return falta('nq','Selecciona un huésped existente o pulsa «Crear nuevo huésped» y completa sus datos.');
   const nom=$('#hn').value.trim(),doc=$('#hx').value.trim();if(!nom)return falta('hn','Falta el nombre del huésped');
+  if(!await exigirTelefono(N,!telSirve($('#ht').value),()=>falta('ht','Escribe el teléfono del huésped')))return;
   const {data:coincidencias,error:errLista}=await sb.rpc('revisar_lista_negra',{p_documento:doc||null,p_nombre:nom});
   if(errLista)return msg('No se pudo comprobar la lista negra. La reserva no se guardó: '+errTxt(errLista),1);
   if(coincidencias?.length)return msg('No se puede crear la reserva: el huésped coincide con la lista negra. Motivo: '+(coincidencias[0].motivo||'sin motivo'),1);
@@ -2996,7 +3008,7 @@ const canal=$('#nc').value,ref=$('#nx').value.trim();if((canal==='booking'||cana
   if(eh)return msg(eh.code==='23505'?'Ese documento ya está registrado en otro huésped.':errTxt(eh),1);
  }
  N.intentada=true;
- const {data:rnew,error}=await sb.rpc('crear_reserva_con_reacomodacion',{p_reserva:{id:N.rid,huesped_id:hid,unidad_id:unidad,fecha_entrada:fe,fecha_salida:fs,estado:'confirmada',canal,referencia_externa:ref||null,adultos:+$('#nad').value||1,menores:+$('#nme').value||0,tarifa_noche:+$('#nta').value||0,usa_estacionamiento:$('#nk').checked,noches_estacionamiento:nochesEst,modelo_vehiculo:$('#nk').checked?$('#nv').value.trim():null,patente_vehiculo:$('#nk').checked?$('#np').value.trim():null,no_mover_unidad:$('#nnm').checked,hora_llegada_aprox:horaE||null,hora_salida_aprox:horaS||null},p_plan:N.plan||[],p_iva:0,p_otro:+$('#notro').value||0});
+ const {data:rnew,error}=await sb.rpc('crear_reserva_con_reacomodacion',{p_reserva:{id:N.rid,huesped_id:hid,unidad_id:unidad,fecha_entrada:fe,fecha_salida:fs,estado:'confirmada',canal,referencia_externa:ref||null,adultos:+$('#nad').value||1,menores:+$('#nme').value||0,tarifa_noche:+$('#nta').value||0,usa_estacionamiento:$('#nk').checked,noches_estacionamiento:nochesEst,modelo_vehiculo:$('#nk').checked?$('#nv').value.trim():null,patente_vehiculo:$('#nk').checked?$('#np').value.trim():null,no_mover_unidad:$('#nnm').checked,observaciones:N.telMotivo?'Sin teléfono: '+N.telMotivo:null,hora_llegada_aprox:horaE||null,hora_salida_aprox:horaS||null},p_plan:N.plan||[],p_iva:0,p_otro:+$('#notro').value||0});
  if(error)return msg(esErrorRed(error)?AVISO_CORTE:errTxt(error),1);
  if($('#nk').checked){const pe=await guardarFechasParking(rnew,parkingDates,parkingCupo.permitirSobrecupo);if(pe){await sb.from('reservas').delete().eq('id',rnew);return msg('La reserva se creó pero no se pudieron guardar las fechas de estacionamiento: '+pe.message,1)}}
  if(canal==='airbnb'){
@@ -3097,7 +3109,7 @@ async function abrirDr(id,op={}){
  const grupoAbajo=esVistaMovil();
  D.innerHTML=topConUid(uidReservaReal)+(grupoAbajo?'':grupoHtml)+`<div class="dr-head" style="margin:10px 0 4px"><b style="font-size:20px">${esc(r.huesped_nombre_copia)}</b> <span class="tp" style="display:inline">${esc(G.uid_huesped||'')}</span><br><span class="mu">${etq(r.estado)} · ${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)} · ${r.noches} noches${r.entrada_real?' · entró '+fmtFechaHoraSantiago(r.entrada_real):''}${r.salida_real?' · salió '+fmtFechaHoraSantiago(r.salida_real):''}</span></div>${avisoConfirmacionLlegadaHtml(r)}${r.observaciones?`<div class="al" style="font-size:14px;padding:10px 12px;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere"> <b>Observaciones de la reserva:</b> ${esc(r.observaciones)}</div>`:''}
  ${pend>0?`<div class="dr-saldo"><div>Debe<b>${clp(pend)}</b></div><button type="button" class="p" onclick="cobrarSaldo(${pend})">Cobrar</button></div>`:''}
- <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioUnidad()">Cambiar unidad</button>':''}${esAdminPlus(S.perfil?.rol)&&['tentativa','confirmada','en_casa','check_out'].includes(r.estado)?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioEstadoReserva()">Cambiar estado de reserva</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
+ <div class="dr-actions" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">${B.map(b=>`<button class="${b[2]} big dr-main" onclick="accion('${b[0]}')">${b[1]}</button>`).join('')}<button type="button" class="big dr-main wa-btn" onclick="abrirWhatsApp(S.cur.id)">WhatsApp</button><div class="main-menu dr-more"><button type="button" class="dr-more-btn" onclick="toggleMenu('drMore')">Más acciones${pmsIcon('down')}</button><div id="drMore" class="menu-drop"><button class="dr-sec" onclick="cerrarMenus();abrirExtensionEstadia()">Extender estadía</button><button class="dr-sec" onclick="cerrarMenus();editarObservacionesReserva()">Observaciones</button><button class="dr-sec" onclick="cerrarMenus();notaNueva()">Nota al huésped</button><button class="dr-sec" onclick="cerrarMenus();abrirReclamoReserva()">Reclamo / sugerencia</button>${['tentativa','confirmada','en_casa'].includes(r.estado)&&r.estado!=='en_casa'?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioUnidad()">Cambiar unidad</button>':''}${esAdminPlus(S.perfil?.rol)&&['tentativa','confirmada','en_casa','check_out'].includes(r.estado)?'<button class="dr-sec" onclick="cerrarMenus();abrirCambioEstadoReserva()">Cambiar estado de reserva</button>':''}${esAdminPlus(S.perfil?.rol)?'<div class="menu-sep"></div><button class="dr-sec dr-del" onclick="cerrarMenus();abrirBorrar()">Borrar reserva</button>':''}</div></div>${(esAdminPlus(S.perfil?.rol)||esRecepcion())?'<button class="p big dr-save" onclick="guardarCambiosReservaDetalle()">Guardar cambios</button>':''}</div>
  ${grupoAbajo?grupoHtml:''}${aviso}${cobro}${(n.data||[]).map(x=>`<div class="al ${x.gravedad>1?'r':''}"> ${esc(x.nota)} <span class="mu">${fmtFechaSantiago(x.creado_en)}</span></div>`).join('')}
  <div class="dg"><div>
  <div class="sec c1"><h4 class="st"> Huésped</h4>${u.edificios.requiere_documento?'':'<p class="mu" style="margin-top:0">Acceso remoto: documento no requerido</p>'}<div class="g2">${F('gname','Nombre completo',G.nombre_completo||r.huesped_nombre_copia)}${SEL('gd','Tipo doc.',['','rut','pasaporte','dni','otro'],G.tipo_documento||'')}${F('gn','N° documento',G.numero_documento)}${F('gt','Teléfono',G.telefono)}${F('gna','Nacionalidad',G.nacionalidad)}${F('gc','Ciudad',G.ciudad_origen)}</div></div>
@@ -3502,7 +3514,8 @@ async function revisarAntesCheckIn(r){
  const avisos=[];
  const est=li.data?.estado;if(est&&est!=='limpia')avisos.push('• La unidad está '+({sucia:'sucia',en_proceso:'en limpieza',defectuosa:'con un problema reportado'}[est]||est)+'.');
  if(d.falta>0)avisos.push('• Falta pagar '+clp(d.falta)+'.');
- return !avisos.length||await pmsDialog({title:'Check-in de '+(r.huesped_nombre_copia||'huésped'),message:nomU(r.unidad_id)+'\n\n'+avisos.join('\n'),confirmLabel:'Hacer check-in igual',cancelLabel:'Volver'});
+ if(avisos.length&&!await pmsDialog({title:'Check-in de '+(r.huesped_nombre_copia||'huésped'),message:nomU(r.unidad_id)+'\n\n'+avisos.join('\n'),confirmLabel:'Hacer check-in igual',cancelLabel:'Volver'}))return false;
+ return pedirTelefonoCheckIn(r);
 }
 // Mismo cálculo que hace la base al cancelar o marcar no-show.
 function cargoPorCancelar(r,noShow){
@@ -4215,7 +4228,7 @@ async function abrirSinRespaldo(){
  if(error&&$('#sr_body'))$('#sr_body').innerHTML=`<div class="al r"><b>No se pudo cargar la lista.</b><br>${esc(errTxt(error))}</div>`;
 }
 function srRango(d){SR.dias=d;document.querySelectorAll('[data-sr-dias]').forEach(b=>{const on=+b.dataset.srDias===d;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});srDibujar()}
-function srTel(x){const t=String(x.telefono||'').trim(),n=t.replace(/[^\d+]/g,'');return n.length>=8?`<a class="sr-tel" href="tel:${esc(n)}">${esc(t)}</a>`:''}
+function srTel(x){const t=String(x.telefono||'').trim(),n=t.replace(/[^\d+]/g,'');return n.length>=8?`<span class="sr-contacto"><a class="sr-tel" href="tel:${esc(n)}">${esc(t)}</a>${x.reserva_id?waBoton(x.reserva_id,x.falta!=null?'pago':''):''}</span>`:''}
 function srAbrir(id){cerrar();abrirDr(id)}
 function srDibujar(){
  const body=$('#sr_body');if(!body)return;
@@ -4273,6 +4286,190 @@ function cdDibujar(){
   if(pag)b=pag.length?tabla(['Edificio','Unidad','Huésped','Estadía','#Total','#Pagado','#De más','Detalle',''],pag.map(x=>`<tr><td>${esc(x.edificio)}</td><td>${esc(x.unidad)}</td><td>${esc(x.huesped||'Huésped')}</td><td>${esc(fechas(x))}</td><td class="num">${clp(x.total)}</td><td class="num">${clp(x.pagado)}</td><td class="num"><b>${clp(x.exceso)}</b></td><td>${esc(nota(x)||'—')}</td><td><div class="cd-acc">${abrir(x)}${rev(x)}</div></td></tr>`)):'';
  }
  body.innerHTML=`<section class="cl-m-sec"><h4>Salidas vencidas <span>${sal.length}</span></h4><p class="mu" style="margin:0 0 8px;font-size:12px">Siguen en casa después de su "Salida aprox." o, si no tiene, de las 13:00 del día de salida.</p>${a||vacio('No hay salidas vencidas.')}</section>`+(pag?`<section class="cl-m-sec"><h4>Pagos por revisar <span>${pag.length}</span></h4><p class="mu" style="margin:0 0 8px;font-size:12px">Reservas con $20.000 o más pagados sobre su total.</p>${b||vacio('No hay pagos por revisar.')}</section>`:'');
+}
+// ---------- v3.24.0 · Teléfono obligatorio y WhatsApp ----------
+const telDig=t=>String(t||'').replace(/\D/g,''),telSirve=t=>telDig(t).length>=8;
+// Número para wa.me. Vacío si no se sabe el país: mejor pedirlo que escribirle a otra persona.
+function waNumero(t){
+ const s=String(t||'').split(/[\/,;]/)[0].trim(),pais=/^(\+|00)/.test(s);let n=telDig(s);
+ if(pais)n=n.replace(/^00/,'');
+ else if(n.length===9&&n[0]==='9')n='56'+n;
+ else if(n.length===8)n='569'+n;
+ else if(n.length<11)return '';
+ if(n.startsWith('54')&&n[2]!=='9'&&n.length===12)n='549'+n.slice(2); // los celulares argentinos llevan un 9 tras el 54
+ return n.length>=10&&n.length<=15?n:'';
+}
+// Primer intento: avisa. Segundo intento: pide el motivo, que queda en las observaciones de la reserva.
+async function exigirTelefono(E,falta,escribir,quien=''){
+ if(!falta){E.telMotivo='';return true}
+ if(E.telMotivo)return true;
+ if(!E.telAviso){
+  E.telAviso=true;
+  if(await pmsDialog({title:'El teléfono es obligatorio',message:(quien?quien+'\n\n':'')+'Sin un número no se puede confirmar la llegada ni avisarle nada al huésped. Si es extranjero, escríbelo con el código de país (por ejemplo, +54).',confirmLabel:'Escribir teléfono',cancelLabel:'Cerrar'}))escribir();
+  return false;
+ }
+ const m=await pmsDialog({title:'Guardar sin teléfono',kind:'prompt',message:(quien?quien+'\n\n':'')+'El motivo quedará en las observaciones de la reserva. Para hacer el check-in igual habrá que anotar el teléfono.',campo:'¿Por qué no hay teléfono? (obligatorio)',obligatorio:'Escribe el motivo para guardar sin teléfono.',confirmLabel:'Guardar sin teléfono',cancelLabel:'Volver'});
+ if(m===null)return false;
+ E.telMotivo=m.trim();return true;
+}
+// Sin teléfono no hay check-in: se pide aquí mismo y queda en la ficha del huésped.
+async function pedirTelefonoCheckIn(r){
+ const {data:h,error}=await sb.from('huespedes').select('telefono').eq('id',r.huesped_id).maybeSingle();
+ if(error){msg('No se pudo revisar el teléfono: '+errTxt(error),1);return false}
+ if(telSirve(h?.telefono)||telSirve(r.huesped_telefono_copia))return true;
+ let valor=h?.telefono||'',aviso='';
+ for(;;){
+  const t=await pmsDialog({title:'Falta el teléfono',kind:'prompt',value:valor,message:(r.huesped_nombre_copia||'Huésped')+' · '+nomU(r.unidad_id)+'\n\n'+(aviso||'Sin teléfono no se puede hacer el check-in.'),campo:'Teléfono (con código de país si es extranjero)',obligatorio:'Escribe el teléfono.',confirmLabel:'Guardar y hacer check-in',cancelLabel:'Volver'});
+  if(t===null)return false;
+  valor=t.trim();
+  if(!telSirve(valor)){aviso='Ese número está incompleto: debe tener al menos 8 dígitos.';continue}
+  const {data,error:e}=await sb.from('huespedes').update({telefono:valor}).eq('id',r.huesped_id).select('id');
+  if(e||!data?.length){msg('No se pudo guardar el teléfono'+(e?': '+errTxt(e):'. Tu perfil no puede editar esta ficha.'),1);return false}
+  return true;
+ }
+}
+const WA_TIPOS=[['confirmar','Confirmar llegada'],['pago','Garantía o saldo'],['instrucciones','Instrucciones de llegada'],['gracias','Gracias y reseña']];
+function waBoton(id,tipo=''){return `<button type="button" class="wa-btn" onclick="event.stopPropagation();abrirWhatsApp('${esc(id)}','${tipo}')">WhatsApp</button>`}
+async function waDatos(id){
+ const {data:r,error}=await sb.from('reservas').select('*').eq('id',id).maybeSingle();
+ if(error||!r)throw error||new Error('La reserva ya no existe');
+ const u=S.unidades.find(x=>x.id===r.unidad_id);
+ const [h,ed,sal,gar,pol]=await Promise.all([
+  sb.from('huespedes').select('nombre_completo,telefono').eq('id',r.huesped_id).maybeSingle(),
+  u?sb.from('edificios').select('nombre,direccion,mensaje_llegada').eq('id',u.edificio_id).maybeSingle():{data:null},
+  deudaReserva(id),sb.from('garantia_reserva').select('requiere,monto,pagado,omitida').eq('reserva_id',id).maybeSingle(),
+  sb.rpc('politicas_estado_link',{p_reserva_id:id})]);
+ const falla=[h,ed,sal,gar].find(x=>x?.error)?.error;if(falla)throw falla;
+ const g=gar.data||{},futura=['tentativa','confirmada'].includes(r.estado),garantia=futura&&!g.omitida&&+g.monto>0&&((g.requiere&&+g.pagado<+g.monto)||(r.canal==='directo'&&!(+g.pagado>0)))?Math.max(0,+g.monto-(+g.pagado||0)):0;
+ return {r,u,ed:ed.data||{},nombre:h.data?.nombre_completo||r.huesped_nombre_copia||'',tel:telSirve(h.data?.telefono)?h.data.telefono:r.huesped_telefono_copia||h.data?.telefono||'',saldo:sal.falta,garantia,pol:pol.error?null:pol.data||{}};
+}
+function waTexto(tipo,d){
+ const {r,ed}=d,nombre=String(d.nombre).trim().split(/\s+/)[0]||'',marca=S.cfg.marca_nombre||'el alojamiento',H=k=>String(S.cfg[k]||'').slice(0,5);
+ const dia=f=>new Date(f+'T00:00:00Z').toLocaleDateString('es-CL',{timeZone:'UTC',weekday:'long'})+' '+fmtFechaDia(f),lugar=[ed.nombre,ed.direccion&&ed.direccion!==ed.nombre?ed.direccion:'',S.cfg.marca_ciudad].filter(Boolean).join(', ');
+ const L=['Hola'+(nombre?' '+nombre:'')+', te escribimos de '+marca+'.',''];
+ const pers=(+r.adultos||0)+(+r.menores||0),noches=+r.noches||diff(r.fecha_entrada,r.fecha_salida);
+ const fechas=()=>L.push('Lugar: '+lugar,'Llegada: '+dia(r.fecha_entrada)+(H('hora_check_in')?', desde las '+H('hora_check_in'):''),'Salida: '+dia(r.fecha_salida)+(H('hora_check_out')?', hasta las '+H('hora_check_out'):''));
+ if(tipo==='confirmar'){
+  L.push('Queremos confirmar tu llegada:','');fechas();
+  L.push(noches+' noche'+(noches===1?'':'s')+(pers?', '+pers+' persona'+(pers===1?'':'s'):''),'','¿Nos confirmas que vienes y a qué hora aproximada llegas?');
+ }else if(tipo==='pago'){
+  const cuanto=d.garantia||d.saldo;
+  L.push(d.garantia?'Para asegurar tu reserva del '+dia(r.fecha_entrada)+' en '+(ed.nombre||marca)+' falta el abono de la primera noche: '+clp(d.garantia)+'.':'Queda un saldo pendiente de '+clp(cuanto)+' por tu estadía del '+fmtFechaDia(r.fecha_entrada)+' al '+fmtFechaDia(r.fecha_salida)+' en '+(ed.nombre||marca)+'.');
+  if(d.garantia&&d.saldo>d.garantia)L.push('El total pendiente de la estadía es '+clp(d.saldo)+'.');
+  const pago=String(S.cfg.wa_pago||'').trim();
+  L.push('',pago?'Puedes pagar así:\n'+pago+'\n\nCuando lo hagas, envíanos el comprobante por aquí.':'Recepción te indicará cómo pagar por este mismo chat.');
+ }else if(tipo==='instrucciones'){
+  L.push('Estos son los datos para tu llegada:','');fechas();
+  if(r.usa_estacionamiento)L.push('Estacionamiento: reservado'+(r.patente_vehiculo?' para la patente '+r.patente_vehiculo:''));
+  const ins=String(ed.mensaje_llegada||'').trim();if(ins)L.push('',ins);
+  if(d.pol?.activo&&d.pol.codigo&&!d.pol.aceptado_en)L.push('','Antes de llegar, lee y firma las políticas aquí:','https://departamentosmadan.cl/politicas/'+encodeURIComponent(String(d.pol.codigo).trim()));
+  L.push('','Si necesitas algo, escríbenos por aquí.');
+ }else{
+  L.push('Gracias por alojarte con nosotros en '+(ed.nombre||marca)+'. Esperamos que hayas tenido una buena estadía.','');
+  const res=String(S.cfg.wa_resena||'').trim(),canal={booking:'Booking',airbnb:'Airbnb',expedia:'Expedia'}[r.canal];
+  L.push(canal?'Nos ayudaría mucho que dejes una reseña en '+canal+'.':res?'Nos ayudaría mucho tu reseña:\n'+res:'Nos ayudaría mucho saber cómo fue tu experiencia.','','¡Te esperamos de nuevo!');
+ }
+ return L.join('\n');
+}
+function waSugerido(d){
+ if(d.r.estado==='check_out')return d.saldo?'pago':'gracias';
+ if(d.r.estado==='en_casa')return d.saldo?'pago':'instrucciones';
+ return d.r.estado==='confirmada'&&d.r.fecha_entrada===hoyStr()?'instrucciones':'confirmar';
+}
+// Nada se envía solo: abre WhatsApp con el texto escrito y la persona lo revisa y lo manda.
+async function abrirWhatsApp(id,tipo=''){
+ let d;try{d=await waDatos(id)}catch(e){return msg('No se pudo preparar el mensaje: '+errTxt(e),1)}
+ if(d.r.estado==='cancelada'||d.r.estado==='no_show'||d.r.estado==='bloqueado')tipo='pago';
+ document.getElementById('pmsNativeDialog')?.remove();
+ const num=waNumero(d.tel),o=document.createElement('div');o.id='pmsNativeDialog';
+ o.innerHTML=`<div class="pnd-card wa-card" role="dialog" aria-modal="true" aria-labelledby="pndTitle"><h3 class="pnd-title" id="pndTitle">WhatsApp a ${esc(d.nombre||'huésped')}</h3><p class="mu" style="margin:-6px 0 10px">${d.tel?esc(d.tel):'Sin teléfono'}${d.u?' · '+esc(nomU(d.u.id)):''}</p>${num?'':`<div class="al r" role="alert">${d.tel?'A este número le falta el código de país. Corrígelo en la ficha del huésped, por ejemplo +54 9 11…':'Anota el teléfono en la ficha del huésped para poder escribirle.'}</div>`}<div class="wa-tipos" role="group" aria-label="Mensaje">${WA_TIPOS.map(x=>`<button type="button" data-wa="${x[0]}">${x[1]}</button>`).join('')}</div><p class="wa-nota mu" role="status"></p><textarea class="pnd-field" aria-label="Mensaje" style="min-height:230px"></textarea><div class="pnd-actions"><button type="button" data-cerrar>Cerrar</button><button type="button" data-copiar>Copiar</button><a class="wa-abrir" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a></div></div>`;
+ document.body.appendChild(o);
+ const t=o.querySelector('textarea'),a=o.querySelector('.wa-abrir'),nota=o.querySelector('.wa-nota');
+ const enlace=()=>{if(num&&t.value.trim()){a.href='https://wa.me/'+num+'?text='+encodeURIComponent(t.value);a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}};
+ const elegir=k=>{
+  o.querySelectorAll('[data-wa]').forEach(b=>{const on=b.dataset.wa===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  const nada=k==='pago'&&!d.garantia&&!d.saldo;
+  nota.textContent='';
+  if(nada)nota.textContent='Esta reserva no debe nada.';
+  else if(k==='pago'&&!String(S.cfg.wa_pago||'').trim())nota.textContent='Faltan los datos para pagar: Administración → Mensajes de WhatsApp.';
+  else if(k==='instrucciones'){
+   const f=[];if(!d.ed.mensaje_llegada)f.push('las instrucciones de '+(d.ed.nombre||'este edificio')+' (Administración → Mensajes de WhatsApp)');
+   if(f.length)nota.textContent='Faltan '+f.join(' y ')+'. ';
+   if(d.pol&&!d.pol.generado&&!['check_out','cancelada','no_show'].includes(d.r.estado)){const b=document.createElement('button');b.type='button';b.textContent='Agregar enlace para firmar las políticas';b.onclick=async()=>{b.disabled=true;const {data,error}=await sb.rpc('politicas_generar_link',{p_reserva_id:id});if(error){b.disabled=false;return msg('No se pudo crear el enlace: '+errTxt(error),1)}d.pol={generado:true,...(data||{})};if(o.isConnected)elegir('instrucciones')};nota.append(b)}
+  }
+  t.value=nada?'':waTexto(k,d);enlace();
+ };
+ const fin=()=>{document.removeEventListener('keydown',tecla,true);o.remove()};
+ const tecla=e=>{if(!o.isConnected)return document.removeEventListener('keydown',tecla,true);if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();fin()}};
+ document.addEventListener('keydown',tecla,true);
+ o.addEventListener('click',e=>{if(e.target===o)fin()});
+ o.querySelector('[data-cerrar]').onclick=fin;
+ o.querySelector('[data-copiar]').onclick=async()=>{try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}msg('Mensaje copiado')};
+ a.addEventListener('click',()=>{if(a.href)setTimeout(fin,300)});
+ t.addEventListener('input',enlace);
+ o.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>elegir(b.dataset.wa));
+ elegir(tipo||waSugerido(d));o.querySelector('.wa-tipos .on')?.focus();
+}
+// ---------- Administración · Mensajes de WhatsApp ----------
+async function pWa(){
+ const [c,e]=await Promise.all([sb.from('configuracion').select('clave,valor').in('clave',['wa_pago','wa_resena']),sb.from('edificios').select('id,nombre,direccion,mensaje_llegada').eq('activo',true).order('orden')]);
+ if(c.error||e.error)return msg(errTxt(c.error||e.error),1);
+ const v=Object.fromEntries((c.data||[]).map(x=>[x.clave,x.valor])),ger=esGerenciaPlus(S.perfil.rol);
+ $('#pc').innerHTML=`<div class="wa-adm"><p class="mu" style="margin-top:0">Estos textos se agregan a los mensajes de WhatsApp. El huésped los lee tal como los escribas.</p>
+ <section class="sec"><h4 class="st">Pagos y reseña</h4><label>Datos para pagar<textarea id="wa_pago" rows="5" maxlength="500" ${ger?'':'disabled'} placeholder="Banco, tipo y número de cuenta, nombre, RUT y correo">${esc(v.wa_pago||'')}</textarea></label><label>Enlace para reseñas<input id="wa_resena" type="url" maxlength="300" ${ger?'':'disabled'} placeholder="https://" value="${esc(v.wa_resena||'')}"></label><p class="mu">El enlace se usa en reservas directas. A los huéspedes de Booking, Airbnb y Expedia se les pide la reseña en su canal.</p>${ger?'<button type="button" class="p" onclick="waGuardar()">Guardar</button>':'<p class="mu">Solo Gerencia puede cambiar estos datos.</p>'}</section>
+ ${(e.data||[]).map(x=>`<section class="sec" data-ed="${x.id}"><h4 class="st">${esc(x.nombre)}</h4><label>Dirección<input class="wa-dir" maxlength="200" value="${esc(x.direccion||'')}"></label><label>Instrucciones de llegada<textarea class="wa-ins" rows="4" maxlength="1000" placeholder="Cómo entrar, dónde está recepción, a quién llamar">${esc(x.mensaje_llegada||'')}</textarea></label><button type="button" class="p" onclick="waGuardarEdificio(this)">Guardar ${esc(x.nombre)}</button></section>`).join('')}</div>`;
+}
+async function waGuardar(){
+ const pago=$('#wa_pago').value.trim(),res=$('#wa_resena').value.trim();
+ if(res&&!/^https:\/\/\S+\.\S+$/.test(res))return msg('El enlace de reseñas debe empezar con https://',1);
+ const {data:{session}}=await sb.auth.getSession();
+ for(const [k,valor] of [['wa_pago',pago],['wa_resena',res]]){
+  if(String(S.cfg[k]||'')===valor)continue;
+  const {data,error}=await sb.from('configuracion').update({valor,actualizado_por:session.user.id,actualizado_en:new Date().toISOString()}).eq('clave',k).select('clave');
+  if(error||!data?.length)return msg(error?errTxt(error):'No se pudo guardar',1);
+  S.cfg[k]=valor;
+ }
+ msg('Guardado');
+}
+async function waGuardarEdificio(b){
+ const s=b.closest('[data-ed]'),{data,error}=await sb.from('edificios').update({direccion:s.querySelector('.wa-dir').value.trim()||null,mensaje_llegada:s.querySelector('.wa-ins').value.trim()||null}).eq('id',s.dataset.ed).select('id');
+ if(error||!data?.length)return msg(error?errTxt(error):'No se pudo guardar',1);
+ msg('Guardado');
+}
+// ---------- Inicio de Gerencia en el celular ----------
+const IN={ed:'',seq:0,res:null,deudas:null,pagos:null,error:null,visto:''};
+const inicioDelDia=f=>{const a=new Date(),off=Date.parse(a.toLocaleString('sv',{timeZone:ZONA_HORARIA_PMS}).replace(' ','T')+'Z')-Math.floor(a/1000)*1000;return new Date(Date.parse(f+'T00:00:00Z')-off).toISOString()};
+async function abrirInicio(){
+ if(!esGerenciaPlus(S.perfil?.rol))return;
+ Object.assign(IN,{ed:'',res:null,deudas:null,pagos:null,error:null});
+ const nombre=String(S.perfil.nombre_completo||'').split(/\s+/)[0];
+ $('#mo').innerHTML=`<div class="cl-m"><div class="cl-m-top"><div class="cl-m-title"><b>Hola${nombre?', '+esc(nombre):''}</b><small>${esc(mobileFecha(hoyStr(),{weekday:'long',day:'numeric',month:'long'}))}</small></div><button type="button" class="p in-cal" onclick="cerrar()">Calendario</button></div>${(S.edificiosPermitidos||[]).length>1?`<div class="cl-m-filtros"><select aria-label="Edificio" onchange="IN.ed=this.value;inDibujar()"><option value="">Todos los edificios</option>${S.edificiosPermitidos.map(x=>`<option value="${x.id}">${esc(x.nombre)}</option>`).join('')}</select></div>`:''}<div id="in_body" style="padding:8px 14px 0">Cargando…</div></div>`;
+ $('#mo').classList.add('stats-full');$('#mo').style.display='grid';
+ await inCargar();
+}
+async function inCargar(){
+ const seq=++IN.seq,hoy=hoyStr(),uids=S.unidades.map(u=>u.id);
+ if($('#in_body')&&IN.error){IN.error=null;$('#in_body').textContent='Cargando…'}
+ const [r,d,p,s]=await Promise.all([
+  pmsInChunks(b=>sb.from('reservas').select('id,unidad_id,estado,fecha_entrada,fecha_salida,hora_llegada_aprox,huesped_nombre_copia,llegada_confirmada_en').in('unidad_id',b).in('estado',['tentativa','confirmada','en_casa','bloqueado']).lte('fecha_entrada',addD(hoy,6)).gte('fecha_salida',hoy),uids),
+  sb.rpc('lista_deudas'),
+  pmsFetchAllPages(()=>sb.from('pagos').select('id,monto_clp,metodo,reservas!inner(unidad_id)').gte('pagado_en',inicioDelDia(hoy)).order('id',{ascending:true})),
+  srCargar()]);
+ if(seq!==IN.seq||!$('#in_body'))return;
+ IN.error=r.error||d.error||p.error||s||null;IN.res=r.data||[];IN.deudas=d.data||[];IN.pagos=p.data||[];inDibujar();
+}
+function inDibujar(){
+ const body=$('#in_body');if(!body||!IN.res&&!IN.error)return;
+ if(IN.error){body.innerHTML='<div class="sin-carga" role="alert"><b>No se pudo cargar el resumen</b><span>'+esc(errTxt(IN.error))+'</span><button class="p" onclick="inCargar()">Reintentar</button></div>';return}
+ const hoy=hoyStr(),man=addD(hoy,1),U=S.unidades.filter(u=>!IN.ed||u.edificio_id===IN.ed),ids=new Set(U.map(u=>u.id)),R=IN.res.filter(r=>ids.has(r.unidad_id)),suma=(L,k)=>L.reduce((a,x)=>a+stN(x[k]),0),pl=(n,a,b)=>n+' '+(n===1?a:b);
+ const llegan=R.filter(r=>r.fecha_entrada===hoy&&r.estado!=='bloqueado'),sin=R.filter(r=>r.estado==='tentativa'&&r.fecha_entrada<=hoy).sort((a,b)=>a.fecha_entrada.localeCompare(b.fecha_entrada)),mana=R.filter(r=>r.fecha_entrada===man&&['confirmada','tentativa'].includes(r.estado)),manSin=mana.filter(r=>!r.llegada_confirmada_en).length;
+ const gar=srProximas(SR.filas,7).filter(x=>!IN.ed||x.edificio_id===IN.ed),deu=IN.deudas.filter(x=>!IN.ed||x.edificio_id===IN.ed),casa=deu.filter(x=>x.estado==='en_casa'),sal=deu.filter(x=>x.estado==='check_out'),pag=IN.pagos.filter(x=>ids.has(x.reservas?.unidad_id)),met={};
+ pag.forEach(x=>met[x.metodo]=(met[x.metodo]||0)+stN(x.monto_clp));
+ const fila=(t,n,sub,cls,on)=>`<button type="button" class="in-fila ${cls}" onclick="${on}"><span><b>${t}</b><small>${sub}</small></span><em>${n}</em>${pmsIcon('right')}</button>`;
+ const dias=Array.from({length:7},(_,i)=>{const f=addD(hoy,i),E=R.filter(r=>r.fecha_entrada<=f&&r.fecha_salida>f),oc=new Set(E.filter(r=>r.estado!=='bloqueado').map(r=>r.unidad_id)).size,bl=new Set(E.filter(r=>r.estado==='bloqueado').map(r=>r.unidad_id)).size,pc=U.length?Math.round(oc/U.length*100):0;return `<div class="in-dia"><span>${i?esc(mobileFecha(f,{weekday:'short',day:'numeric'})):'Hoy'}</span><i class="in-bar"><i style="width:${pc}%"></i></i><b>${pc}%</b><small>${oc} de ${U.length}${bl?' · '+bl+' bloq.':''}</small></div>`}).join('');
+ body.innerHTML=`<section class="cl-m-sec"><h4>Llegadas de hoy <span>${llegan.length}</span></h4>${sin.length?`<p class="in-alerta">${pl(sin.length,'sin confirmar','sin confirmar')}</p>`+sin.map(r=>`<div class="cl-m-card sr-card"><button type="button" onclick="srAbrir('${esc(r.id)}')"><span class="cl-m-card-top"><b>${esc(nomU(r.unidad_id))}</b><em>${r.fecha_entrada<hoy?'Desde el '+esc(fmtFechaDia(r.fecha_entrada).slice(0,5)):r.hora_llegada_aprox?esc(String(r.hora_llegada_aprox).slice(0,5)):'Hoy'}</em></span><span class="cl-m-card-name">${esc(r.huesped_nombre_copia||'Huésped')}</span></button><div class="sr-contacto">${waBoton(r.id,'confirmar')}</div></div>`).join(''):`<p class="mu cl-m-vacio">${!llegan.length?'No hay llegadas hoy.':+new Date().toLocaleTimeString('en-GB',{timeZone:ZONA_HORARIA_PMS,hour:'2-digit'}).slice(0,2)<5?'Las que no hayan confirmado aparecen aquí desde las 05:00.':'Todas confirmadas.'}</p>`}<p class="mu cl-m-vacio">Mañana: ${mana.length?pl(mana.length,'llegada','llegadas')+(manSin?', '+manSin+' sin confirmar':', todas confirmadas'):'sin llegadas'}.</p></section>
+ <section class="cl-m-sec"><h4>Dinero</h4>${fila('Sin garantía o abono',clp(suma(gar,'falta')),pl(gar.length,'llegada','llegadas')+' en 7 días',gar.length?'bad':'','abrirSinRespaldo()')}${fila('Deben y están en casa',clp(suma(casa,'falta')),pl(casa.length,'reserva','reservas'),casa.length?'warn':'',`abrirDeudas({ver:'casa',ed:IN.ed})`)}${fila('Deben y ya salieron',clp(suma(sal,'falta')),pl(sal.length,'reserva','reservas'),sal.length?'bad':'',`abrirDeudas({ver:'salio',ed:IN.ed})`)}<div class="in-fila in-fija"><span><b>Pagos de hoy</b><small>${Object.entries(met).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(etq(k))+' '+clp(v)).join(' · ')||'Sin pagos registrados'}</small></span><em>${clp(suma(pag,'monto_clp'))}</em></div></section>
+ <section class="cl-m-sec"><h4>Ocupación, próximos 7 días</h4>${dias}</section>`;
 }
 // ---------- v3.20.0 · Deudas: quién debe, cuánto y cómo ubicarlo ----------
 const DE={filas:[],ed:'',ver:'casa',desde:'',hasta:''};
@@ -4421,6 +4618,7 @@ async function panel(t,menu){
   {titulo:'Operación y políticas',ayuda:'Ajusta reglas que afectan la estadía y sus cobros.',items:[
    ['config','Horarios, cargos y cancelación','Configurar horarios y reglas operativas o de cobro.'],
    ...(['gerencia','sysadmin','system_admin','systemadmin'].includes(rolNormalizado(S.perfil.rol).replace(/[\s-]+/g,'_'))?[['bookingNoShow','Notificaciones Booking.com','Recordatorios automáticos de No-show, horario y plantilla.']]:[]),
+   ['whatsapp','Mensajes de WhatsApp','Datos para pagar, reseñas e instrucciones de llegada por edificio.'],
    ['garantias','Garantías','Consultar y configurar el comportamiento de garantías.'],
    ['cancelaciones','Cancelaciones y no-shows','Revisar y administrar cancelaciones y ausencias.'],
    ...(['administracion','gerencia','sysadmin','system_admin','systemadmin'].includes(rolNormalizado(S.perfil.rol).replace(/[\s-]+/g,'_'))?[['politicas','Políticas de alojamiento','Editar el documento público en español e inglés.']]:[])
@@ -4432,7 +4630,7 @@ async function panel(t,menu){
  ];
  const T=grupos.flatMap(g=>g.items).filter(x=>x[0]!=='auditoria'),actual=T.find(x=>x[0]===A.t)||T[0];A.t=actual[0];
  $('#mo').innerHTML=`<div class="admin-shell${A.sec?' en-seccion':''}"><div class="admin-top"><div><h3>Administración</h3><p>Encuentra cada herramienta por objetivo. Selecciona una sección para ver sus opciones y explicación.</p></div><button onclick="cerrar()" aria-label="Cerrar administración">Cerrar</button></div><div class="admin-layout"><nav class="admin-nav" aria-label="Categorías de administración">${grupos.map(g=>`<section class="admin-nav-group"><h4>${g.titulo}</h4><p>${g.ayuda}</p>${g.items.map(x=>`<button type="button" class="admin-nav-btn ${x[0]===A.t?'active':''}" ${x[0]===A.t?'aria-current="page"':''} onclick="panel('${x[0]}')"><span><b>${x[1]}</b><small>${x[2]}</small></span><span class="arrow" aria-hidden="true">›</span></button>`).join('')}</section>`).join('')}</nav><section class="admin-work"><button type="button" class="admin-volver" onclick="adminMenu()">‹ Volver al menú</button><div class="admin-work-head"><span class="eyebrow">Sección seleccionada</span><h3>${actual[1]}</h3><p>${actual[2]}</p></div><div id="pc">Cargando opciones…</div></section></div></div>`;
- $('#mo').style.display='grid';await ({unidades:pUni,tipos:pTip,catalogofotos:pFotosCatalogo,ranking:pRanking,edificios:pEdi,config:pCfg,bookingNoShow:pBookingNoShow,garantias:pGar,cancelaciones:pCan,politicas:pPol,borrar:pBor,usuarios:pUsu}[A.t])();
+ $('#mo').style.display='grid';await ({unidades:pUni,tipos:pTip,catalogofotos:pFotosCatalogo,ranking:pRanking,edificios:pEdi,config:pCfg,whatsapp:pWa,bookingNoShow:pBookingNoShow,garantias:pGar,cancelaciones:pCan,politicas:pPol,borrar:pBor,usuarios:pUsu}[A.t])();
 }
 async function pUni(){
  const [u,e,t]=await Promise.all([sb.from('unidades').select('*,edificios(nombre,orden)'),sb.from('edificios').select('id,nombre').eq('activo',true).order('orden'),sb.from('tipos_unidad').select('id,nombre,edificio_id').order('nombre')]);
@@ -4645,7 +4843,7 @@ window.guardarPoliticas=guardarPoliticas;
 
 async function pCfg(){
  const {data}=await sb.from('configuracion').select('*').order('clave');
- $('#pc').innerHTML=(data||[]).filter(x=>!x.clave.startsWith('booking_no_show_')).map(x=>`<div class="rw"><span style="flex:1 1 ${x.clave.startsWith('marca_')?'40%':'60%'}">${esc(x.descripcion||x.clave)}</span><input value="${esc(x.valor)}" aria-label="${esc(x.descripcion||x.clave)}" style="flex:${x.clave.startsWith('marca_')?'1 1 200px':'0 0 110px'}"><button onclick="gCfg('${x.clave}',this)">Guardar</button></div>`).join('')+'<p class="mu">Horas en formato HH:MM; montos y horas de cancelación en números enteros.</p>';
+ $('#pc').innerHTML=(data||[]).filter(x=>!/^(booking_no_show_|wa_)/.test(x.clave)).map(x=>`<div class="rw"><span style="flex:1 1 ${x.clave.startsWith('marca_')?'40%':'60%'}">${esc(x.descripcion||x.clave)}</span><input value="${esc(x.valor)}" aria-label="${esc(x.descripcion||x.clave)}" style="flex:${x.clave.startsWith('marca_')?'1 1 200px':'0 0 110px'}"><button onclick="gCfg('${x.clave}',this)">Guardar</button></div>`).join('')+'<p class="mu">Horas en formato HH:MM; montos y horas de cancelación en números enteros.</p>';
 }
 async function gCfg(k,b){
  const v=b.closest('.rw').querySelector('input').value.trim(),h=/^(hora_|limite_)/.test(k);
@@ -5921,7 +6119,7 @@ protegerMutacionesRealtime();
 iniciar();
 
 // Comprueba el HTML publicado en GitHub Pages; no necesita Realtime ni SQL.
-const VERSION_ACTUAL='3.23.0';
+const VERSION_ACTUAL='3.24.0';
 function compararVersiones(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1}return 0}
 async function comprobarVersionPublicada(){const n=document.querySelector('#versionUpdateNotice');if(!n)return;try{const u=new URL('./index.html',location.href);u.searchParams.set('_vcheck',Date.now());const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)return;const h=await r.text();const m=h.match(/id="versionStatus"[^>]*>(?:v)?([0-9]+(?:\.[0-9]+)+)</);const v=m?.[1];if(v&&compararVersiones(v,VERSION_ACTUAL)>0){n.style.display='inline';n.innerHTML=' Actualización v'+v+' disponible · <button onclick="location.reload()" style="padding:3px 8px">Recargar ahora</button>'}else{n.style.display='none';n.textContent=''}}catch(e){}}
 setInterval(comprobarVersionPublicada,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobarVersionPublicada()});setTimeout(comprobarVersionPublicada,8000);
