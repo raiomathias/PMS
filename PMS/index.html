@@ -12,6 +12,10 @@
 body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:6px 8px}
 button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.r{background:#dc2626;color:#fff;border-color:#dc2626}
+#arranque{display:none;position:fixed;inset:0;z-index:40;background:var(--bg);place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}.arrancando #arranque{display:grid}.arrancando #login{display:none!important}#arranque b{font-size:28px}
+#reingreso{position:fixed;inset:0;z-index:12000;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}#reingreso form{width:min(380px,100%);box-sizing:border-box;background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:22px}#reingreso h3{margin:0 0 6px}#reingreso input{width:100%;box-sizing:border-box;font-size:16px;min-height:44px}#reingreso #reError{color:#dc2626;min-height:20px;margin:8px 0}#reingreso form>div{display:flex;justify-content:flex-end;gap:8px}
+#cargaAviso{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:9;background:#111;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;pointer-events:none}
+.sin-carga{display:grid;justify-items:center;gap:12px;padding:48px 20px;text-align:center}
 #login{max-width:320px;margin:15vh auto;padding:24px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;display:grid;gap:10px}
 header{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--pn);border-bottom:1px solid var(--bd)}
 header b{margin-right:auto}
@@ -215,7 +219,7 @@ h4{font-size:16px;margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 .sr-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;line-height:1;box-sizing:border-box}
 :is([data-sr-badge],[data-cd-badge],[data-mas-badge])[hidden]{display:none!important}.m-nav-badge[data-mas-badge]{display:grid}.cd-acc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 12px 10px}.cd-acc button{min-height:40px}.stats-table .cd-acc{padding:0}.stats-table .cd-acc button{min-height:0}.menu-drop button .sr-badge{margin-left:auto}
 .sr-tel{display:inline-flex;align-items:center;min-height:44px;color:#2563eb;font-weight:600;text-decoration:none}[data-theme=dark] .sr-tel{color:#93c5fd}
-.sr-card{padding:0}.sr-card>button{display:grid;gap:3px;width:100%;border:0;background:transparent;color:inherit;text-align:left;font-weight:400;white-space:normal;padding:10px 12px}
+.sr-card{padding:0;box-sizing:border-box;max-width:100%}.sr-card>button{display:grid;gap:3px;width:100%;border:0;background:transparent;color:inherit;text-align:left;font-weight:400;white-space:normal;padding:10px 12px}
 .sr-card>.sr-tel{padding:0 12px;margin-top:-6px}.sr-chips{grid-template-columns:repeat(2,1fr)}
 .stats-table .sr-tel{min-height:0}.mobile-menu-item .mm-label .sr-badge{font-size:11px!important;line-height:1!important;vertical-align:middle;margin-left:6px}
 .sr-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sr-tools button.on{background:#2563eb;border-color:#2563eb;color:#fff}
@@ -1055,9 +1059,10 @@ body.limp-mode #tl{max-width:none;margin:0;padding:0}
 }
 </style>
 </head><body>
+<div id="arranque" role="status"><b>PMS</b><span id="arranqueTxt">Cargando tus reservas…</span><button id="arranqueBtn" class="p" style="display:none" onclick="iniciar()">Reintentar</button></div><script>(()=>{let s=false;try{s=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(s)document.documentElement.classList.add('arrancando')})()</script>
 <div id="login"><h2>PMS</h2><input id="lu" placeholder="Nombre Apellido"><input id="lp" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')window.entrar()"><button id="btnEntrar" class="p" onclick="window.entrar()">Entrar</button><div style="text-align:center;color:var(--mu);font-size:12px;margin-top:4px">Versión v3.17.1</div></div>
 <div id="app" style="display:none">
-<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span class="sr-badge" data-sr-badge hidden></span><span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button><button onclick="cerrarMenus();abrirSinRespaldo()"><span data-ic="alert"></span>Sin respaldo<span class="sr-badge" data-sr-badge hidden></span></button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span class="sr-badge" data-cd-badge hidden></span><span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirControlDiario()"><span data-ic="alert"></span>Control diario<span class="sr-badge" data-cd-badge hidden></span></button><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
+<header><b id="hu">PMS</b><div id="mobileHeaderTools"><label class="mh-range" onclick="mobileAbrirFecha()"><span id="mobileRangeLabel">Calendario</span><span data-ic="down"></span><input id="mobileDate" type="date" aria-label="Elegir fecha de inicio" onchange="mobileIrFecha(this.value)" onclick="event.stopPropagation()"></label><button type="button" class="mh-today" onclick="mover(0)">Hoy</button><button type="button" class="mh-icon" onclick="mover(-7)" aria-label="Semana anterior"><span data-ic="left"></span></button><button type="button" class="mh-icon" onclick="mover(7)" aria-label="Semana siguiente"><span data-ic="right"></span></button></div><div class="hd-nav"><button id="btnMoverAtras" class="hd-icon" onclick="mover(-15)" aria-label="Semana anterior"><span data-ic="left"></span></button><button class="hd-today" onclick="mover(0)">Hoy</button><button id="btnMoverAdelante" class="hd-icon" onclick="mover(15)" aria-label="Semana siguiente"><span data-ic="right"></span></button><input type="date" id="hf" onchange="cambiarFechaGrid(this.value)" aria-label="Ir a fecha"></div><div class="hd-actions"><button class="p hd-btn hd-primary" onclick="cerrarMenus();abrirNueva()"><span data-ic="plus"></span>Nueva reserva</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mreservas')"><span data-ic="calendar"></span>Reservas<span class="sr-badge" data-sr-badge hidden></span><span data-ic="down"></span></button><div id="mreservas" class="menu-drop"><button onclick="cerrarMenus();abrirGestionGrupos()"><span data-ic="group"></span>Gestionar grupos</button><button onclick="cerrarMenus();abrirRevisarDisponibilidad()"><span data-ic="calendarCheck"></span>Revisar disponibilidad</button><button onclick="cerrarMenus();abrirSinRespaldo()"><span data-ic="alert"></span>Sin respaldo<span class="sr-badge" data-sr-badge hidden></span></button></div></div><button class="hd-btn" onclick="abrirBuscar()"><span data-ic="search"></span>Buscar</button><div class="main-menu"><button class="hd-btn" onclick="toggleMenu('mih')"><span data-ic="bed"></span>In-House<span class="sr-badge" data-cd-badge hidden></span><span data-ic="down"></span></button><div id="mih" class="menu-drop"><button onclick="cerrarMenus();abrirControlDiario()"><span data-ic="alert"></span>Control diario<span class="sr-badge" data-cd-badge hidden></span></button><button onclick="cerrarMenus();abrirDeudas()"><span data-ic="alert"></span>Deudas</button><button onclick="cerrarMenus();abrirCatalogo()"><span data-ic="grid"></span>Catálogo</button><button onclick="cerrarMenus();abrirEst()"><span data-ic="car"></span>Estacionamiento</button><button onclick="cerrarMenus();abrirHospedados()"><span data-ic="bed"></span>Hospedados</button><button onclick="cerrarMenus();abrirHuespedes()"><span data-ic="users"></span>Huéspedes</button></div></div><div id="madm" class="main-menu" style="display:none"><button class="hd-btn" onclick="toggleMenu('madmin')"><span data-ic="sliders"></span>Administración<span data-ic="down"></span></button><div id="madmin" class="menu-drop"><button onclick="cerrarMenus();abrirAdmin()"><span data-ic="sliders"></span>Panel administrativo</button><button onclick="cerrarMenus();abrirReclamos()"><span data-ic="message"></span>Reclamos y sugerencias</button><button onclick="cerrarMenus();abrirEstadisticas()"><span data-ic="chart"></span>Estadísticas</button><button onclick="cerrarMenus();abrirConfirmacionesLlegada()"><span data-ic="calendarCheck"></span>Confirmación de llegadas</button></div></div><div class="main-menu hd-user"><button class="hd-avatar-btn" onclick="toggleMenu('miperfil')" aria-label="Menú de usuario"><span id="hdAvatar" class="hd-avatar">·</span><span data-ic="down"></span></button><div id="miperfil" class="menu-drop menu-right"><div class="hd-user-head"><b id="hdUserName"></b><small id="hdUserRole"></small></div><div class="menu-sep"></div><button onclick="cerrarMenus();abrirMiPerfil()"><span data-ic="user"></span>Mi perfil</button><button onclick="cerrarMenus();abrirCambiarClave()"><span data-ic="lock"></span>Cambiar contraseña</button><button onclick="cerrarMenus();tema()"><span data-ic="moon"></span>Cambiar tema</button><button onclick="cerrarMenus();abrirFAQ()"><span data-ic="help"></span>Ayuda</button><div class="menu-sep"></div><button class="danger" onclick="cerrarMenus();salir()"><span data-ic="logout"></span>Cerrar sesión</button></div></div><button id="themeButton" onclick="tema()" aria-label="Cambiar tema" title="Cambiar tema" hidden>☾</button></div></header>
 <div class="mu hd-legend" style="padding:6px 16px;display:flex;align-items:center;gap:4px"><span class="lg-items"><span><i style="background:#2563eb"></i>Confirmada</span><span><i style="background:#16a34a"></i>En casa</span><span><i style="background:#facc15"></i>En casa con saldo</span><span><i class="lg-tent"></i>Tentativa</span><span><i style="background:#6b7280"></i>Check-out</span><span><i class="lg-blq"></i>Bloqueo</span><span><i style="background:#dc2626"></i>Garantía pendiente</span><span class="lg-sep"></span><span class="lg-title">Limpieza</span><span><i class="lg-dot" style="background:#16a34a"></i>Limpia</span><span><i class="lg-dot" style="background:#2563eb"></i>En proceso</span><span><i class="lg-dot" style="background:#dc2626"></i>Sucia</span><span><i class="lg-dot" style="background:#eab308"></i>Defectuosa</span></span><span class="lg-hint" title="Haz clic en una celda para seleccionar una noche. Shift+clic amplía el rango en la misma unidad.">Clic: seleccionar noche · Shift+clic: rango</span><span id="versionStatus" style="margin-left:auto;font-weight:700;white-space:nowrap">v3.17.1</span><span id="versionUpdateNotice" style="display:none;color:#b45309;font-weight:700;white-space:nowrap"></span></div>
 <div id="bar"></div><div id="gw"></div></div>
 <div id="dr"></div><div id="mo"></div><div id="cat"></div><div id="aud"></div><div id="hue"></div><div id="hosp"></div><div id="est"></div><div id="gal"></div><div id="ms"></div><button id="mailBell" class="mail-bell" type="button" onclick="toggleBuzon()" title="Abrir o cerrar buzón" aria-label="Abrir o cerrar buzón"><span aria-hidden="true">🔔</span><span id="mailBadge" class="mail-badge" style="display:none">0</span></button><div id="mailBox" class="mail-box" style="display:none"></div><nav id="mobileBottomNav" aria-label="Navegación móvil"><button type="button" class="active" onclick="mobileIrInicio()"><span data-ic="calendar"></span><span class="mn-label">Calendario</span></button><button type="button" onclick="mobileNuevaReserva()"><span data-ic="plus"></span><span class="mn-label">Nueva</span></button><button type="button" onclick="mobileBuscar()"><span data-ic="search"></span><span class="mn-label">Buscar</span></button><button type="button" onclick="toggleBuzon()"><span data-ic="bell"></span><span class="mn-label">Mensajes</span><span id="mobileNavBadge" class="m-nav-badge" style="display:none">0</span></button><button type="button" onclick="toggleMobileMenu()"><span data-ic="menu"></span><span class="mn-label">Más</span><span class="m-nav-badge" data-mas-badge hidden></span></button></nav><div id="mobileMenuSheet" onclick="if(event.target===this)toggleMobileMenu(false)" aria-hidden="true"><section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="Menú principal"><div class="mobile-sheet-grabber"></div><div class="mobile-sheet-head"><div class="mm-user"><span id="mobileMenuAvatar" class="mm-avatar"></span><div><b id="mobileMenuName"></b><small id="mobileMenuUser"></small></div></div><button type="button" class="mh-icon" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú"><span data-ic="x"></span></button></div><div id="mobileMenuContent"></div></section></div>
@@ -1154,7 +1159,25 @@ const EDIT_FIELDS=[['guest_name','Nombre del huésped'],['guest_document','Docum
 const rolNormalizado=r=>String(r||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const esRecepcion=()=>rolNormalizado(S.perfil?.rol)==='recepcion';const esAdminPlus=rol=>['administracion','gerencia','sysadmin','system_admin','systemadmin'].includes(rolNormalizado(rol).replace(/[\s-]+/g,'_'));const puedeEditarCampo=k=>esAdminPlus(S.perfil?.rol)||esRecepcion()||S.permisosEdicion.has(k);
 const esErrorRed=e=>!!e&&!(e.code&&e.code!=='0')&&/failed to fetch|networkerror|load failed|fetch failed|network request/i.test(String(e.message||e));
 const AVISO_CORTE='Se cortó la conexión al guardar. Vuelve a pulsar Guardar: el sistema comprueba si ya quedó y no la duplica.';
-const errTxt=e=>e.code==='23P01'?'La unidad ya está ocupada en esas fechas':esErrorRed(e)?'Sin conexión con el servidor. Revisa internet y vuelve a intentar.':e.message;
+// Traduce los errores técnicos a algo que se pueda entender. El texto original queda en la consola.
+const ERRORES_SIMPLES=[
+ [/(TypeError: )?(Failed to fetch|Load failed|fetch failed|NetworkError when attempting to fetch resource\.?)/i,'Sin conexión con el servidor. Revisa internet y vuelve a intentar.'],
+ [/JWT (expired|issued)[^.]*|invalid JWT[^.]*|Auth session missing!?|Invalid Refresh Token[^.]*(\. ?[^.]*)?|Sesión no válida[^.]*|missing sub claim/i,'Tu sesión venció. Vuelve a ingresar.',1],
+ [/new row violates row-level security[^.]*|permission denied[^.]*/i,'No tienes permiso para hacer esto.',1],
+ [/Could not find (the|a) .*?schema cache.*|(function|relation|column|type) [^.]*?(\.[^.]*?)? does not exist[^.]*|[^.]*schema cache[^.]*/i,'Esta función no está disponible ahora. Avisa al administrador del sistema.'],
+ [/[^.]*pagos_id_transaccion_requerido"?/i,'Falta el ID de transacción. Solo el efectivo puede ir sin él.'],
+ [/duplicate key value[^.]*/i,'Ese dato ya existe.'],
+ [/[^.]*violates foreign key constraint[^.]*/i,'No se puede: hay otros datos que dependen de este.'],
+ [/[^.]*violates (check|not-null) constraint[^.]*|null value in column[^.]*/i,'Falta un dato o hay uno que no es válido. Revisa lo escrito.'],
+ [/invalid input (syntax|value)[^.]*|[^.]*out of range[^.]*/i,'Hay un dato con formato incorrecto. Revisa lo escrito.'],
+ [/canceling statement due to[^.]*|upstream [^.]*|deadlock detected/i,'El servidor tardó demasiado. Vuelve a intentar.']];
+function textoSimple(t){
+ const original=String(t??'');let r=original,sesion=false;
+ for(const [de,a,s] of ERRORES_SIMPLES)if(de.test(r)){r=r.replace(de,()=>a);if(s)sesion=true;break}
+ if(r!==original){console.warn('PMS:',original);if(sesion)revisarSesion()}
+ return r;
+}
+const errTxt=e=>e.code==='23P01'?'La unidad ya está ocupada en esas fechas':textoSimple(e.message??e);
 const er=(e,ok)=>e?msg(errTxt(e),1):msg(ok);
 function normalizarHoraValor(valor){
  const s=String(valor??'').trim();if(!s)return '';
@@ -1227,7 +1250,7 @@ function protegerBotonesMutacion(raiz=document){
 protegerBotonesMutacion();
 const OBSERVADOR_BOTONES_MUTACION=new MutationObserver(mutations=>{for(const m of mutations)for(const node of m.addedNodes)if(node.nodeType===1)protegerBotonesMutacion(node)});
 OBSERVADOR_BOTONES_MUTACION.observe(document.body,{childList:true,subtree:true});
-function msg(t,err){const m=$('#ms');t=String(t??'').replace(/(TypeError: )?(Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)/g,'Sin conexión con el servidor. Revisa internet y vuelve a intentar.');m.textContent=t;if(msg.cb)msg.cb=null;m.style.background=err?'#b91c1c':'#111';m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',4500)}
+function msg(t,err){const m=$('#ms');t=textoSimple(t);m.textContent=t;if(msg.cb)msg.cb=null;m.style.background=err?'#b91c1c':'#111';m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',4500)}
 // Aviso con un botón («Deshacer») que dura 10 segundos.
 function msgAccion(t,etiqueta,fn){
  msg(t);const m=$('#ms'),b=document.createElement('button');b.type='button';b.className='ms-accion';b.textContent=etiqueta;
@@ -1277,7 +1300,7 @@ const emailDe=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 const PMS_TIMEOUT_LOGIN=15000,MSG_SIN_SERVIDOR='No hay conexión con el servidor. Intenta de nuevo en unos minutos.';
 function conTiempoLimite(pr,ms){let t;return Promise.race([Promise.resolve(pr).finally(()=>clearTimeout(t)),new Promise((_,rej)=>{t=setTimeout(()=>rej(Object.assign(new Error('Tiempo de espera agotado'),{pmsTimeout:true})),ms)})])}
 const esErrorConexion=e=>!!e&&(!!e.pmsTimeout||e.name==='AuthRetryableFetchError'||Number(e.status)>=500||/failed to fetch|load failed|network|timeout|fetch/i.test(String(e.message||'')));
-let PMS_ENTRANDO=false;
+let SALIR_EN_CURSO=false;let PMS_ENTRANDO=false;
 async function entrar(){
  if(PMS_ENTRANDO)return;PMS_ENTRANDO=true;const btn=$('#btnEntrar');if(btn){btn.disabled=true;btn.textContent='Entrando…'}
  try{
@@ -1286,9 +1309,28 @@ async function entrar(){
   await iniciar();
  }finally{PMS_ENTRANDO=false;if(btn){btn.disabled=false;btn.textContent='Entrar'}}
 }
+// Sesión vencida: pedir la clave encima de la pantalla, sin perder lo escrito.
+async function revisarSesion(){
+ if(!S.perfil||SALIR_EN_CURSO||$('#reingreso'))return;
+ const {data}=await sb.auth.getSession().catch(()=>({data:null}));
+ if(data&&(!data.session||data.session.expires_at*1000<Date.now()))pedirReingreso();
+}
+function pedirReingreso(){
+ if($('#reingreso')||!S.perfil||!S.correo)return;
+ const d=document.createElement('div');d.id='reingreso';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','reTit');
+ d.innerHTML=`<form><h3 id="reTit">Tu sesión venció</h3><p>Ingresa tu clave para seguir. Lo que escribiste sigue en pantalla.</p><label>${esc(S.perfil.nombre_completo)}<input id="reClave" type="password" autocomplete="current-password" required></label><p id="reError" role="alert"></p><div><button type="button" id="reSalir">Salir</button><button class="p">Ingresar</button></div></form>`;
+ document.body.append(d);$('#reClave').focus();$('#reSalir').onclick=()=>salir();
+ d.querySelector('form').onsubmit=async ev=>{
+  ev.preventDefault();const b=d.querySelector('.p');b.disabled=true;b.textContent='Ingresando…';let r;
+  try{r=await conTiempoLimite(sb.auth.signInWithPassword({email:S.correo,password:$('#reClave').value}),PMS_TIMEOUT_LOGIN)}catch(e){r={error:e}}
+  b.disabled=false;b.textContent='Ingresar';
+  if(r.error){$('#reError').textContent=r.error.pmsTimeout||esErrorConexion(r.error)?MSG_SIN_SERVIDOR:'Clave incorrecta.';return}
+  d.remove();msg('Listo. Repite lo último que hiciste.');
+ };
+}
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')setTimeout(()=>{if(S.perfil&&!SALIR_EN_CURSO)pedirReingreso()},0)});
 // Exposición explícita para los manejadores inline del formulario de acceso.
 window.entrar=entrar;
-let SALIR_EN_CURSO=false;
 async function salir(){
  if(SALIR_EN_CURSO)return;
  SALIR_EN_CURSO=true;
@@ -1725,13 +1767,15 @@ function iniciarBuzon(mode='grid'){
   .subscribe();
 }
 
+const verArranque=(si,texto='Cargando tus reservas…',boton=false)=>{document.documentElement.classList.toggle('arrancando',si);$('#arranqueTxt').textContent=texto;$('#arranqueBtn').style.display=boton?'':'none'};
 async function iniciar(){
  const {data:{session}}=await sb.auth.getSession();
- if(!session){$('#login').style.display='grid';$('#app').style.display='none';return}
+ if(session){S.correo=session.user.email;verArranque(true)}
+ if(!session){verArranque(false);$('#login').style.display='grid';$('#app').style.display='none';return}
  let p=null,perr=null;
  try{({data:p,error:perr}=await conTiempoLimite(sb.from('perfiles').select('id,nombre_completo,rol,activo').eq('id',session.user.id).maybeSingle(),PMS_TIMEOUT_LOGIN))}catch(e){perr=e}
- if(perr){$('#login').style.display='grid';$('#app').style.display='none';return msg(esErrorConexion(perr)?MSG_SIN_SERVIDOR:'No se pudo cargar tu perfil: '+(perr.message||perr),1)}
- if(!p||!p.activo){await sb.auth.signOut();CACHE_MEM.clear();$('#login').style.display='grid';return msg('Usuario sin perfil activo',1)}
+ if(perr){$('#app').style.display='none';return verArranque(true,esErrorConexion(perr)?MSG_SIN_SERVIDOR:'No se pudo cargar tu perfil: '+errTxt(perr),true)}
+ if(!p||!p.activo){await sb.auth.signOut();CACHE_MEM.clear();verArranque(false);$('#login').style.display='grid';return msg('Usuario sin perfil activo',1)}
  CACHE_MEM.clear();
  S.perfil=p;S.vista=hoyStr();S.ini=addD(S.vista,esVistaMovil()?-15:-30);S.recepMin=S.ini;ND=esVistaMovil()?31:90;MOBILE_DAY_SCROLL=null;MOBILE_EDGE_LOADING=false;MOBILE_PRESERVE_NEXT=true;actualizarModoMovil();
  $('#hf').min=esRecepcion()?S.recepMin:'';
@@ -1739,14 +1783,14 @@ async function iniciar(){
  // Permisos y configuración no dependen entre sí; ejecutarlos en paralelo reduce cascadas de red.
  const configPromise=p.rol==='limpieza'?Promise.resolve(null):cacheMemoria('pms:configuracion:'+p.id,30000,()=>sb.from('configuracion').select('clave,valor'));
  const [pe,pei,configResult]=await Promise.all([cargarPermisosEdificios(),cargarPermisosEdicion(),configPromise]);
- if(!pe||!pei)return;
+ if(!pe||!pei)return verArranque(true,'No se pudieron cargar tus datos. Revisa internet.',true);
  $('#login').style.display='none';$('#app').style.display='block';
  $('#hu').textContent='PMS';{const ini=String(p.nombre_completo||'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();const a=$('#hdAvatar');if(a)a.textContent=ini||'·';const n=$('#hdUserName');if(n)n.textContent=p.nombre_completo||'';const r=$('#hdUserRole');if(r)r.textContent=nombreRol(p.rol)}
  $('#madm').style.display=esGerenciaPlus(p.rol)?'inline-flex':'none';
  iniciarRealtime();
- if(p.rol==='limpieza')return vistaLimpieza();
+ if(p.rol==='limpieza'){verArranque(false);return vistaLimpieza()}
  S.cfg=Object.fromEntries((configResult?.data||[]).map(x=>[x.clave,x.valor]));
- await cargar({scrollAnchor:30*W});
+ try{await cargar({scrollAnchor:30*W})}finally{verArranque(false)}
  iniciarBuzon();
  await pmsBookingNotifCheck();clearInterval(PMS_BOOKING_NOTIF_TIMER);PMS_BOOKING_NOTIF_TIMER=setInterval(pmsBookingNotifCheck,60000);
 
@@ -1794,7 +1838,7 @@ async function cargarPermisosEdificios(){
  S.edificios=edRes.data||[];
  if(rolVeTodosEdificios())S.permisosEdificios=new Set(S.edificios.map(x=>x.id));
  else{
-  if(peRes.error){msg('Falta crear la tabla de permisos de edificios: '+peRes.error.message,1);return false}
+  if(peRes.error){msg('No se pudieron cargar tus edificios: '+peRes.error.message,1);return false}
   S.permisosEdificios=new Set((peRes.data||[]).map(x=>x.edificio_id));
  }
  S.edificiosPermitidos=S.edificios.filter(x=>puedeVerEdificio(x.id));
@@ -1805,7 +1849,7 @@ async function cargarPermisosEdificios(){
 async function cargarPermisosEdicion(){
  if(esAdminPlus(S.perfil?.rol)||esRecepcion()){S.permisosEdicion=new Set(EDIT_FIELDS.map(x=>x[0]));return true}
  const {data,error}=await sb.from('perfiles_permisos_edicion').select('campo').eq('perfil_id',S.perfil.id).eq('permitido',true);
- if(error){msg('Falta crear la tabla de permisos de edición: '+error.message,1);return false}
+ if(error){msg('No se pudieron cargar los permisos: '+error.message,1);return false}
  S.permisosEdicion=new Set((data||[]).map(x=>x.campo));return true;
 }
 
@@ -1820,15 +1864,34 @@ function mover(n){
   const base=S.recepMin||addD(hoy,-30);
   const destino=n===0?hoy:addD(S.vista||hoy,n);
   if(destino<base)return msg('Recepción no puede desplazarse antes de la carga inicial.',1);
-  S.vista=destino;S.ini=base;ND=90;S.sel=null;
+  if(irEnCalendario(destino))return;
+  S.vista=destino;S.ini=base;ND=Math.max(90,diff(base,destino)+45);S.sel=null;
   cargar({scrollAnchor:Math.max(0,diff(base,S.vista))*W});
   return;
  }
- if(n===0){S.vista=hoy}else S.vista=addD(S.vista||hoy,n);S.ini=addD(S.vista,-30);ND=90;S.sel=null;cargar({scrollAnchor:30*W})
+ const meta=n===0?hoy:addD(S.vista||hoy,n);if(irEnCalendario(meta))return;
+ S.vista=meta;S.ini=addD(S.vista,-30);ND=90;S.sel=null;cargar({scrollAnchor:30*W})
+}
+let CARGADO=null; // rango que ya está en pantalla
+const rangoCargado=(a,z)=>!!CARGADO&&a>=CARGADO.ini&&z<=CARGADO.fin;
+function avisoCarga(si){const v=$('#cargaAviso');if(!si){v?.remove();return}if(v)return;const d=document.createElement('div');d.id='cargaAviso';d.setAttribute('role','status');d.textContent='Cargando…';document.body.append(d)}
+// Si la fecha ya está cargada, solo desplaza el calendario.
+function irEnCalendario(v){
+ const g=$('#gw');if(!g||esVistaMovil()||CARGADO?.ini!==S.ini||!rangoCargado(v,addD(v,Math.ceil(g.clientWidth/W))))return false;
+ S.vista=v;$('#hf').value=v;if(S.sel){S.sel=null;dibujar()}
+ $('#gw').scrollLeft=Math.max(0,diff(S.ini,v))*W;return true;
 }
 async function cargar(op={}){
+ const nuevo=!rangoCargado(S.ini,addD(S.ini,ND))&&!document.documentElement.classList.contains('arrancando'),aviso=nuevo?setTimeout(()=>avisoCarga(true),250):0,seq=CARGA_GRID_SEQ+1;
+ try{return await cargarGrilla(op)}finally{clearTimeout(aviso);if(seq===CARGA_GRID_SEQ)avisoCarga(false)}
+}
+function cargaFallida(e){
+ if(S.unidades.length||!$('#gw'))return msg(errTxt(e),1);
+ $('#gw').innerHTML='<div class="sin-carga" role="alert"><b>No se pudo cargar el calendario</b><span>'+esc(errTxt(e))+'</span><button class="p" onclick="cargar({scrollAnchor:30*W})">Reintentar</button></div>';
+}
+async function cargarGrilla(op={}){
  const cargaId=++CARGA_GRID_SEQ;
- const fin=addD(S.ini,ND);
+ const iniCarga=S.ini,fin=addD(S.ini,ND);
  $('#hf').value=S.vista||S.ini;
  const edIds=S.edificiosPermitidos.map(e=>e.id);
  if(!edIds.length){
@@ -1869,14 +1932,15 @@ async function cargar(op={}){
    unidadesPromise,reservasPromise,limpiezaActualPromise,limpiezaHistorialPromise,saldosPromise
   ]);
  }catch(e){
-  if(cargaId===CARGA_GRID_SEQ)msg(e?.message||'No se pudieron cargar los datos del calendario',1);
+  if(cargaId===CARGA_GRID_SEQ)cargaFallida(e);
   return;
  }
  if(cargaId!==CARGA_GRID_SEQ)return;
- if(unidadResult?.error)return msg(unidadResult.error.message,1);
- if(reservaResult?.error)return msg(reservaResult.error.message,1);
- if(limpiezaResult?.error)return msg(limpiezaResult.error.message,1);
- if(saldoPack?.sv?.error||saldoPack?.gp?.error)return msg((saldoPack.sv.error||saldoPack.gp.error).message,1);
+ if(unidadResult?.error)return cargaFallida(unidadResult.error);
+ if(reservaResult?.error)return cargaFallida(reservaResult.error);
+ if(limpiezaResult?.error)return cargaFallida(limpiezaResult.error);
+ if(saldoPack?.sv?.error||saldoPack?.gp?.error)return cargaFallida(saldoPack.sv.error||saldoPack.gp.error);
+ CARGADO={ini:iniCarga,fin};
 
  S.unidades=(unidadResult.data||[]).sort((a,b)=>(a.edificios.orden-b.edificios.orden)||(a.orden-b.orden)||a.codigo.localeCompare(b.codigo,'es',{numeric:true}));
  const uids=S.unidades.map(x=>x.id);
@@ -1886,7 +1950,7 @@ async function cargar(op={}){
  S.saldo=Object.fromEntries((saldoPack.sv.data||[]).map(x=>[x.reserva_id,{total:+x.total_a_pagar||0,pagado:+x.total_pagado||0}]));
  S.lim=Object.fromEntries((limpiezaResult.data||[]).map(x=>[x.unidad_id,x]));
  S.lh={};
- if(lh.error){if(!S.lhMsg){S.lhMsg=1;msg('Falta correr el SQL de limpieza: '+lh.error.message,1)}}else(lh.data||[]).filter(x=>uids.includes(x.unidad_id)).forEach(x=>(S.lh[x.unidad_id]=S.lh[x.unidad_id]||[]).push(x));
+ if(lh.error){if(!S.lhMsg){S.lhMsg=1;msg('No se pudo cargar el historial de limpieza: '+errTxt(lh.error),1)}}else(lh.data||[]).filter(x=>uids.includes(x.unidad_id)).forEach(x=>(S.lh[x.unidad_id]=S.lh[x.unidad_id]||[]).push(x));
  Object.values(S.lh).forEach(a=>a.sort((p,q)=>Date.parse(p.creado_en)-Date.parse(q.creado_en)));
  srProgramar();
  const gBeforeDraw=$('#gw'),liveScroll=gBeforeDraw?gBeforeDraw.scrollLeft:null;
@@ -1997,7 +2061,7 @@ function mobileMenuGroup(title,items){return '<section class="mobile-menu-group"
 function renderMobileMenu(){
  const c=$('#mobileMenuContent');if(!c)return;const p=S.perfil||{},a=[];
  a.push(mobileMenuGroup('Reservas',[mobileMenuItem('plus','Nueva reserva','nueva'),mobileMenuItem('calendarCheck','Revisar disponibilidad','disponibilidad'),mobileMenuItem('search','Buscar reserva','buscar'),mobileMenuItem('group','Gestionar grupos','grupos'),mobileMenuItem('alert','Sin respaldo <span class="sr-badge" data-sr-badge hidden></span>','sinrespaldo')]));
- a.push(mobileMenuGroup('In-House',[mobileMenuItem('alert','Control diario <span class="sr-badge" data-cd-badge hidden></span>','control'),mobileMenuItem('grid','Catálogo','catalogo'),mobileMenuItem('car','Estacionamiento','estacionamiento'),mobileMenuItem('bed','Hospedados','hospedados'),mobileMenuItem('users','Huéspedes','huespedes')]));
+ a.push(mobileMenuGroup('In-House',[mobileMenuItem('alert','Control diario <span class="sr-badge" data-cd-badge hidden></span>','control'),mobileMenuItem('alert','Deudas','deudas'),mobileMenuItem('grid','Catálogo','catalogo'),mobileMenuItem('car','Estacionamiento','estacionamiento'),mobileMenuItem('bed','Hospedados','hospedados'),mobileMenuItem('users','Huéspedes','huespedes')]));
  if(esGerenciaPlus(p.rol))a.push(mobileMenuGroup('Administración',[mobileMenuItem('sliders','Panel administrativo','administracion'),mobileMenuItem('message','Reclamos y sugerencias','reclamos'),mobileMenuItem('chart','Estadísticas','estadisticas'),mobileMenuItem('calendarCheck','Confirmación de llegadas','confirmaciones')]));
  a.push(mobileMenuGroup('Cuenta',[mobileMenuItem('user','Mi perfil','perfil'),mobileMenuItem('lock','Cambiar contraseña','clave'),mobileMenuItem('moon','Cambiar tema','tema'),mobileMenuItem('help','Ayuda','ayuda'),mobileMenuItem('logout','Cerrar sesión','salir','danger')]));
  c.innerHTML=a.join('');srPintarBadge();
@@ -2011,7 +2075,7 @@ function toggleMobileMenu(force){
 }
 function mobileMenuAction(action){
  toggleMobileMenu(false);cerrarMenus();
- const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),confirmaciones:()=>abrirConfirmacionesLlegada(),sinrespaldo:()=>abrirSinRespaldo(),control:()=>abrirControlDiario(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
+ const actions={nueva:()=>abrirNueva(),disponibilidad:()=>abrirRevisarDisponibilidad(),buscar:()=>abrirBuscar(),grupos:()=>abrirGestionGrupos(),catalogo:()=>abrirCatalogo(),estacionamiento:()=>abrirEst(),hospedados:()=>abrirHospedados(),huespedes:()=>abrirHuespedes(),auditoria:()=>abrirAud(),cancelaciones:()=>abrirCanc(),administracion:()=>abrirAdmin(),reclamos:()=>abrirReclamos(),estadisticas:()=>abrirEstadisticas(),confirmaciones:()=>abrirConfirmacionesLlegada(),sinrespaldo:()=>abrirSinRespaldo(),control:()=>abrirControlDiario(),deudas:()=>abrirDeudas(),perfil:()=>abrirMiPerfil(),clave:()=>abrirCambiarClave(),tema:()=>tema(),ayuda:()=>abrirFAQ(),salir:()=>salir()};
  if(actions[action])actions[action]()
 }
 function mobileCambiarEdificio(id){
@@ -2198,6 +2262,7 @@ function cambiarFechaGrid(v){if(v&&!fechaRazonable(v))return;
  const hoy=hoyStr();
  if(esRecepcion()&&v<(S.recepMin||addD(hoy,-30))){ $('#hf').value=S.vista||hoy; return msg('Recepción no puede seleccionar fechas anteriores a la carga inicial.',1); }
  if(esRecepcion()&&v<hoy){ $('#hf').value=S.vista||hoy; return msg('Recepción solo puede desplazarse hacia fechas de hoy y futuras.',1); }
+ if(irEnCalendario(v))return;
  S.vista=v;
  S.ini=esRecepcion()?(S.recepMin||S.ini):addD(v,-30);
  // Recepción mantiene el inicio original y amplía únicamente hacia la fecha futura elegida.
@@ -2251,6 +2316,7 @@ window.addEventListener('beforeunload',e=>{if(moSucio()||drSucio()){e.preventDef
 // Botón «atrás»: cierra primero la ventana de arriba en vez de salir del PMS.
 function capaSuperior(){
  const v=(id,d)=>$(id)&&$(id).style.display===d;
+ if($('#reingreso'))return()=>{};
  const dialogo=document.getElementById('pmsNativeDialog');if(dialogo)return()=>dialogo.querySelector('.pnd-actions button').click();
  if(v('#politicasLinkModal','grid')||v('#politicasLinkModal','flex'))return()=>cerrarModalPoliticasLink();
  if($('#us-drawer-overlay'))return()=>cerrarDrawerUsuario();
@@ -2379,7 +2445,7 @@ async function rmGuardar(){
  for(const r of v.rows){if(r.parking){const u=S.unidades.find(x=>String(x.id)===String(r.unidad)),cupo=await avisoCupoFechas(u?.edificio_id,r.parkingFechas);if(!cupo)return;r.permitirSobrecupo=!!cupo.permitirSobrecupo}}
 const btn=[...document.querySelectorAll('#mo button')].find(x=>x.getAttribute('onclick')==='rmGuardar()');if(btn){btn.disabled=true;btn.textContent='Guardando grupo…'}
 const payload=v.rows.map(r=>({huesped_id:r.hid||null,huesped_compartido:r.huespedCompartido===true,huesped:{nombre_completo:r.n,tipo_documento:r.docTipo,numero_documento:r.doc,telefono:r.t,correo:r.email,nacionalidad:r.nat,ciudad_origen:r.city},reserva:{id:r.rid,unidad_id:r.unidad,fecha_entrada:r.e,fecha_salida:r.s,estado:'confirmada',canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null,adultos:r.a,menores:r.m,tarifa_noche:r.tarifa,otro_total:r.otro,usa_estacionamiento:r.parking,noches_estacionamiento:r.parkingFechas.length,modelo_vehiculo:r.parking?r.modelo:null,patente_vehiculo:r.parking?r.patente:null,no_mover_unidad:r.noMover,observaciones:r.obs,hora_llegada_aprox:r.horaE||null,hora_salida_aprox:r.horaS||null},parking_fechas:r.parking?r.parkingFechas:[],permitir_sobrecupo:r.permitirSobrecupo===true,pago_asignado_clp:$('#rmPagoActivo').checked?r.pago:0,plan:r.plan||[]}));
-let pago=null;if($('#rmPagoActivo').checked){if($('#rmMetodo').value!=='efectivo'&&!$('#rmTransaccion').value.trim())return campoConError('rmTransaccion','Escribe el ID de transacción del pago. Solo el efectivo puede ir sin él.');const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value),c=Number($('#rmCambio').value)||null;pago={metodo:$('#rmMetodo').value,moneda,monto_original:m,tipo_cambio:moneda==='USD'?c:null,monto_clp:moneda==='USD'?Math.round(m*c):Math.round(m),id_transaccion:$('#rmTransaccion').value.trim()||null,referencia:$('#rmReferencia').value.trim()||null}}
+let pago=null;if($('#rmPagoActivo').checked){if($('#rmMetodo').value!=='efectivo'&&!$('#rmTransaccion').value.trim())return msg(campoConError('rmTransaccion','Escribe el ID de transacción del pago. Solo el efectivo puede ir sin él.').message,1);const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value),c=Number($('#rmCambio').value)||null;pago={metodo:$('#rmMetodo').value,moneda,monto_original:m,tipo_cambio:moneda==='USD'?c:null,monto_clp:moneda==='USD'?Math.round(m*c):Math.round(m),id_transaccion:$('#rmTransaccion').value.trim()||null,referencia:$('#rmReferencia').value.trim()||null}}
 RM.intentada=true;const {data,error}=await sb.rpc('crear_reserva_grupal_completa',{p_nombre_grupo:$('#rmNombre').value.trim()||'Reserva grupal',p_reservas:payload,p_pago:pago,p_observaciones_grupo:$('#rmObsGrupo').value.trim()||null});if(error){if(btn){btn.disabled=false;btn.textContent='Guardar grupo completo'}return msg(esErrorRed(error)?AVISO_CORTE:'No se creó ninguna reserva del grupo: '+errTxt(error),1)}const count=data?.reservas?.length||v.rows.length;const gid=data?.grupo_id;if(gid){await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);const ids=(data?.reservas||[]).map(x=>x.reserva_id).filter(Boolean);if(ids.length)await sb.from('reservas').update({canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null}).in('id',ids);if(data?.pago_compartido_id)await sb.from('pagos_compartidos').update({grupo_id:gid}).eq('id',data.pago_compartido_id)}cerrar();await cargar();msg('Grupo guardado: '+count+' reservas individuales'+(data?.pago_compartido_id?' y pago compartido distribuido sin duplicar el total en caja.':'.'))}
 
 
@@ -2836,7 +2902,7 @@ async function abrirDr(id,op={}){
  const D=$('#dr');
  if(!op.vivo){D.style.display='block';D.innerHTML='<p>Cargando…</p>'}
  // Leer siempre la reserva desde la base: la copia del calendario puede tener fechas antiguas.
- const {data:fila,error:fe}=await sb.from('reservas').select('*').eq('id',id).maybeSingle();
+ const {data:fila,error:fe}=op.fila?{data:op.fila,error:null}:await sb.from('reservas').select('*').eq('id',id).maybeSingle();
  if(!vigente())return;
  if(fe){if(!op.vivo)drNoCargo(id,fe);return}
  if(!fila)return cerrarDr();
@@ -2852,16 +2918,14 @@ async function abrirDr(id,op={}){
   return;
  }
  const q=(t,c,v)=>sb.from(t).select('*').eq(c,v);
- const [c,p,a,n,s,g,gq,hq,pd,uidReservaReal]=await Promise.all([q('cargos','reserva_id',id).order('creado_en'),q('pagos','reserva_id',id).order('pagado_en'),q('acompanantes','reserva_id',id),q('notas_huesped','huesped_id',r.huesped_id).order('creado_en',{ascending:false}).limit(6),q('saldo_reserva','reserva_id',id).maybeSingle(),q('huespedes','id',r.huesped_id).maybeSingle(),q('garantia_reserva','reserva_id',id).maybeSingle(),sb.from('reservas').select('estado').eq('huesped_id',r.huesped_id).in('estado',['cancelada','no_show']).neq('id',id),sb.from('estacionamiento_reserva_fechas').select('fecha').eq('reserva_id',id).order('fecha'),uidReservaPromise]);
+ const [c,p,a,n,s,g,gq,hq,pd,uidReservaReal,gmq]=await Promise.all([q('cargos','reserva_id',id).order('creado_en'),sb.from('pagos').select('*,motivos:pagos_motivos(*)').eq('reserva_id',id).order('pagado_en'),q('acompanantes','reserva_id',id),q('notas_huesped','huesped_id',r.huesped_id).order('creado_en',{ascending:false}).limit(6),q('saldo_reserva','reserva_id',id).maybeSingle(),q('huespedes','id',r.huesped_id).maybeSingle(),q('garantia_reserva','reserva_id',id).maybeSingle(),sb.from('reservas').select('estado').eq('huesped_id',r.huesped_id).in('estado',['cancelada','no_show']).neq('id',id),sb.from('estacionamiento_reserva_fechas').select('fecha').eq('reserva_id',id).order('fecha'),uidReservaPromise,sb.from('reserva_grupo_miembros').select('grupo_id,orden').eq('reserva_id',id).maybeSingle()]);
  if(!vigente())return;
  const falla=[c,p,a,n,s,g,gq,hq,pd].find(x=>x.error)?.error;
  if(falla){if(!op.vivo)drNoCargo(id,falla);return}
  r.uid_reserva=uidReservaReal;
- const pagoIds=(p.data||[]).map(x=>x.id);
- const {data:pmRows,error:pmError}=pagoIds.length?await sb.from('pagos_motivos').select('*').in('pago_id',pagoIds):{data:[],error:null};
- if(pmError)msg('No se pudieron cargar los motivos de los pagos: '+errTxt(pmError),1);
+ const pmRows=(p.data||[]).flatMap(x=>x.motivos||[]);
  let grupoHtml='';
-  const {data:gm,error:gme}=await sb.from('reserva_grupo_miembros').select('grupo_id,orden').eq('reserva_id',id).maybeSingle();
+  const {data:gm,error:gme}=gmq;
   if(gme){if(vigente()&&!op.vivo)drNoCargo(id,gme);return}
   if(gm){
    const [gr,mi]=await Promise.all([sb.from('reserva_grupos').select('nombre,estado').eq('id',gm.grupo_id).maybeSingle(),sb.from('reserva_grupo_miembros').select('reserva_id,orden').eq('grupo_id',gm.grupo_id).order('orden')]);
@@ -2946,7 +3010,7 @@ async function abrirEditorReserva(){
  const tipo0=S.unidades.find(x=>x.id===r.unidad_id)?.tipo_unidad_id||'';
  const disabled=k=>editable(k)?'':'disabled';
  $('#mo').innerHTML=`<div style="width:980px"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin:0"> Editar reserva completa</h3><span class="mu">${esc(r.uid_reserva||'')} · los campos dependen de tus permisos</span></div><button onclick="cerrar()">✕</button></div>
- <div class="al" style="margin-top:12px">Los cambios se validan nuevamente en Supabase. Una reserva <b>en_casa</b> nunca puede ser movida de unidad por este editor ni por el motor automático.</div>
+ <div class="al" style="margin-top:12px">Los cambios se revisan otra vez al guardar. Una reserva <b>en_casa</b> nunca puede ser movida de unidad por este editor ni por el motor automático.</div>
  <div class="dg" style="margin-top:12px"><div>
  <div class="sec c1"><h4 class="st"> Huésped</h4><div class="g2">${F('er_nombre','Nombre completo',H.nombre_completo).replace('<input','<input '+disabled('guest_name'))}${SEL('er_td','Tipo documento',['','rut','pasaporte','dni','otro'],H.tipo_documento||'')}${F('er_doc','Documento',H.numero_documento)}${F('er_tel','Teléfono',H.telefono)}${F('er_correo','Correo',H.correo)}${F('er_nac','Nacionalidad',H.nacionalidad)}${F('er_ciudad','Ciudad de origen',H.ciudad_origen)}</div></div>
  <div class="sec c2"><h4 class="st"> Fechas y ubicación</h4><div class="g2">${F('er_ent','Entrada',r.fecha_entrada,'date')}${F('er_sal','Salida',r.fecha_salida,'date')}</div><div class="g2" style="margin-top:8px">${SEL('er_ed','Edificio',cat.e.map(x=>x.id),ed0)}</div><div class="g2" style="margin-top:8px"><label>Categoría<select id="er_tipo" ${disabled('building_category_unit')}></select></label><label>Unidad<select id="er_uni" ${disabled('building_category_unit')}></select></label></div></div>
@@ -3016,7 +3080,7 @@ async function guardarEditorReserva(){
    ['ciudad de origen',payload.p_ciudad_origen,gh.data.ciudad_origen]
   ].filter(x=>x[1]!==null&&x[1]!==undefined&&String(x[1]).trim()!=='');
   const bg=eg.find(x=>String(x[1]??'')!==String(x[2]??''));
-  if(bg)return msg('El cambio de '+bg[0]+' no quedó guardado en Supabase.',1);
+  if(bg)return msg('El cambio de '+bg[0]+' no quedó guardado. Vuelve a intentar.',1);
  }
  if(puedeEditarCampo('building_category_unit')||puedeEditarCampo('dates')){const {error:ne}=await sb.from('reservas').update({no_mover_unidad:$('#er_nnm').checked}).eq('id',r.id);if(ne)return msg('La reserva se guardó, pero no se pudo actualizar la regla de movimiento: '+ne.message,1);}
  if(usa===false&&puedeEditarCampo('vehicle')){const pe=await guardarFechasParking(r.id,[]);if(pe)return msg('La reserva se guardó, pero no se pudieron quitar las fechas de estacionamiento: '+pe.message,1)}
@@ -3048,7 +3112,7 @@ async function guardarPermisosBuzon(id){
 
 async function pPermEdicion(id){
  const u=await sb.from('perfiles').select('id,nombre_completo,rol').eq('id',id).maybeSingle();if(u.error||!u.data)return msg((u.error||{message:'Usuario no encontrado'}).message,1);
- const q=await sb.from('perfiles_permisos_edicion').select('campo,permitido').eq('perfil_id',id);if(q.error)return msg('Falta crear la tabla de permisos de edición: '+q.error.message,1);const m=Object.fromEntries((q.data||[]).map(x=>[x.campo,x.permitido]));
+ const q=await sb.from('perfiles_permisos_edicion').select('campo,permitido').eq('perfil_id',id);if(q.error)return msg('No se pudieron cargar los permisos: '+q.error.message,1);const m=Object.fromEntries((q.data||[]).map(x=>[x.campo,x.permitido]));
  $('#mo').innerHTML=`<div style="width:760px"><div style="display:flex;justify-content:space-between"><h3 style="margin:0"> Permisos de edición · ${esc(u.data.nombre_completo)}</h3><button onclick="panel('usuarios')">✕</button></div><p class="mu">Puedes dar permisos campo por campo. Gerencia, Administración y SysAdmin mantienen acceso completo. Los cambios solo permiten editar; no amplían los permisos de vista por edificio.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:14px">${EDIT_FIELDS.map(x=>`<label style="display:flex;flex-direction:row;gap:8px;align-items:center;padding:12px;border:1px solid var(--bd);border-radius:8px"><input class="pef" type="checkbox" value="${x[0]}" ${m[x[0]]?'checked':''}>${esc(x[1])}</label>`).join('')}</div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button onclick="panel('usuarios')">Cancelar</button><button class="p" onclick="guardarPermisosEdicion('${id}')">Guardar permisos</button></div></div>`;$('#mo').style.display='grid';
 }
 async function guardarPermisosEdicion(id){const campos=[...document.querySelectorAll('.pef:checked')].map(x=>x.value);const {error:d}=await sb.from('perfiles_permisos_edicion').delete().eq('perfil_id',id);if(d)return msg(d.message,1);const rows=campos.map(c=>({perfil_id:id,campo:c,permitido:true}));if(rows.length){const {error:i}=await sb.from('perfiles_permisos_edicion').insert(rows);if(i)return msg(i.message,1)}msg('Permisos de edición guardados');panel('usuarios')}
@@ -3148,14 +3212,15 @@ function eliminarReservaDeMemoria(id){
  S.res=S.res.filter(x=>x.id!==id);
  if(S.cur?.id===id)S.cur=null;
 }
-async function sincronizarReservaUI(id,abrir=true){
- const {data:actual,error}=await sb.from('reservas').select('*').eq('id',id).maybeSingle();
+async function sincronizarReservaUI(id,abrir=true,fila=null){
+ const {data:actual,error}=fila?{data:fila,error:null}:await sb.from('reservas').select('*').eq('id',id).maybeSingle();
  if(error)return msg('La acción se realizó, pero no se pudo actualizar la vista: '+errTxt(error),1);
  if(actual){
   actualizarReservaEnMemoria(actual);
-  dibujar();
-  await cargar();
-  if(abrir&&$('#dr').style.display==='block')await abrirDr(id);
+  const g=$('#gw'),x=g?.scrollLeft;dibujar();if(Number.isFinite(x))$('#gw').scrollLeft=x;
+  // El resto del calendario se actualiza por detrás.
+  cargar();
+  if(abrir&&$('#dr').style.display==='block')await abrirDr(id,{fila:actual});
   if($('#hosp').style.display==='flex')await hosCargar();
  }else{
   eliminarReservaDeMemoria(id);
@@ -3198,7 +3263,7 @@ async function cancelarReservaFallbackPMS(r,motivo){
    .select('id,estado').maybeSingle();
 
  if(error)return {ok:false,error:new Error(
-  'No se pudo cancelar mediante el RPC'+(rpc.error?' ('+rpc.error.message+')':'')+
+  'No se pudo cancelar la reserva'+(rpc.error?' ('+rpc.error.message+')':'')+
   ' ni mediante la actualización compatible ('+error.message+').'
  )};
  if(data?.estado==='cancelada')return {ok:true,cargo:rpcCargo};
@@ -3209,7 +3274,7 @@ async function cancelarReservaFallbackPMS(r,motivo){
  return {ok:false,error:new Error(
   'La cancelación no modificó el registro. Estado actual: '+
   String(final.data?.estado||'reserva no encontrada')+
-  (rpc.error?'. Error RPC: '+rpc.error.message:'. El RPC terminó sin error, pero no cambió el estado.')
+  (rpc.error?'. '+errTxt(rpc.error):'.')
  )};
 }
 function abrirCambioEstadoReserva(){
@@ -3302,7 +3367,7 @@ function textoCargoCancelar(r,noShow,d){
 async function accion(k){
  const r0=S.cur;if(!r0)return;
  if(k==='del'&&!await pmsDialog({title:'Quitar bloqueo',message:nomU(r0.unidad_id)+' · '+fmtFechaDia(r0.fecha_entrada)+' → '+fmtFechaDia(r0.fecha_salida)+(r0.observaciones?'\n«'+r0.observaciones+'»':'')+'\n\nLa unidad quedará libre en esas fechas.',confirmLabel:'Quitar bloqueo',cancelLabel:'Volver',peligro:true}))return;
- let cancelacionFallback=false,cargoCancelacion=null,motivoCancelacionUsado=null,cancelacionPreSaveFallida=false;
+ let filaNueva=null,cancelacionFallback=false,cargoCancelacion=null,motivoCancelacionUsado=null,cancelacionPreSaveFallida=false;
  // Guardar la ficha antes de una acción solo si realmente hay cambios.
  // Antes el guardado integral se ejecutaba en cada clic y podía bloquear
  // cancelar/check-in/no-show por una validación ajena a la acción.
@@ -3382,13 +3447,13 @@ async function accion(k){
  if(e)return msg(errTxt(e),1);
  const estadoEsperado={in:'en_casa',can:'cancelada',conf:'confirmada',ns:'no_show'}[k];
  if(estadoEsperado){
-  let {data:posterior,error:pe}=await sb.from('reservas').select('id,estado').eq('id',r.id).maybeSingle();
-  if(pe)return msg('La acción se envió, pero no se pudo verificar su estado en Supabase: '+errTxt(pe),1);
+  let {data:posterior,error:pe}=await sb.from('reservas').select('*').eq('id',r.id).maybeSingle();
+  if(pe)return msg('La acción se envió, pero no se pudo comprobar si quedó guardada: '+errTxt(pe),1);
   if(k==='can'&&posterior?.estado!=='cancelada'){
    const fb=await cancelarReservaFallbackPMS(r,motivoCancelacionUsado);
    if(!fb.ok)return msg('La función histórica no cambió el estado y falló la cancelación compatible: '+errTxt(fb.error),1);
    cancelacionFallback=true;cargoCancelacion=fb.cargo;
-   const ver=await sb.from('reservas').select('id,estado').eq('id',r.id).maybeSingle();
+   const ver=await sb.from('reservas').select('*').eq('id',r.id).maybeSingle();
    if(ver.error)return msg('La cancelación se intentó, pero no se pudo verificar el estado: '+errTxt(ver.error),1);
    posterior=ver.data;
   }
@@ -3396,12 +3461,14 @@ async function accion(k){
    await cargar();
    return msg('La acción no quedó guardada. Estado esperado: '+estadoEsperado+'; estado actual: '+String(posterior?.estado||'reserva no encontrada')+'.',1);
   }
+  filaNueva=posterior;
  }
  if(k==='del'){
-  await sincronizarReservaUI(r.id,false);
+  await sincronizarReservaUI(r.id,false);msg('Bloqueo quitado.');
   return;
  }
- await sincronizarReservaUI(r.id,true);
+ if(k==='in')msg('Check-in realizado');else if(k==='ns')msg('No-show registrado');
+ await sincronizarReservaUI(r.id,true,filaNueva);
  if(k==='can'){
   if(cancelacionFallback)msg('Reserva cancelada mediante la vía compatible. No se aplicó un cargo automático.'+
    (cancelacionPreSaveFallida?' Los cambios pendientes de la ficha no se pudieron guardar antes de cancelar; revisa esos campos.':' Revisa si corresponde registrar una penalización.'),cancelacionPreSaveFallida?1:0);
@@ -3500,8 +3567,8 @@ async function hacerCheckOut(){
  const {error}=await sb.rpc('hacer_check_out',{p_reserva_id:r.id,p_nota:n||null,p_obs_limpieza:o||null});
  if(error)return msg(errTxt(error),1);
  CO_BORRADOR={};cerrar();
- await sincronizarReservaUI(r.id,true);
  msg('Check-out realizado'+(o?' · observación enviada a limpieza':'')+(rec?' · reclamo/sugerencia guardado':''));
+ await sincronizarReservaUI(r.id,true);
  notificarLimpiezaPush(r.id).catch(()=>{});
 }
 
@@ -3791,7 +3858,7 @@ function urlBase64ToUint8Array(v){const p='='.repeat((4-v.length%4)%4),b=(v+p).r
 async function registrarSWLimpieza(){if('serviceWorker'in navigator)try{await navigator.serviceWorker.register('./sw.js',{scope:'./'})}catch(e){console.warn(e)}}
 async function activarNotificacionesLimpieza(){
  if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))return msg('Este navegador no admite notificaciones push.',1);
- if(PUSH_VAPID_PUBLIC_KEY.startsWith('CONFIGURAR_'))return msg('Falta configurar VAPID: revisa las instrucciones de notificaciones push en SQL.txt.',1);
+ if(PUSH_VAPID_PUBLIC_KEY.startsWith('CONFIGURAR_'))return msg('Los avisos en el teléfono todavía no están configurados. Avisa al administrador del sistema.',1);
  if(await Notification.requestPermission()!=='granted')return msg('Debes permitir las notificaciones en el navegador.',1);
  try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)});const {error}=await sb.from('push_subscriptions').upsert({user_id:S.perfil.id,endpoint:sub.endpoint,subscription:sub.toJSON(),user_agent:navigator.userAgent,updated_at:new Date().toISOString()},{onConflict:'endpoint'});if(error)throw error;msg('Notificaciones activadas en este dispositivo');const b=$('#pushLimpBtn');if(b)b.innerHTML=pmsIcon('bell')+'Avisos activados'}catch(e){msg('No se pudieron activar las notificaciones: '+e.message,1)}
 }
@@ -3902,7 +3969,7 @@ async function cargarConfirmacionesLlegada(){
  if(!de||!ha)return msg('Indica un rango de fechas',1);if(ha<de)return msg('La fecha final debe ser posterior o igual a la inicial',1);
  body.innerHTML='<div class="sec"><p class="mu" style="margin:0">Cargando confirmaciones…</p></div>';
  const {data,error}=await sb.rpc('estadisticas_confirmacion_llegada',{p_desde:de,p_hasta:ha,p_edificio_id:$('#cl_ed')?.value||null});
- if(error)return body.innerHTML=`<div class="al r"><b>No se pudieron cargar las confirmaciones.</b><br>${esc(errTxt(error))}<br><span class="mu">Verifica que la migración 20261218_confirmacion_llegada_tentativa.sql esté aplicada en Supabase.</span></div>`;
+ if(error)return body.innerHTML=`<div class="al r"><b>No se pudieron cargar las confirmaciones.</b><br>${esc(errTxt(error))}</div>`;
  CL.data=data||{};if(CL.movil)renderConfirmacionesMovil();else renderConfirmacionesEscritorio();
 }
 function clResumen(d){const total=stN(d.total),cerradas=total-stN(d.pendientes),aTiempo=stN(d.anticipadas)+stN(d.a_tiempo);return {total,cerradas,aTiempo,pct:x=>cerradas?(100*x/cerradas).toFixed(1)+'%':'—'}}
@@ -4024,6 +4091,34 @@ function cdDibujar(){
  }
  body.innerHTML=`<section class="cl-m-sec"><h4>Salidas vencidas <span>${sal.length}</span></h4><p class="mu" style="margin:0 0 8px;font-size:12px">Siguen en casa después de su "Salida aprox." o, si no tiene, de las 13:00 del día de salida.</p>${a||vacio('No hay salidas vencidas.')}</section>`+(pag?`<section class="cl-m-sec"><h4>Pagos por revisar <span>${pag.length}</span></h4><p class="mu" style="margin:0 0 8px;font-size:12px">Reservas con $20.000 o más pagados sobre su total.</p>${b||vacio('No hay pagos por revisar.')}</section>`:'');
 }
+// ---------- v3.20.0 · Deudas: quién debe, cuánto y cómo ubicarlo ----------
+const DE={filas:[],ed:'',ver:'casa',desde:'',hasta:''};
+const DE_VER=[['casa','En casa',x=>x.estado==='en_casa'],['salio','Ya salieron',x=>x.estado==='check_out'],['estadias','Todas las estadías',x=>x.estado==='en_casa'||x.estado==='check_out'],['cancel','Canceladas y no-show',x=>x.estado==='cancelada'||x.estado==='no_show'],['todas','Todas',()=>true]];
+async function abrirDeudas(op={}){
+ if(!srPuedeVer())return msg('Tu perfil no puede ver las deudas',1);
+ Object.assign(DE,{ed:op.ed||'',ver:op.ver||'casa',desde:op.desde||'',hasta:op.hasta||''});
+ const sel=`<select id="de_ed" aria-label="Edificio" onchange="DE.ed=this.value;deDibujar()"><option value="">Todos los edificios</option>${(S.edificiosPermitidos||[]).map(x=>`<option value="${x.id}" ${x.id===DE.ed?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select>`;
+ $('#mo').innerHTML=clMovil()
+  ?`<div class="cl-m"><div class="cl-m-top"><div class="cl-m-title"><b>Deudas</b><small>Quién debe y cuánto</small></div><button type="button" class="cl-m-close" onclick="cerrar()" aria-label="Cerrar">✕</button></div><div class="cl-m-filtros"><div id="de_ver" class="cl-m-chips sr-chips" role="group" aria-label="Mostrar"></div>${sel}</div><div id="de_body" style="padding:8px 14px 0">Cargando…</div></div>`
+  :`<div class="stats-shell"><div class="stats-head"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin:0">Deudas</h3><span class="mu">Estadías en curso o terminadas y cargos por cancelación. Las reservas futuras no se cuentan.</span></div><button onclick="cerrar()" aria-label="Cerrar">✕</button></div><div class="sr-tools"><div id="de_ver" role="group" aria-label="Mostrar" style="display:contents"></div>${sel}</div></div><div id="de_body" style="padding-top:12px">Cargando…</div></div>`;
+ $('#mo').classList.add('stats-full');$('#mo').style.display='grid';await deCargar();
+}
+async function deCargar(){
+ const {data,error}=await sb.rpc('lista_deudas');if(!$('#de_body'))return;
+ if(error){$('#de_body').innerHTML='<div class="sin-carga" role="alert"><b>No se pudo cargar la lista</b><span>'+esc(errTxt(error))+'</span><button class="p" onclick="deCargar()">Reintentar</button></div>';return}
+ DE.filas=data||[];deDibujar();
+}
+function deDibujar(){
+ const body=$('#de_body');if(!body)return;
+ const base=DE.filas.filter(x=>(!DE.ed||x.edificio_id===DE.ed)&&(!DE.desde||(x.fecha_salida>DE.desde&&x.fecha_entrada<=DE.hasta))),suma=L=>L.reduce((a,x)=>a+stN(x.falta),0);
+ $('#de_ver').innerHTML=DE_VER.filter(x=>x[0]!=='estadias'||DE.desde).map(([k,t,f])=>{const L=base.filter(f),on=DE.ver===k;return `<button type="button" class="${on?'on':''}" aria-pressed="${on}" onclick="DE.ver='${k}';deDibujar()">${t} · ${L.length}</button>`}).join('');
+ const L=base.filter(DE_VER.find(x=>x[0]===DE.ver)[2]),EST={en_casa:'En casa',check_out:'Ya salió',cancelada:'Cancelada',no_show:'No-show'};
+ const rango=DE.desde?`<p class="mu" style="margin:0 0 8px">Solo estadías entre ${fmtFechaDia(DE.desde)} y ${fmtFechaDia(DE.hasta)}. <button type="button" onclick="DE.desde='';DE.ver='todas';deDibujar()">Ver todas las fechas</button></p>`:'';
+ if(!L.length){body.innerHTML=rango+'<div class="cl-m-hero ok"><b>✓</b><span>Nadie debe en este grupo</span></div>';return}
+ const hero=rango+`<div class="cl-m-hero bad"><b>${clp(suma(L))}</b><span>${L.length} reserva${L.length===1?'':'s'} con deuda</span></div>`,fechas=x=>fmtFechaDia(x.fecha_entrada)+' → '+fmtFechaDia(x.fecha_salida);
+ if(document.querySelector('#mo .cl-m'))body.innerHTML=hero+L.map(x=>`<div class="cl-m-card sr-card"><button type="button" onclick="srAbrir('${esc(x.reserva_id)}')"><span class="cl-m-card-top"><b>${esc(x.edificio)} · ${esc(x.unidad)}</b><em>${clp(x.falta)}</em></span><span class="cl-m-card-name">${esc(x.huesped||'Huésped')}</span><small>${EST[x.estado]} · ${esc(fechas(x))} · pagó ${clp(x.pagado)} de ${clp(x.total)}${srTel(x)?'':' · Sin teléfono'}</small></button>${srTel(x)}</div>`).join('');
+ else body.innerHTML=hero+'<div class="stats-card"><div style="overflow:auto"><table class="stats-table"><thead><tr><th>Huésped</th><th>Edificio</th><th>Unidad</th><th>Teléfono</th><th>Estado</th><th>Estadía</th><th class="num">Total</th><th class="num">Pagado</th><th class="num">Debe</th><th></th></tr></thead><tbody>'+L.map(x=>`<tr><td><b>${esc(x.huesped||'Huésped')}</b></td><td>${esc(x.edificio)}</td><td>${esc(x.unidad)}</td><td>${srTel(x)||'<span class="mu">Sin teléfono</span>'}</td><td>${EST[x.estado]}</td><td>${esc(fechas(x))}</td><td class="num">${clp(x.total)}</td><td class="num">${clp(x.pagado)}</td><td class="num"><b style="color:#dc2626">${clp(x.falta)}</b></td><td><button type="button" onclick="srAbrir('${esc(x.reserva_id)}')">Abrir</button></td></tr>`).join('')+'</tbody></table></div></div>';
+}
 async function abrirEstadisticas(){
  if(!esGerenciaPlus(S.perfil?.rol))return msg('Solo Gerencia+ puede ver las estadísticas',1);
  ST.tab='resumen';const ed=S.edificiosPermitidos||[];
@@ -4031,10 +4126,10 @@ async function abrirEstadisticas(){
  $('#mo').classList.add('stats-full');$('#mo').style.display='grid';$('#st_ed').onchange=async()=>{await poblarUnidadesStats();await cargarEstadisticas()};await poblarUnidadesStats();await cargarEstadisticas();
 }
 async function poblarUnidadesStats(){const ed=$('#st_ed')?.value||'',s=$('#st_un');if(!s)return;const q=await sb.from('unidades').select('id,codigo,edificio_id,edificios(nombre)').eq('activo',true).order('codigo');if(q.error)return msg(q.error.message,1);s.innerHTML='<option value="">Todas las unidades</option>'+(q.data||[]).filter(x=>!ed||x.edificio_id===ed).map(x=>`<option value="${x.id}">${esc(x.edificios?.nombre||'')} · ${esc(x.codigo)}</option>`).join('')}
-async function cargarEstadisticas(){const de=$('#st_desde')?.value,ha=$('#st_hasta')?.value;if(!de||!ha)return msg('Indica un rango de fechas',1);if(ha<de)return msg('La fecha final debe ser posterior o igual a la inicial',1);$('#stats_body').innerHTML='<div class="sec"><p class="mu" style="margin:0">Analizando reservas, ocupación, ingresos, pagos, huéspedes y patrones…</p></div>';const {data,error}=await sb.rpc('estadisticas_gerencia',{p_desde:de,p_hasta:ha,p_edificio_id:$('#st_ed')?.value||null,p_unidad_id:$('#st_un')?.value||null});if(error)return $('#stats_body').innerHTML=`<div class="al r"><b>No se pudieron cargar las estadísticas.</b><br>${esc(errTxt(error))}<br><span class="mu">Ejecuta el bloque de estadísticas de SQL.txt en Supabase si aún no lo has hecho.</span></div>`;ST.data=data||{};renderEstadisticas()}
+async function cargarEstadisticas(){const de=$('#st_desde')?.value,ha=$('#st_hasta')?.value;if(!de||!ha)return msg('Indica un rango de fechas',1);if(ha<de)return msg('La fecha final debe ser posterior o igual a la inicial',1);$('#stats_body').innerHTML='<div class="sec"><p class="mu" style="margin:0">Analizando reservas, ocupación, ingresos, pagos, huéspedes y patrones…</p></div>';const {data,error}=await sb.rpc('estadisticas_gerencia',{p_desde:de,p_hasta:ha,p_edificio_id:$('#st_ed')?.value||null,p_unidad_id:$('#st_un')?.value||null});if(error)return $('#stats_body').innerHTML=`<div class="al r"><b>No se pudieron cargar las estadísticas.</b><br>${esc(errTxt(error))}</div>`;ST.data=data||{};renderEstadisticas()}
 const stN=n=>Number(n||0),stPct=n=>stN(n).toFixed(1)+'%',stMoney=n=>clp(Math.round(stN(n)));
 function stTable(rows,cols){if(!rows?.length)return '<p class="mu">Sin datos para este período.</p>';return '<div style="overflow:auto"><table class="stats-table"><thead><tr>'+cols.map(x=>'<th class="'+(x.num?'num':'')+'">'+x.h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(x=>'<td class="'+(x.num?'num':'')+'">'+(x.f?(r[x.k]===null||r[x.k]===undefined?'—':x.f(r[x.k])):esc(String(r[x.k]??'—')))+' </td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-function cambiarPestanaEstadisticas(tab){if(!ST_TABS.some(x=>x[0]===tab))return;ST.tab=tab;document.querySelectorAll('.stats-tabs button').forEach((b,i)=>{const activo=ST_TABS[i]?.[0]===tab;b.classList.toggle('active',activo);b.setAttribute('aria-pressed',String(activo))});renderEstadisticas()} const ST_HELP={'Reservas':'Cantidad de reservas incluidas en el rango y filtros seleccionados. No equivale necesariamente a huéspedes únicos.','Noches vendidas':'Suma de noches de alojamiento consideradas por las estadísticas. Úsala para medir volumen de estadías.','Ocupación':'Porcentaje de capacidad disponible ocupada en el período; interprétalo junto con el número de unidades y las fechas filtradas.','ADR':'Tarifa diaria promedio: ingreso de habitaciones dividido por noches vendidas. No representa el precio de cada reserva.','RevPAR':'Ingreso por habitación disponible: combina tarifa y ocupación. Permite comparar rendimiento entre períodos de distinta ocupación.','Ingreso habitaciones':'Ingreso atribuible al alojamiento según la lógica del informe; no debe confundirse con el efectivo recibido en el período.','Pagado en período':'Pagos registrados dentro del rango de fechas seleccionado. El momento del pago puede diferir de la fecha de estadía.','Deuda de estadías':'Suma de lo que falta pagar en cada reserva en casa o con check-out que pasó por el período. No incluye reservas futuras ni cargos por cancelación o no-show; esos se ven en Cancelaciones.','LOS promedio':'Duración promedio de las estadías, expresada en noches. Un cambio puede deberse a estadías más largas o más cortas.','Lead time':'Anticipación promedio entre la creación/reserva y la llegada, expresada en días según los datos disponibles.','Huéspedes únicos':'Cantidad de huéspedes distintos identificados en los datos incluidos; no equivale al número de reservas.','Noches estacionamiento':'Noches de estacionamiento registradas para el período y filtros seleccionados.'};function renderEstadisticas(){const d=ST.data||{},s=d.summary||{},g=d.guest_profile||{},p=d.patterns||{};const kpis=[['Reservas',stN(s.reservas).toLocaleString('es-CL')],['Noches vendidas',stN(s.noches).toLocaleString('es-CL')],['Ocupación',stPct(s.ocupacion_pct)],['ADR',stMoney(s.adr)],['RevPAR',stMoney(s.revpar)],['Ingreso habitaciones',stMoney(s.ingreso_habitaciones)],['Pagado en período',stMoney(s.pagado_en_periodo)],['Deuda de estadías',stMoney(s.pendiente_estimado)],['LOS promedio',stN(s.los_promedio).toFixed(1)+' noches'],['Lead time',stN(s.lead_time_promedio).toFixed(1)+' días'],['Huéspedes únicos',stN(g.huespedes_unicos).toLocaleString('es-CL')],['Noches estacionamiento',stN(g.noches_estacionamiento).toLocaleString('es-CL')]];const cards='<div class="stats-kpis">'+kpis.map(x=>`<div class="stats-kpi" tabindex="0" title="${ST_HELP[x[0]]||'Indicador calculado según los filtros y el período seleccionados.'}" aria-label="${x[0]}. ${ST_HELP[x[0]]||'Indicador calculado según los filtros y el período seleccionados.'}"><span class="label">${x[0]} ⓘ</span><b>${x[1]}</b></div>`).join('')+'</div>';let body='';if(ST.tab==='resumen')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Lecturas clave</h4><div class="stats-insight">Día de mayor llegada: <b>${esc(p.peak_arrival_weekday||'—')}</b></div><div class="stats-insight">Unidad con mayor producción: <b>${esc(p.peak_unit||'—')}</b></div><div class="stats-insight">Huéspedes recurrentes: <b>${stN(p.repeat_guests)}</b></div><div class="stats-insight">Cancelación: <b>${stPct(p.cancellation_rate)}</b> · No-show: <b>${stPct(p.no_show_rate)}</b></div></div><div class="stats-card"><h4> Composición</h4>${stTable([{m:'Adultos',v:g.adultos},{m:'Menores',v:g.menores},{m:'Acompañantes',v:g.acompanantes},{m:'Con estacionamiento',v:g.estacionamiento_reservas},{m:'VIP',v:g.vip}],[{h:'Métrica',k:'m'},{h:'Cantidad',k:'v',num:true}])}</div><div class="stats-card"><h4> Edificios</h4>${stTable(d.by_building,[{h:'Edificio',k:'nombre'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ingreso',k:'ingreso',num:true,f:stMoney},{h:'Ocupación',k:'ocupacion_pct',num:true,f:stPct}])}</div><div class="stats-card"><h4> Canales</h4>${stTable(d.by_channel,[{h:'Canal',k:'canal'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ingreso',k:'ingreso',num:true,f:stMoney}])}</div></div>`;if(ST.tab==='ocupacion')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Rendimiento por unidad</h4>${stTable(d.by_unit,[{h:'Unidad',k:'codigo'},{h:'Edificio',k:'edificio'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ocupación',k:'ocupacion_pct',num:true,f:stPct},{h:'Ingreso',k:'ingreso',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Actividad diaria</h4>${stTable(d.daily,[{h:'Fecha',k:'fecha'},{h:'Check-in',k:'check_ins',num:true},{h:'Check-out',k:'check_outs',num:true},{h:'Activas',k:'reservas_activas',num:true},{h:'Ingresos',k:'ingresos_entradas',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Comportamiento semanal</h4>${stTable(d.by_weekday,[{h:'Día',k:'dia'},{h:'Reservas',k:'reservas',num:true},{h:'LOS',k:'los_promedio',num:true,f:x=>stN(x).toFixed(1)},{h:'Lead time',k:'lead_promedio',num:true,f:x=>stN(x).toFixed(1)}])}</div></div>`;if(ST.tab==='ingresos')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Métodos de pago</h4>${stTable(d.by_payment,[{h:'Método',k:'metodo'},{h:'Pagos',k:'pagos',num:true},{h:'Monto',k:'monto',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Cargos extra</h4>${stTable(d.extras,[{h:'Tipo',k:'tipo'},{h:'Cantidad',k:'cantidad',num:true},{h:'Monto',k:'monto',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Producción por canal</h4>${stTable(d.by_channel,[{h:'Canal',k:'canal'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ingreso',k:'ingreso',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Indicadores</h4><div class="stats-insight">ADR: <b>${stMoney(s.adr)}</b></div><div class="stats-insight">RevPAR: <b>${stMoney(s.revpar)}</b></div><div class="stats-insight">Cobrado: <b>${stMoney(s.pagado_en_periodo)}</b></div><div class="stats-insight">Deuda de estadías: <b>${stMoney(s.pendiente_estimado)}</b></div></div></div>`;if(ST.tab==='huespedes')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Perfil</h4>${stTable([{m:'Huéspedes únicos',v:g.huespedes_unicos},{m:'Adultos',v:g.adultos},{m:'Menores',v:g.menores},{m:'Acompañantes',v:g.acompanantes},{m:'VIP',v:g.vip}],[{h:'Indicador',k:'m'},{h:'Valor',k:'v',num:true}])}</div><div class="stats-card"><h4> Patrones</h4><div class="stats-insight">Recurrentes: <b>${stN(p.repeat_guests)}</b></div><div class="stats-insight">LOS promedio: <b>${stN(s.los_promedio).toFixed(1)} noches</b></div><div class="stats-insight">Lead time: <b>${stN(s.lead_time_promedio).toFixed(1)} días</b></div><div class="stats-insight">Llegada más frecuente: <b>${esc(p.peak_arrival_weekday||'—')}</b></div></div><div class="stats-card"><h4> Estacionamiento</h4><div class="stats-insight">Reservas: <b>${stN(g.estacionamiento_reservas)}</b></div><div class="stats-insight">Noches: <b>${stN(g.noches_estacionamiento)}</b></div></div></div>`;if(ST.tab==='operacion')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Estados</h4>${stTable(d.by_status,[{h:'Estado',k:'estado'},{h:'Reservas',k:'cantidad',num:true}])}</div><div class="stats-card"><h4> Calidad</h4><div class="stats-insight">Auditoría: <b>${stN(d.audit?.eventos)}</b> eventos de <b>${stN(d.audit?.usuarios_activos)}</b> usuarios</div><div class="stats-insight">Reclamos / sugerencias: <b>${stN(d.complaints?.total)}</b></div><div class="stats-insight">Cancelación: <b>${stPct(p.cancellation_rate)}</b></div><div class="stats-insight">No-show: <b>${stPct(p.no_show_rate)}</b></div></div></div>`;if(ST.tab==='auditoria')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Actividad</h4><div class="stats-insight">Eventos registrados: <b>${stN(d.audit?.eventos)}</b></div><div class="stats-insight">Usuarios con actividad: <b>${stN(d.audit?.usuarios_activos)}</b></div></div><div class="stats-card"><h4> Incidencias</h4><div class="stats-insight">Cancelación: <b>${stPct(p.cancellation_rate)}</b></div><div class="stats-insight">No-show: <b>${stPct(p.no_show_rate)}</b></div><div class="stats-insight">Reclamos: <b>${stN(d.complaints?.total)}</b></div></div></div>`;$('#stats_body').innerHTML=body}
+function cambiarPestanaEstadisticas(tab){if(!ST_TABS.some(x=>x[0]===tab))return;ST.tab=tab;document.querySelectorAll('.stats-tabs button').forEach((b,i)=>{const activo=ST_TABS[i]?.[0]===tab;b.classList.toggle('active',activo);b.setAttribute('aria-pressed',String(activo))});renderEstadisticas()} const ST_HELP={'Reservas':'Cantidad de reservas incluidas en el rango y filtros seleccionados. No equivale necesariamente a huéspedes únicos.','Noches vendidas':'Suma de noches de alojamiento consideradas por las estadísticas. Úsala para medir volumen de estadías.','Ocupación':'Porcentaje de capacidad disponible ocupada en el período; interprétalo junto con el número de unidades y las fechas filtradas.','ADR':'Tarifa diaria promedio: ingreso de habitaciones dividido por noches vendidas. No representa el precio de cada reserva.','RevPAR':'Ingreso por habitación disponible: combina tarifa y ocupación. Permite comparar rendimiento entre períodos de distinta ocupación.','Ingreso habitaciones':'Ingreso atribuible al alojamiento según la lógica del informe; no debe confundirse con el efectivo recibido en el período.','Pagado en período':'Pagos registrados dentro del rango de fechas seleccionado. El momento del pago puede diferir de la fecha de estadía.','Deuda de estadías':'Suma de lo que falta pagar en cada reserva en casa o con check-out que pasó por el período. No incluye reservas futuras ni cargos por cancelación o no-show; esos se ven en Cancelaciones.','LOS promedio':'Duración promedio de las estadías, expresada en noches. Un cambio puede deberse a estadías más largas o más cortas.','Lead time':'Anticipación promedio entre la creación/reserva y la llegada, expresada en días según los datos disponibles.','Huéspedes únicos':'Cantidad de huéspedes distintos identificados en los datos incluidos; no equivale al número de reservas.','Noches estacionamiento':'Noches de estacionamiento registradas para el período y filtros seleccionados.'};function renderEstadisticas(){const d=ST.data||{},s=d.summary||{},g=d.guest_profile||{},p=d.patterns||{};const kpis=[['Reservas',stN(s.reservas).toLocaleString('es-CL')],['Noches vendidas',stN(s.noches).toLocaleString('es-CL')],['Ocupación',stPct(s.ocupacion_pct)],['ADR',stMoney(s.adr)],['RevPAR',stMoney(s.revpar)],['Ingreso habitaciones',stMoney(s.ingreso_habitaciones)],['Pagado en período',stMoney(s.pagado_en_periodo)],['Deuda de estadías',stMoney(s.pendiente_estimado)],['LOS promedio',stN(s.los_promedio).toFixed(1)+' noches'],['Lead time',stN(s.lead_time_promedio).toFixed(1)+' días'],['Huéspedes únicos',stN(g.huespedes_unicos).toLocaleString('es-CL')],['Noches estacionamiento',stN(g.noches_estacionamiento).toLocaleString('es-CL')]];const cards='<div class="stats-kpis">'+kpis.map(x=>`<div class="stats-kpi" tabindex="0" title="${ST_HELP[x[0]]||'Indicador calculado según los filtros y el período seleccionados.'}" aria-label="${x[0]}. ${ST_HELP[x[0]]||'Indicador calculado según los filtros y el período seleccionados.'}"><span class="label">${x[0]} ⓘ</span><b>${x[1]}</b></div>`).join('')+'</div>';let body='';if(ST.tab==='resumen')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Lecturas clave</h4><div class="stats-insight">Día de mayor llegada: <b>${esc(p.peak_arrival_weekday||'—')}</b></div><div class="stats-insight">Unidad con mayor producción: <b>${esc(p.peak_unit||'—')}</b></div><div class="stats-insight">Huéspedes recurrentes: <b>${stN(p.repeat_guests)}</b></div><div class="stats-insight">Cancelación: <b>${stPct(p.cancellation_rate)}</b> · No-show: <b>${stPct(p.no_show_rate)}</b></div></div><div class="stats-card"><h4> Composición</h4>${stTable([{m:'Adultos',v:g.adultos},{m:'Menores',v:g.menores},{m:'Acompañantes',v:g.acompanantes},{m:'Con estacionamiento',v:g.estacionamiento_reservas},{m:'VIP',v:g.vip}],[{h:'Métrica',k:'m'},{h:'Cantidad',k:'v',num:true}])}</div><div class="stats-card"><h4> Edificios</h4>${stTable(d.by_building,[{h:'Edificio',k:'nombre'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ingreso',k:'ingreso',num:true,f:stMoney},{h:'Ocupación',k:'ocupacion_pct',num:true,f:stPct}])}</div><div class="stats-card"><h4> Canales</h4>${stTable(d.by_channel,[{h:'Canal',k:'canal'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ingreso',k:'ingreso',num:true,f:stMoney}])}</div></div>`;if(ST.tab==='ocupacion')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Rendimiento por unidad</h4>${stTable(d.by_unit,[{h:'Unidad',k:'codigo'},{h:'Edificio',k:'edificio'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ocupación',k:'ocupacion_pct',num:true,f:stPct},{h:'Ingreso',k:'ingreso',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Actividad diaria</h4>${stTable(d.daily,[{h:'Fecha',k:'fecha'},{h:'Check-in',k:'check_ins',num:true},{h:'Check-out',k:'check_outs',num:true},{h:'Activas',k:'reservas_activas',num:true},{h:'Ingresos',k:'ingresos_entradas',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Comportamiento semanal</h4>${stTable(d.by_weekday,[{h:'Día',k:'dia'},{h:'Reservas',k:'reservas',num:true},{h:'LOS',k:'los_promedio',num:true,f:x=>stN(x).toFixed(1)},{h:'Lead time',k:'lead_promedio',num:true,f:x=>stN(x).toFixed(1)}])}</div></div>`;if(ST.tab==='ingresos')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Métodos de pago</h4>${stTable(d.by_payment,[{h:'Método',k:'metodo'},{h:'Pagos',k:'pagos',num:true},{h:'Monto',k:'monto',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Cargos extra</h4>${stTable(d.extras,[{h:'Tipo',k:'tipo'},{h:'Cantidad',k:'cantidad',num:true},{h:'Monto',k:'monto',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Producción por canal</h4>${stTable(d.by_channel,[{h:'Canal',k:'canal'},{h:'Reservas',k:'reservas',num:true},{h:'Noches',k:'noches',num:true},{h:'Ingreso',k:'ingreso',num:true,f:stMoney}])}</div><div class="stats-card"><h4> Indicadores</h4><div class="stats-insight">ADR: <b>${stMoney(s.adr)}</b></div><div class="stats-insight">RevPAR: <b>${stMoney(s.revpar)}</b></div><div class="stats-insight">Cobrado: <b>${stMoney(s.pagado_en_periodo)}</b></div><div class="stats-insight">Deuda de estadías: <b>${stMoney(s.pendiente_estimado)}</b> ${stN(s.pendiente_estimado)?`<button type="button" onclick="abrirDeudas({ver:'estadias',ed:$('#st_ed').value,desde:$('#st_desde').value,hasta:$('#st_hasta').value})">Ver quiénes</button>`:''}</div></div></div>`;if(ST.tab==='huespedes')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Perfil</h4>${stTable([{m:'Huéspedes únicos',v:g.huespedes_unicos},{m:'Adultos',v:g.adultos},{m:'Menores',v:g.menores},{m:'Acompañantes',v:g.acompanantes},{m:'VIP',v:g.vip}],[{h:'Indicador',k:'m'},{h:'Valor',k:'v',num:true}])}</div><div class="stats-card"><h4> Patrones</h4><div class="stats-insight">Recurrentes: <b>${stN(p.repeat_guests)}</b></div><div class="stats-insight">LOS promedio: <b>${stN(s.los_promedio).toFixed(1)} noches</b></div><div class="stats-insight">Lead time: <b>${stN(s.lead_time_promedio).toFixed(1)} días</b></div><div class="stats-insight">Llegada más frecuente: <b>${esc(p.peak_arrival_weekday||'—')}</b></div></div><div class="stats-card"><h4> Estacionamiento</h4><div class="stats-insight">Reservas: <b>${stN(g.estacionamiento_reservas)}</b></div><div class="stats-insight">Noches: <b>${stN(g.noches_estacionamiento)}</b></div></div></div>`;if(ST.tab==='operacion')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Estados</h4>${stTable(d.by_status,[{h:'Estado',k:'estado'},{h:'Reservas',k:'cantidad',num:true}])}</div><div class="stats-card"><h4> Calidad</h4><div class="stats-insight">Auditoría: <b>${stN(d.audit?.eventos)}</b> eventos de <b>${stN(d.audit?.usuarios_activos)}</b> usuarios</div><div class="stats-insight">Reclamos / sugerencias: <b>${stN(d.complaints?.total)}</b></div><div class="stats-insight">Cancelación: <b>${stPct(p.cancellation_rate)}</b></div><div class="stats-insight">No-show: <b>${stPct(p.no_show_rate)}</b></div></div></div>`;if(ST.tab==='auditoria')body=cards+`<div class="stats-grid" style="margin-top:12px"><div class="stats-card"><h4> Actividad</h4><div class="stats-insight">Eventos registrados: <b>${stN(d.audit?.eventos)}</b></div><div class="stats-insight">Usuarios con actividad: <b>${stN(d.audit?.usuarios_activos)}</b></div></div><div class="stats-card"><h4> Incidencias</h4><div class="stats-insight">Cancelación: <b>${stPct(p.cancellation_rate)}</b></div><div class="stats-insight">No-show: <b>${stPct(p.no_show_rate)}</b></div><div class="stats-insight">Reclamos: <b>${stN(d.complaints?.total)}</b></div></div></div>`;$('#stats_body').innerHTML=body}
 
 // ---------- Panel de administración ----------
 const GER=['gerencia','sysadmin','system_admin','systemadmin'],ROLES=['recepcion','administracion','gerencia','sysadmin','system_admin','limpieza'];
@@ -4310,7 +4405,7 @@ async function pPol(){
   <div id="pol-editor-es" class="pol-editor-page" contenteditable="true" spellcheck="true" aria-label="Documento de políticas en español">${POL_DOC.contenido_es}</div>
   <div id="pol-editor-en" class="pol-editor-page" contenteditable="true" spellcheck="true" aria-label="Accommodation policies in English" style="display:none">${POL_DOC.contenido_en}</div>
   <div class="pol-editor-footer"><span id="pol-save-status">Última versión guardada: ${data.actualizado_en?new Date(data.actualizado_en).toLocaleString('es-CL',{timeZone:'America/Santiago'}):'—'}</span><button type="button" class="p" id="pol-save-btn" data-action="publish-policies">Guardar y publicar cambios</button></div>
-  <p class="mu pol-editor-note">El documento público conserva su diseño y selector de idioma. El contenido se actualiza desde Supabase sin necesidad de modificar archivos ni volver a desplegar GitHub Pages.</p>
+  <p class="mu pol-editor-note">El documento público conserva su diseño y selector de idioma. El contenido se actualiza sin necesidad de modificar archivos ni volver a desplegar GitHub Pages.</p>
  </div>`;
  const saveBtn=$('#pol-save-btn');
  if(saveBtn)saveBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();guardarPoliticas().catch(function(err){console.error('Fallo inesperado al publicar políticas:',err);const st=$('#pol-save-status');if(st)st.textContent='Error inesperado: '+String(err?.message||err);msg('No se pudieron publicar las políticas: '+String(err?.message||err),1)});});
@@ -4328,7 +4423,7 @@ async function guardarPoliticas(){
  const b=$('#pol-save-btn'),status=$('#pol-save-status');
  if(!b||b.disabled)return;
  b.disabled=true;b.textContent='Publicando…';
- if(status)status.textContent='Enviando documento a Supabase…';
+ if(status)status.textContent='Guardando el documento…';
  try{
   const editorEs=$('#pol-editor-es'),editorEn=$('#pol-editor-en');
   if(!editorEs||!editorEn)throw new Error('No se encontraron los editores de ambos idiomas. Vuelve a abrir la sección.');
@@ -4342,7 +4437,7 @@ async function guardarPoliticas(){
   const result=await sb.rpc('politicas_documento_publicar',{p_contenido_es:es,p_contenido_en:en});
   if(result.error)throw result.error;
   const updated=Array.isArray(result.data)?result.data[0]:result.data;
-  if(!updated||updated.id!==true)throw new Error('Supabase no devolvió confirmación de la fila publicada.');
+  if(!updated||updated.id!==true)throw new Error('No se pudo comprobar que quedara guardado.');
   if(updated.contenido_es!==es||updated.contenido_en!==en)throw new Error('La verificación detectó que el documento publicado no coincide con lo enviado.');
   const verify=await sb.from('politicas_documento').select('contenido_es,contenido_en,actualizado_en').eq('id',true).single();
   if(verify.error)throw verify.error;
@@ -4696,7 +4791,7 @@ async function moverReserva(r,uid,ent,sal){
  if(error){
   const rpcFaltante=error.code==='PGRST202'||/could not find the function|schema cache/i.test(error.message||'');
   msg(rpcFaltante
-   ?'La función SQL de arrastre no está instalada o Supabase no ha recargado su esquema. Ejecuta en Supabase la migración “PMS v1.9.12: ARRASTRE TRANSACCIONAL” del final de SQL.txt y vuelve a intentarlo. No se guardó ningún cambio.'
+   ?'Mover arrastrando no está disponible ahora. No se guardó ningún cambio; avisa al administrador del sistema.'
    :'No se guardó el arrastre: '+errTxt(error),1);
   await cargar();return;
  }
@@ -4705,7 +4800,7 @@ async function moverReserva(r,uid,ent,sal){
   .select('unidad_id,fecha_entrada,fecha_salida,noches,noches_estacionamiento,usa_estacionamiento,tarifa_noche')
   .eq('id',r.id).maybeSingle();
  if(verifyError||!actual){
-  msg('Se envió el movimiento, pero no se pudo verificar en Supabase: '+(verifyError?.message||'reserva no encontrada'),1);
+  msg('Se envió el movimiento, pero no se pudo comprobar: '+(verifyError?.message||'reserva no encontrada'),1);
   await cargar();return;
  }
  const tarifaEsperada=tar===null?r.tarifa_noche:tar;
@@ -4833,9 +4928,9 @@ async function cambiarUnidad(uid){
   const ocupacionAntigua=/La unidad ya está ocupada en esas fechas/i.test(texto);
   await cargar();
   return msg(nochesGeneradas
-   ?'Supabase sigue ejecutando una rutina antigua que intenta escribir reservas.noches. Ejecuta el bloque “PMS v1.10.1 — HOTFIX DEFINITIVO” del final de SQL.txt; no se guardó el cambio.'
+   ?'No se guardó el cambio de unidad. Avisa al administrador del sistema.'
    :ocupacionAntigua
-    ?'Supabase respondió con la validación antigua de reacomodación, que no excluye todas las reservas del propio plan. Ejecuta el bloque “PMS v1.10.1 — HOTFIX DEFINITIVO” del final de SQL.txt y vuelve a calcular la reacomodación.'
+    ?'La unidad ya está ocupada en esas fechas. Vuelve a calcular la reacomodación.'
     :'No se pudo ejecutar la reacomodación: '+texto,1);
  }
  const {data:principal,error:verError}=await sb.from('reservas')
@@ -4862,7 +4957,7 @@ async function cambiarUnidad(uid){
 
 async function pGar(){
  const hoy=hoyStr(),{data,error}=await sb.from('garantia_fechas').select('unidad_id,fecha').gte('fecha',hoy).order('fecha').limit(5000);
- if(error){$('#pc').innerHTML=`<p class="mu">${esc(error.message)}. ¿Ya corriste el script SQL de garantías?</p>`;return}
+ if(error){$('#pc').innerHTML=`<p class="mu">${esc(errTxt(error))}</p>`;return}
  const porF={};(data||[]).forEach(x=>(porF[x.fecha]=porF[x.fecha]||[]).push(x.unidad_id));
  let ed=null,h='';const cb='display:flex;flex-direction:row;gap:6px;align-items:center';
  for(const u of S.unidades){if(u.edificio_id!==ed){ed=u.edificio_id;h+=`<div style="grid-column:1/-1;margin-top:6px"><label style="${cb}"><input type="checkbox" data-ed="${u.edificio_id}" onchange="gSelEd(this)"> <b>${esc(u.edificios.nombre)}</b> · todas</label></div>`}
@@ -4915,7 +5010,7 @@ async function pCan(){
  let q=sb.from('reservas').select('*,huespedes(uid_huesped,nombre_completo)').in('estado',['cancelada','no_show']);
  q=CN.por==='entrada'?q.gte('fecha_entrada',d1).lt('fecha_entrada',d2):q.or(`and(estado.eq.cancelada,cancelada_en.gte.${addD(d1,-1)},cancelada_en.lt.${addD(d2,1)}),and(estado.eq.no_show,no_show_en.gte.${addD(d1,-1)},no_show_en.lt.${addD(d2,1)})`);
  const {data,error}=await q.order('fecha_entrada',{ascending:false}).limit(500);
- if(error){$('#pc').innerHTML=`<p class="mu">${esc(error.message)}</p>`;return}
+ if(error){$('#pc').innerHTML=`<p class="mu">${esc(errTxt(error))}</p>`;return}
  let L=(data||[]).filter(r=>{if(CN.por==='entrada')return true;const f=loc(evento(r));return f&&f>=d1&&f<d2});
  const unidadPorId=new Map(S.unidades.map(u=>[u.id,u]));
  if(CN.ed)L=L.filter(r=>unidadPorId.get(r.unidad_id)?.edificio_id===CN.ed);
@@ -5042,7 +5137,7 @@ function audResumen(a){
  return{t:`${verbo} ${b(esc(tl))}${nom?': '+nom:''}${U?' — cambió: '+lista():''}`,s:D||(U&&(a.tabla==='configuracion'||ck.some(k=>['tarifa_base','tarifa_noche','valor','activo','rol'].includes(k))))}}
 function audFila(a){
  const r=audResumen(a),[tl,ic]=audT(a.tabla),cl=a.accion==='INSERT'?'i':a.accion==='UPDATE'?'u':'d',vb=a.accion==='INSERT'?'Crear':a.accion==='UPDATE'?'Modificar':'Eliminar';
- const nm=a.usuario_nombre||(a.usuario_id?'Usuario eliminado':'Sistema / SQL'),ini=a.usuario_nombre?nm.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase():'';
+ const nm=a.usuario_nombre||(a.usuario_id?'Usuario eliminado':'Sistema'),ini=a.usuario_nombre?nm.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase():'';
  const hora=new Date(a.fecha).toLocaleTimeString('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false});
  return`<div class="au-r ${cl}" id="ar${a.id}"><div class="au-rh" onclick="audTog(${a.id})"><div class="au-av">${esc(ini)}</div><div style="flex:1;min-width:0"><div>${r.t}</div><div class="mu" style="margin-top:2px">${esc(nm)}${a.usuario_rol?' ('+esc(a.usuario_rol)+')':''} · ${hora} · ${audRel(a.fecha)}${a.reserva_uid?` · <a href="#" class="tg" onclick="event.stopPropagation();audIrRes('${a.reserva_id}');return false">${esc(a.reserva_uid)}${a.huesped?' · '+esc(a.huesped):''}</a>`:''}</div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="bd ${cl==='i'?'ok':cl==='u'?'ca':'cn'}">${vb}</span><span class="tg">${ic} ${esc(tl)}</span>${r.s?'<span class="bd pe"> Revisar</span>':''}</div></div>${AUD.open[a.id]?audDet(a):''}</div>`}
 function audDet(a){
@@ -5059,7 +5154,7 @@ for(const nombre of ['abrirHospedados','abrirHuespedes','abrirAud','abrirCatalog
  window[nombre]=async(...a)=>{if($('#dr').style.display==='block'&&!await pedirCerrarDr())return;return fn(...a)};
 }
 function audHistReservaActual(){return audHist(S.cur?.uid_reserva||'')}
-function audErr(e){return`<div class="al r">No se pudo cargar la auditoría: ${esc(e.message||e)}<br>Si dice que la función no existe, corre primero el script <b>pms_auditoria.sql</b> en Supabase.</div>`}
+function audErr(e){return`<div class="al r">No se pudo cargar la auditoría: ${esc(errTxt(e))}</div>`}
 function audParams(){
  const f=AUD.f,hoy=hoyStr();let d1=null,d2=null;
  if(f.per==='hoy'){d1=d2=hoy}else if(f.per==='ayer'){d1=d2=addD(hoy,-1)}else if(f.per==='7'){d1=addD(hoy,-6);d2=hoy}else if(f.per==='30'){d1=addD(hoy,-29);d2=hoy}else if(f.per==='mes'){d1=hoy.slice(0,8)+'01';d2=hoy}else if(f.per==='custom'){d1=f.d1||null;d2=f.d2||null}
@@ -5115,7 +5210,7 @@ function audGrupoTog(key){AUD.groupOpen[key]=!AUD.groupOpen[key];audLista()}
    if(g.kind==='single'){h+=audFila(a);continue}
    const first=g.items[0],tables=[...new Set(g.items.map(x=>audT(x.tabla)[0]))],actions=[...new Set(g.items.map(x=>x.accion))];
    const verb=actions.length===1?({INSERT:'Creaciones',UPDATE:'Modificaciones',DELETE:'Eliminaciones'}[actions[0]]||'Actividad'):'Cambios combinados';
-   const who=first.usuario_nombre||(first.usuario_id?'Usuario eliminado':'Sistema / SQL'),when=audFechaHora(first.fecha),res=first.reserva_uid||'Reserva vinculada',open=!!AUD.groupOpen[g.key];
+   const who=first.usuario_nombre||(first.usuario_id?'Usuario eliminado':'Sistema'),when=audFechaHora(first.fecha),res=first.reserva_uid||'Reserva vinculada',open=!!AUD.groupOpen[g.key];
    h+=`<section class="au-group"><div class="au-group-head" role="button" tabindex="0" aria-expanded="${open}" onclick="audGrupoTog('${g.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();audGrupoTog('${g.key}')}"><div class="au-av"></div><div class="main"><h4>${esc(verb)} · ${esc(res)}</h4><p>${esc(who)} · ${esc(when)} · ${esc(tables.join(' · '))}</p>${audGrupoDetalle(g.items)}</div><span class="au-count">${g.items.length} registros</span><span aria-hidden="true">${open?'▴':'▾'}</span></div>${open?`<div class="au-group-items">${g.items.map(audFila).join('')}</div>`:''}</section>`
   }
   h+=`<div style="text-align:center;margin:14px 0" class="mu">Mostrando ${visibles} eventos con cambios reales en ${groups.length} tarjetas · ${AUD.omitidos} eventos sin cambios de negocio omitidos visualmente · ${AUD.tot} registros coinciden con los filtros${AUD.offset<AUD.tot?' <button class="p" onclick="audCargar(false)">Cargar más cambios</button>':''}</div>`;
@@ -5151,7 +5246,7 @@ function audShell(){
  <label class="au-search">Búsqueda general<input id="atx" placeholder="Usuario, reserva, huésped, monto o texto…" oninput="audTxt(this.value)"></label>
  <label>Periodo<select id="aper" onchange="audPer(this.value)"><option value="hoy">Hoy</option><option value="ayer">Ayer</option><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="mes">Este mes</option><option value="todo">Todo el historial</option><option value="custom">Personalizado…</option></select></label>
  <label id="ad1w" style="display:none">Desde<input type="date" id="ad1" onchange="AUD.f.d1=this.value;audCargar(true)"></label><label id="ad2w" style="display:none">Hasta<input type="date" id="ad2" onchange="AUD.f.d2=this.value;audCargar(true)"></label>
- <label>Usuario<select id="ausr" onchange="AUD.f.usr=this.value;audCargar(true)"><option value="">Todos los usuarios</option><option value="__sys">Sistema / SQL</option>${opU}</select></label>
+ <label>Usuario<select id="ausr" onchange="AUD.f.usr=this.value;audCargar(true)"><option value="">Todos los usuarios</option><option value="__sys">Sistema</option>${opU}</select></label>
  <label>Rango de monto · CLP<div class="au-range"><input type="number" id="am1" aria-label="Monto mínimo" placeholder="Mínimo" oninput="audMon('m1',this.value)"><input type="number" id="am2" aria-label="Monto máximo" placeholder="Máximo" oninput="audMon('m2',this.value)"></div></label>
  <label>Filtrar por acción<select id="afacc" onchange="audSetAcc(this.value)"><option value="">Todas las acciones</option><option value="INSERT">Creados</option><option value="UPDATE">Modificados</option><option value="DELETE">Eliminados</option></select></label>
  <label>Filtrar por tabla<select id="aftab" onchange="audSetTab(this.value)"><option value="">Todas las tablas</option>${tablas.map(t=>`<option value="${esc(t)}">${esc(audT(t)[0])} · ${esc(audT(t)[1])}</option>`).join('')}</select></label>
@@ -5178,7 +5273,7 @@ async function audCSV(){
  let off=0;while(true){const {data,error}=await sb.rpc('auditoria_buscar',{...p,p_limite:1000,p_desplazamiento:off});if(error)return msg(error.message,1);const lote=data||[];rows=rows.concat(lote);off+=lote.length;if(lote.length<1000)break}
  const T=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent},q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const L=[['Fecha','Usuario','Rol','Acción','Tabla','Reserva','Huésped','Monto','Detalle','Antes','Después'].map(q).join(',')];
- rows.forEach(a=>L.push([audFechaHora(a.fecha),a.usuario_nombre||'Sistema / SQL',a.usuario_rol||'',a.accion,a.tabla,a.reserva_uid||'',a.huesped||'',a.monto==null?'':a.monto,T(audResumen(a).t),a.datos_anteriores?JSON.stringify(a.datos_anteriores):'',a.datos_nuevos?JSON.stringify(a.datos_nuevos):''].map(q).join(',')));
+ rows.forEach(a=>L.push([audFechaHora(a.fecha),a.usuario_nombre||'Sistema',a.usuario_rol||'',a.accion,a.tabla,a.reserva_uid||'',a.huesped||'',a.monto==null?'':a.monto,T(audResumen(a).t),a.datos_anteriores?JSON.stringify(a.datos_anteriores):'',a.datos_nuevos?JSON.stringify(a.datos_nuevos):''].map(q).join(',')));
  const bl=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(bl),l=document.createElement('a');
  l.href=u;l.download='auditoria_'+hoyStr()+'.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('CSV descargado ('+rows.length+' registros)')}
 
@@ -5191,12 +5286,12 @@ function hosUnidad(r){return r.unidades?.codigo||S.unidades.find(u=>u.id===r.uni
 function hosEdificio(r){const u=r.unidades||S.unidades.find(x=>x.id===r.unidad_id);if(!u)return null;return u.edificios||{id:u.edificio_id,nombre:(S.edificios||[]).find(e=>e.id===u.edificio_id)?.nombre||'Edificio',orden:0}}
 function hosBadge(r){const c=hosEstado(r),b=[];if(c.includes('en_casa'))b.push('<span class="hos-badge ok">EN CASA</span>');if(c.includes('check_in'))b.push('<span class="hos-badge in">CHECK-IN HOY</span>');if(c.includes('check_out'))b.push('<span class="hos-badge out">CHECK-OUT HOY</span>');if(r.estado==='tentativa')b.push('<span class="hos-badge tent">TENTATIVA</span>');if(!b.length)b.push('<span class="hos-badge neutral">'+esc(String(r.estado||'').replace('_',' ').toUpperCase())+'</span>');return b.join('')}
 function hosMatches(r){const e=hosEdificio(r);if(HOS.ed!=='todos'&&e?.id!==HOS.ed)return false;if(HOS.filtro==='todos')return true;if(HOS.filtro==='check_out_realizado')return r.estado==='check_out'&&(r.fecha_salida===hoyStr()||fechaLocalTS(r.salida_real)===hoyStr());return hosEstado(r).includes(HOS.filtro)}
-async function abrirHospedados(){HOS.filtro='todos';HOS.ed='todos';$('#hosp').style.display='flex';await hosCargar()}
+async function abrirHospedados(){HOS.filtro='todos';HOS.ed='todos';$('#hosp').style.display='flex';if(!HOS.data?.length)$('#hosp').innerHTML='<div class="sin-carga" role="status">Cargando huéspedes…</div>';await hosCargar()}
 function cerrarHospedados(){$('#hosp').style.display='none'}
-async function hosCargar(){const hoy=hoyStr(),desde=addD(hoy,-7),uids=S.unidades.filter(u=>puedeVerEdificio(u.edificio_id)).map(u=>u.id);if(!uids.length){HOS.data=[];hosDibujar();return}const {data,error}=await pmsFetchAllPages(()=>sb.from('reservas').select('id,uid_reserva,huesped_id,unidad_id,estado,fecha_entrada,fecha_salida,hora_llegada_aprox,hora_salida_aprox,entrada_real,salida_real,adultos,menores,huesped_nombre_copia,huespedes(id,nombre_completo,telefono,numero_documento,es_vip),unidades(id,codigo,edificio_id,edificios(id,nombre,orden)),acompanantes(id,nombre_completo,es_menor,tipo_documento,numero_documento)').in('unidad_id',uids).lt('fecha_entrada',addD(hoy,1)).in('estado',['tentativa','confirmada','en_casa','check_out']).or('estado.neq.check_out,fecha_salida.gte.'+desde+',salida_real.gte.'+addD(desde,-1)).order('fecha_entrada',{ascending:true}).order('unidad_id').order('id'));if(error)return msg('No se pudieron cargar los huéspedes hospedados: '+error.message,1);HOS.data=(data||[]).filter(r=>r.estado!=='check_out'||r.fecha_salida>=desde||(r.salida_real&&fechaLocalTS(r.salida_real)>=desde));hosDibujar()}
+async function hosCargar(){const hoy=hoyStr(),desde=addD(hoy,-7),uids=S.unidades.filter(u=>puedeVerEdificio(u.edificio_id)).map(u=>u.id);if(!uids.length){HOS.data=[];hosDibujar();return}const {data,error}=await pmsFetchAllPages(()=>sb.from('reservas').select('id,uid_reserva,huesped_id,unidad_id,estado,fecha_entrada,fecha_salida,hora_llegada_aprox,hora_salida_aprox,entrada_real,salida_real,adultos,menores,huesped_nombre_copia,huespedes(id,nombre_completo,telefono,numero_documento,es_vip),unidades(id,codigo,edificio_id,edificios(id,nombre,orden)),acompanantes(id,nombre_completo,es_menor,tipo_documento,numero_documento)').in('unidad_id',uids).lt('fecha_entrada',addD(hoy,1)).in('estado',['tentativa','confirmada','en_casa','check_out']).or('estado.neq.check_out,fecha_salida.gte.'+desde+',salida_real.gte.'+addD(desde,-1)).order('fecha_entrada',{ascending:true}).order('unidad_id').order('id'));if(error){if(HOS.data?.length)return msg('No se pudo actualizar Hospedados: '+errTxt(error),1);$('#hosp').innerHTML='<div class="sin-carga" role="alert"><b>No se pudo cargar Hospedados</b><span>'+esc(errTxt(error))+'</span><div style="display:flex;gap:8px"><button onclick="cerrarHospedados()">Cerrar</button><button class="p" onclick="hosCargar()">Reintentar</button></div></div>';return}HOS.data=(data||[]).filter(r=>r.estado!=='check_out'||r.fecha_salida>=desde||(r.salida_real&&fechaLocalTS(r.salida_real)>=desde));hosDibujar()}
 function hosCard(r,hoy){const ed=hosEdificio(r),u=hosUnidad(r),g=hosNombre(r),ac=r.acompanantes||[],c=hosEstado(r),cls=c.includes('check_out')?'out':c.includes('check_in')?'in':r.estado==='tentativa'?'tent':'house',llegada=r.hora_llegada_aprox?String(r.hora_llegada_aprox).slice(0,5):'Sin hora',salida=r.hora_salida_aprox?String(r.hora_salida_aprox).slice(0,5):'Sin hora';return '<div class="hos-card '+cls+'" onclick="abrirDr(\''+r.id+'\')"><div class="hos-top"><div><div class="hos-unit">Unidad '+esc(u)+'</div><div class="hos-building">'+esc(ed?.nombre||'Edificio')+'</div></div><div class="hos-badges">'+hosBadge(r)+'</div></div><div class="hos-name">'+esc(g)+(r.huespedes?.es_vip?' ':'')+'</div><div class="hos-dates">'+r.fecha_entrada+' → '+r.fecha_salida+' · '+r.uid_reserva+'</div><div class="hos-meta"><div>Entrada<b>'+(r.fecha_entrada===hoy?'Hoy':r.fecha_entrada)+' · '+esc(llegada)+'</b></div><div>Salida<b>'+(r.fecha_salida===hoy?'Hoy':r.fecha_salida)+' · '+esc(salida)+'</b></div><div>Ocupación<b>'+(r.adultos||0)+' adulto'+((r.adultos||0)!==1?'s':'')+(r.menores?' · '+r.menores+' menor'+(r.menores!==1?'es':''):'')+'</b></div><div>Contacto<b>'+esc(r.huespedes?.telefono||'Sin teléfono')+'</b></div></div>'+(ac.length?'<div class="hos-comp"><div class="hos-comp-title">Acompañantes · '+ac.length+'</div><div class="hos-comp-list">'+ac.map(a=>'<span class="hos-comp-item">'+esc(a.nombre_completo)+(a.es_menor?' · menor':'')+'</span>').join('')+'</div></div>':'<div class="hos-comp"><span class="mu">Sin acompañantes registrados</span></div>')+'</div>'}
 function fechaLocalTS(v){if(!v)return '';const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('sv',{timeZone:'America/Santiago'})}
-async function hosCargarLimpieza(){const host=$('#hosCleaningContent');if(!host)return;host.innerHTML='<p class="mu">Cargando estados de limpieza…</p>';const es=HOS.ed==='todos'?(S.edificiosPermitidos||[]):(S.edificiosPermitidos||[]).filter(e=>e.id===HOS.ed);if(!es.length){host.innerHTML='<p class="mu">No hay edificios disponibles.</p>';return}const rs=await Promise.all(es.map(e=>sb.rpc('tablero_limpieza',{p_edificio:e.id})));const fail=rs.find(x=>x.error);if(fail){host.innerHTML='<div class="al r">No se pudo cargar limpieza: '+esc(fail.error.message)+'</div>';return}const rows=rs.flatMap(x=>x.data||[]).filter(x=>puedeVerEdificio(x.edificio_id));const gs=[['sucia','Pendientes'],['defectuosa','Defectuosas'],['en_proceso','En proceso'],['limpia','Limpias']],colors={sucia:'#dc2626',defectuosa:'#eab308',en_proceso:'#2563eb',limpia:'#16a34a'};host.innerHTML='<div class="hos-summary">'+gs.map(([s,n])=>'<div>'+n+'<b>'+rows.filter(x=>x.estado===s).length+'</b></div>').join('')+'</div>'+gs.map(([s,n])=>{const a=rows.filter(x=>x.estado===s);return '<section class="sec"><h4 class="st">'+n+' · '+a.length+'</h4><div class="hos-grid">'+(a.map(x=>'<article class="hos-card" style="border-left:5px solid '+colors[s]+'"><div class="hos-top"><div><div class="hos-unit">'+esc(x.unidad_codigo)+' · '+esc(x.categoria||'')+'</div><div class="hos-building">'+esc(x.edificio||'')+'</div></div><span class="hos-badge" style="background:'+colors[s]+';color:'+(s==='defectuosa'?'#422006':'white')+'">'+s.replace('_',' ').toUpperCase()+'</span></div><div class="hos-meta"><div>Salida<b>'+esc(x.fecha_salida?fm(x.fecha_salida):'—')+'</b></div><div>Hora salida<b>'+esc(x.hora_salida_aprox?hm(x.hora_salida_aprox):'—')+'</b></div><div>Ingreso hoy<b>'+esc(x.hay_ingreso?(x.hora_llegada?hm(x.hora_llegada):'Sin hora'):'No previsto')+'</b></div><div>Reserva<b>'+esc(x.reserva_estado||'Sin reserva activa')+'</b></div></div>'+(x.observacion_recepcion?'<p> <b>Recepción:</b> '+esc(x.observacion_recepcion)+'</p>':'')+(x.observacion_limpieza?'<p> <b>Limpieza:</b> '+esc(x.observacion_limpieza)+'</p>':'')+'</article>').join('')||'<p class="mu">No hay unidades en esta categoría.</p>')+'</div></section>'}).join('')}
+async function hosCargarLimpieza(){const host=$('#hosCleaningContent');if(!host)return;host.innerHTML='<p class="mu">Cargando estados de limpieza…</p>';const es=HOS.ed==='todos'?(S.edificiosPermitidos||[]):(S.edificiosPermitidos||[]).filter(e=>e.id===HOS.ed);if(!es.length){host.innerHTML='<p class="mu">No hay edificios disponibles.</p>';return}const rs=await Promise.all(es.map(e=>sb.rpc('tablero_limpieza',{p_edificio:e.id})));const fail=rs.find(x=>x.error);if(fail){host.innerHTML='<div class="al r">No se pudo cargar limpieza: '+esc(errTxt(fail.error))+'</div>';return}const rows=rs.flatMap(x=>x.data||[]).filter(x=>puedeVerEdificio(x.edificio_id));const gs=[['sucia','Pendientes'],['defectuosa','Defectuosas'],['en_proceso','En proceso'],['limpia','Limpias']],colors={sucia:'#dc2626',defectuosa:'#eab308',en_proceso:'#2563eb',limpia:'#16a34a'};host.innerHTML='<div class="hos-summary">'+gs.map(([s,n])=>'<div>'+n+'<b>'+rows.filter(x=>x.estado===s).length+'</b></div>').join('')+'</div>'+gs.map(([s,n])=>{const a=rows.filter(x=>x.estado===s);return '<section class="sec"><h4 class="st">'+n+' · '+a.length+'</h4><div class="hos-grid">'+(a.map(x=>'<article class="hos-card" style="border-left:5px solid '+colors[s]+'"><div class="hos-top"><div><div class="hos-unit">'+esc(x.unidad_codigo)+' · '+esc(x.categoria||'')+'</div><div class="hos-building">'+esc(x.edificio||'')+'</div></div><span class="hos-badge" style="background:'+colors[s]+';color:'+(s==='defectuosa'?'#422006':'white')+'">'+s.replace('_',' ').toUpperCase()+'</span></div><div class="hos-meta"><div>Salida<b>'+esc(x.fecha_salida?fm(x.fecha_salida):'—')+'</b></div><div>Hora salida<b>'+esc(x.hora_salida_aprox?hm(x.hora_salida_aprox):'—')+'</b></div><div>Ingreso hoy<b>'+esc(x.hay_ingreso?(x.hora_llegada?hm(x.hora_llegada):'Sin hora'):'No previsto')+'</b></div><div>Reserva<b>'+esc(x.reserva_estado||'Sin reserva activa')+'</b></div></div>'+(x.observacion_recepcion?'<p> <b>Recepción:</b> '+esc(x.observacion_recepcion)+'</p>':'')+(x.observacion_limpieza?'<p> <b>Limpieza:</b> '+esc(x.observacion_limpieza)+'</p>':'')+'</article>').join('')||'<p class="mu">No hay unidades en esta categoría.</p>')+'</div></section>'}).join('')}
 function hosDibujar(){const L=HOS.data.filter(hosMatches),hoy=hoyStr(),enCasa=HOS.data.filter(r=>r.estado==='en_casa'),cin=HOS.data.filter(r=>r.fecha_entrada===hoy&&['tentativa','confirmada','en_casa'].includes(r.estado)),checkoutPend=HOS.data.filter(r=>r.estado==='en_casa'&&r.fecha_salida===hoy),checkoutHecho=HOS.data.filter(r=>r.estado==='check_out'&&(r.fecha_salida===hoy||fechaLocalTS(r.salida_real)===hoy)),personas=L.reduce((n,r)=>n+1+(r.acompanantes?.length||0),0),tabs=[['todos','Todos',HOS.data.length],['limpieza',' Limpieza',-1],['en_casa','En casa',enCasa.length],['check_in','Check-in hoy',cin.length],['check_out','Check-out hoy',checkoutPend.length],['check_out_realizado','Ya hicieron check-out',checkoutHecho.length]],edTabs=[['todos','Todos los edificios'],...(S.edificiosPermitidos||[]).map(e=>[e.id,e.nombre])],matchEd=r=>HOS.ed==='todos'||hosEdificio(r)?.id===HOS.ed;const filtered=L.filter(r=>HOS.filtro==='check_out_realizado'?r.estado==='check_out'&&(r.fecha_salida===hoy||fechaLocalTS(r.salida_real)===hoy):HOS.filtro==='check_out'?r.estado==='en_casa'&&r.fecha_salida===hoy:true);const qIn=filtered.filter(r=>r.estado!=='check_out');const qOutPend=filtered.filter(r=>r.estado==='en_casa'&&r.fecha_salida===hoy);const qOutDone=filtered.filter(r=>r.estado==='check_out'&&(r.fecha_salida===hoy||fechaLocalTS(r.salida_real)===hoy));const sec=HOS.filtro==='limpieza'?'<section class="sec c1"><h4 class="st"> Estado de limpieza de hoy</h4><div id="hosCleaningContent"><p class="mu">Cargando…</p></div></section>':HOS.filtro==='check_out_realizado'?'<section class="sec c3"><h4 class="st"> Personas que hoy ya hicieron check-out <span class="mu">· '+qOutDone.length+' reserva'+(qOutDone.length!==1?'s':'')+'</span></h4><div class="hos-grid">'+(qOutDone.map(r=>hosCard(r,hoy)).join('')||'<p class="mu">No hay check-outs realizados hoy en este edificio.</p>')+'</div></section>':HOS.filtro==='check_out'?'<section class="sec c2"><h4 class="st"> Check-out de hoy · aún hospedados <span class="mu">· '+qOutPend.length+' reserva'+(qOutPend.length!==1?'s':'')+'</span></h4><div class="hos-grid">'+(qOutPend.map(r=>hosCard(r,hoy)).join('')||'<p class="mu">No hay huéspedes pendientes de check-out hoy en este edificio.</p>')+'</div></section>':edTabs.map(e=>{if(HOS.ed!=='todos'&&e[0]!==HOS.ed)return '';const q=qIn.filter(r=>(e[0]==='todos'||hosEdificio(r)?.id===e[0])&&matchEd(r));if(HOS.filtro==='en_casa'&&q.some(r=>r.estado!=='en_casa')){}return '<section class="sec c1"><h4 class="st"> '+esc(e[1])+' <span class="mu">· '+q.length+' reserva'+(q.length!==1?'s':'')+'</span></h4><div class="hos-grid">'+(q.map(r=>hosCard(r,hoy)).join('')||'<p class="mu">No hay reservas para este filtro.</p>')+'</div></section>'}).join('')+'<section class="sec c2"><h4 class="st"> Check-out de hoy · aún hospedados <span class="mu">· '+checkoutPend.filter(matchEd).length+' reserva'+(checkoutPend.filter(matchEd).length!==1?'s':'')+'</span></h4><div class="hos-grid">'+(checkoutPend.filter(matchEd).map(r=>hosCard(r,hoy)).join('')||'<p class="mu">No hay huéspedes pendientes de check-out hoy.</p>')+'</div></section><section class="sec c3"><h4 class="st"> Personas que hoy ya hicieron check-out <span class="mu">· '+checkoutHecho.filter(matchEd).length+' reserva'+(checkoutHecho.filter(matchEd).length!==1?'s':'')+'</span></h4><div class="hos-grid">'+(checkoutHecho.filter(matchEd).map(r=>hosCard(r,hoy)).join('')||'<p class="mu">No hay check-outs realizados hoy.</p>')+'</div></section>';$('#hosp').innerHTML='<div class="hos-h"><h3> Huéspedes hospedados</h3><span class="mu">'+hoy+' · '+personas+' persona'+(personas!==1?'s':'')+' visibles</span><button onclick="hosCargar()">↻ Actualizar</button><button onclick="cerrarHospedados()">Cerrar</button></div><div class="hos-b"><div class="hos-summary"><div>En casa<b>'+enCasa.length+'</b></div><div>Check-in hoy<b>'+cin.length+'</b></div><div>Check-out hoy<b>'+checkoutPend.length+'</b></div><div>Ya hicieron check-out<b>'+checkoutHecho.length+'</b></div></div><div class="hos-tools"><div class="hos-tabs">'+tabs.map(x=>'<button class="'+(HOS.filtro===x[0]?'p':'')+'" onclick="HOS.filtro=\''+x[0]+'\';hosDibujar()">'+x[1]+' <span class="mu">'+x[2]+'</span></button>').join('')+'</div><div class="hos-tabs">'+edTabs.map(x=>'<button class="'+(HOS.ed===x[0]?'p':'')+'" onclick="HOS.ed=\''+x[0]+'\';hosDibujar()"> '+esc(x[1])+'</button>').join('')+'</div></div>'+sec+'</div>';if(HOS.filtro==='limpieza')hosCargarLimpieza()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#hosp').style.display==='flex')cerrarHospedados()});
 // ---------- Huéspedes ----------
@@ -5515,9 +5610,9 @@ async function estCargar(){
  if(E.f<E.s||E.f>addD(E.s,20))E.s=E.f;
  const ids=new Set(E.eds.map(x=>x.id)),uids=S.unidades.filter(u=>ids.has(u.edificio_id)).map(u=>u.id);
  const {data,error}=await sb.from('reservas').select('id,unidad_id,estado,fecha_entrada,fecha_salida,noches_estacionamiento,huesped_nombre_copia,modelo_vehiculo,patente_vehiculo,cupo_estacionamiento').eq('usa_estacionamiento',true).in('unidad_id',uids).in('estado',['tentativa','confirmada','en_casa','check_out']).gte('fecha_salida',E.s).lte('fecha_entrada',addD(E.s,21));
- if(error){$('#esb').innerHTML=`<p class="mu">${esc(error.message)}. ¿Ya corriste el SQL de estacionamiento?</p>`;return}
+ if(error){$('#esb').innerHTML=`<p class="mu">${esc(errTxt(error))}</p>`;return}
  const rids=(data||[]).map(r=>r.id),fd=rids.length?await sb.from('estacionamiento_reserva_fechas').select('reserva_id,fecha').in('reserva_id',rids):{data:[],error:null};
- if(fd.error){$('#esb').innerHTML=`<p class="mu">${esc(fd.error.message)}. ¿Ya corriste la migración de fechas de estacionamiento?</p>`;return}
+ if(fd.error){$('#esb').innerHTML=`<p class="mu">${esc(errTxt(fd.error))}. ¿Ya corriste la migración de fechas de estacionamiento?</p>`;return}
  const by={};(fd.data||[]).forEach(x=>{const arr=by[x.reserva_id]||(by[x.reserva_id]=[]);if(!arr.includes(x.fecha))arr.push(x.fecha)});
  const edDe=Object.fromEntries(S.unidades.map(u=>[u.id,u.edificio_id])),pend=[];
  data.forEach(r=>{
@@ -5711,7 +5806,7 @@ async function crearGrupoDesdeReserva(){
 
 async function gmCargarGrupos(sel){
  const q=await sb.from('reserva_grupos').select('id,nombre,estado,observaciones,creado_en,canal,codigo_externo').order('creado_en',{ascending:false}).limit(300);
- if(q.error){if($('#gmList'))$('#gmList').innerHTML='<div class="al r">No se pudieron cargar los grupos: '+esc(errTxt(q.error))+'<br>Si menciona canal o codigo_externo, ejecuta la migración incluida en SQL.txt.</div>';return}
+ if(q.error){if($('#gmList'))$('#gmList').innerHTML='<div class="al r">No se pudieron cargar los grupos: '+esc(errTxt(q.error))+'</div>';return}
  GM.grupos=q.data||[];if(sel)GM.seleccion=sel;gmDibujarLista();const id=sel||GM.seleccion||GM.grupos[0]?.id;if(id)await gmAbrirGrupo(id);else if($('#gmDetail'))$('#gmDetail').innerHTML='<div class="al">Todavía no hay grupos. Crea una reserva grupal o un grupo vacío.</div>';
 }
 function gmFiltrarLista(){return gmDibujarLista()}
@@ -5846,7 +5941,7 @@ function gmMontoFmt(n){return '$'+Math.round(Number(n)||0).toLocaleString('es-CL
 function gmDistribucionPropuesta(){const moneda=$('#gmPagoMoneda')?.value||'CLP',monto=Number($('#gmPagoMonto')?.value)||0,cambio=Number($('#gmPagoCambio')?.value)||0,total=moneda==='USD'?Math.round(monto*cambio):Math.round(monto),rows=GM.miembros,saldos=rows.map(m=>Math.max(0,Number(m.saldo)||0)),totales=rows.map(m=>Math.max(0,Number(m.totalEstadia)||0)),sumaSaldo=saldos.reduce((a,b)=>a+b,0),pesos=sumaSaldo>0&&total<=sumaSaldo?saldos:totales,denom=pesos.reduce((a,b)=>a+b,0);let usado=0;return rows.map((m,i)=>{const v=i===rows.length-1?total-usado:(denom?Math.floor(total*pesos[i]/denom):Math.floor(total/Math.max(1,rows.length)));usado+=v;return {reserva_id:m.reserva_id,monto_clp:Math.max(0,v)}})}
 function gmActualizarDistribucion(){const out=$('#gmPagoResumen');if(!out)return;const propuesta=gmDistribucionPropuesta(),prev=[...document.querySelectorAll('.gmPagoAsignacion')],prevExceptions=[...document.querySelectorAll('.gmPagoExcepcion')].map(x=>({reserva:x.dataset.reserva,motivo:x.querySelector('.gmPagoMotivo')?.value||'estacionamiento',monto:x.querySelector('.gmPagoExcepcionMonto')?.value||''})),totalGrupo=GM.miembros.reduce((a,m)=>a+Math.max(0,Number(m.totalEstadia)||0),0),pagadoGrupo=GM.miembros.reduce((a,m)=>a+Math.max(0,Number(m.pagado)||0),0),saldoGrupo=Math.max(0,totalGrupo-pagadoGrupo);out.innerHTML='<div style="border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px"><b style="display:block;margin-bottom:9px">Resumen económico del grupo</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><div style="padding:10px;border:1px solid var(--bd);border-radius:8px"><div class="mu">Total del grupo</div><b>'+gmMontoFmt(totalGrupo)+'</b></div><div style="padding:10px;border:1px solid var(--bd);border-radius:8px"><div class="mu">Total pagado</div><b style="color:#16a34a">'+gmMontoFmt(pagadoGrupo)+'</b></div><div style="padding:10px;border:1px solid var(--bd);border-radius:8px"><div class="mu">Saldo pendiente</div><b style="color:'+(saldoGrupo>0?'#dc2626':'#16a34a')+'">'+gmMontoFmt(saldoGrupo)+'</b></div></div></div><div style="border:1px solid var(--bd);border-radius:9px;padding:12px"><b>Distribución por reserva y motivo</b><p class="mu">El importe asignado a cada reserva incluye todos sus motivos. Las excepciones se descuentan de estadía; la suma de todos los conceptos debe coincidir con el pago recibido.</p>'+GM.miembros.map((m,i)=>{const prevVal=prev.find(x=>x.dataset.reserva===m.reserva_id)?.value,asignado=prevVal!==undefined?prevVal:propuesta[i].monto_clp,ex=prevExceptions.filter(x=>x.reserva===m.reserva_id);return '<div style="padding:10px 0;border-bottom:1px solid var(--bd)"><div style="display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:10px;align-items:start"><div><b>'+esc(m.reserva.huesped_nombre_copia||'Huésped')+'</b><div class="mu">Estadía y cargos: '+gmMontoFmt(m.totalEstadia)+' · Pagado: '+gmMontoFmt(m.pagado)+' · Saldo: '+gmMontoFmt(m.saldo)+'</div></div><label>Total asignado (CLP)<input class="gmPagoAsignacion" data-reserva="'+m.reserva_id+'" type="number" min="0" step="1" value="'+esc(asignado)+'" oninput="gmPagoTotales()"></label></div><div class="gmPagoExcepciones" data-reserva="'+m.reserva_id+'" style="margin:8px 0 0 8px">'+ex.map(x=>gmPagoExcepcionHtml(m.reserva_id,x.motivo,x.monto)).join('')+'</div><button type="button" style="margin-top:5px" onclick="gmAgregarMotivoGrupo(\''+m.reserva_id+'\')">＋ Excepción de motivo</button><div class="mu" style="margin-top:4px">El monto restante se registra como estadía.</div></div>'}).join('')+'<div id="gmPagoTotales" style="margin-top:10px"></div></div>';gmPagoTotales()}
 function gmPagoExcepcionHtml(reservaId,motivo='estacionamiento',monto=''){return '<div class="gmPagoExcepcion" data-reserva="'+reservaId+'" style="display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:6px;align-items:end;margin:6px 0"><label>Motivo<select class="gmPagoMotivo" onchange="gmPagoTotales()">'+[['estacionamiento','Estacionamiento'],['horario_extra','Horario extra'],['penalizacion','Penalización'],['consumos','Consumos'],['garantia','Garantía'],['otro','Otro']].map(x=>'<option value="'+x[0]+'" '+(motivo===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label><label>Monto (CLP)<input class="gmPagoExcepcionMonto" type="number" min="1" step="1" value="'+esc(monto)+'" oninput="gmPagoTotales()"></label><button type="button" aria-label="Quitar excepción" onclick="gmEliminarMotivoGrupo(this)">✕</button></div>'}function gmAgregarMotivoGrupo(reservaId){const box=[...document.querySelectorAll('.gmPagoExcepciones')].find(x=>x.dataset.reserva===reservaId);if(!box)return;box.insertAdjacentHTML('beforeend',gmPagoExcepcionHtml(reservaId,'estacionamiento',''));gmPagoTotales()}function gmEliminarMotivoGrupo(btn){btn.closest('.gmPagoExcepcion')?.remove();gmPagoTotales()}function gmPagoTotales(){const out=$('#gmPagoTotales');if(!out)return;const moneda=$('#gmPagoMoneda')?.value||'CLP',total=moneda==='USD'?Math.round((Number($('#gmPagoMonto')?.value)||0)*(Number($('#gmPagoCambio')?.value)||0)):Math.round(Number($('#gmPagoMonto')?.value)||0),asignaciones=[...document.querySelectorAll('.gmPagoAsignacion')],asignado=asignaciones.reduce((a,x)=>a+Math.max(0,Math.round(Number(x.value)||0)),0),delta=total-asignado,errores=[];for(const a of asignaciones){const ex=[...document.querySelectorAll('.gmPagoExcepcion')].filter(x=>x.dataset.reserva===a.dataset.reserva),suma=ex.reduce((n,x)=>n+Math.max(0,Math.round(Number(x.querySelector('.gmPagoExcepcionMonto')?.value)||0)),0);if(suma>Math.max(0,Math.round(Number(a.value)||0)))errores.push('Las excepciones superan el total asignado a una reserva.')}out.innerHTML='Distribuido: <b>'+gmMontoFmt(asignado)+'</b> · Por asignar: <b style="color:'+(delta===0?'#16a34a':'#dc2626')+'">'+gmMontoFmt(delta)+'</b>'+(delta===0?' · Distribución completa':' · Ajusta los importes para cuadrar el pago')+(errores.length?'<div style="color:#dc2626;margin-top:6px">'+errores.map(esc).join('<br>')+'</div>':'')}
-async function gmRegistrarPago(id){if(!GM.miembros.length)return msg('Agrega al menos una reserva antes de registrar un pago.',1);const moneda=$('#gmPagoMoneda').value,monto=Number($('#gmPagoMonto').value)||0,cambio=Number($('#gmPagoCambio').value)||0;if(monto<=0)return msg('El monto debe ser mayor que cero.',1);if(moneda==='USD'&&cambio<=0)return msg('Indica un tipo de cambio válido.',1);const total=moneda==='USD'?Math.round(monto*cambio):Math.round(monto),asignaciones=[...document.querySelectorAll('.gmPagoAsignacion')],asignado=asignaciones.reduce((a,x)=>a+Math.max(0,Math.round(Number(x.value)||0)),0);if(asignado!==total)return msg('La suma asignada ('+gmMontoFmt(asignado)+') debe coincidir con el pago ('+gmMontoFmt(total)+').',1);const distribucion=[];for(const a of asignaciones){const reserva_id=a.dataset.reserva,bruto=Math.max(0,Math.round(Number(a.value)||0)),ex=[...document.querySelectorAll('.gmPagoExcepcion')].filter(x=>x.dataset.reserva===reserva_id).map(x=>({motivo:x.querySelector('.gmPagoMotivo')?.value||'estacionamiento',monto_clp:Math.round(Number(x.querySelector('.gmPagoExcepcionMonto')?.value)||0)}));if(ex.some(x=>!Number.isFinite(x.monto_clp)||x.monto_clp<=0))return msg('Cada excepción debe tener un monto mayor que cero.',1);const excepciones=ex.reduce((n,x)=>n+x.monto_clp,0);if(excepciones>bruto)return msg('Las excepciones de motivo no pueden superar el total asignado a su reserva.',1);const estadia=bruto-excepciones;if(estadia>0)distribucion.push({reserva_id,monto_clp:estadia,motivo:'estadia'});for(const x of ex)if(x.monto_clp>0)distribucion.push({reserva_id,monto_clp:x.monto_clp,motivo:x.motivo})}if(!distribucion.length)return msg('Asigna el pago a por lo menos una reserva.',1);const detalle=GM.miembros.map(m=>{const conceptos=distribucion.filter(x=>x.reserva_id===m.reserva_id).map(x=>({motivo:x.motivo,monto:x.monto_clp}));return (m.reserva?.huesped_nombre_copia||'Huésped')+': '+conceptos.map(x=>(x.motivo==='estadia'?'Estadía':x.motivo==='estacionamiento'?'Estacionamiento':x.motivo.replace(/_/g,' '))+' '+gmMontoFmt(x.monto)).join(', ')}).filter(x=>!x.endsWith(': ')).join('\n');if(!await pmsConfirm('Confirma el pago grupal de '+gmMontoFmt(total)+'.\n\n'+detalle+'\n\n¿Registrar los pagos individuales con estos motivos?'))return;const errorPago=await rpcPagoConMotivo('registrar_pago_compartido_grupo',{p_grupo_id:id,p_metodo:$('#gmPagoMetodo').value,p_moneda:moneda,p_monto_original:monto,p_tipo_cambio:moneda==='USD'?cambio:null,p_id_transaccion:$('#gmPagoTx').value.trim()||null,p_referencia:$('#gmPagoRef').value.trim()||null,p_distribucion:distribucion});if(errorPago)return msg('No se registró el pago: '+errTxt(errorPago)+'. Comprueba la migración v3.1 de SQL.txt.',1);await gmAbrirGrupo(id);msg('Pago compartido registrado con sus motivos y distribución confirmados.')}
+async function gmRegistrarPago(id){if(!GM.miembros.length)return msg('Agrega al menos una reserva antes de registrar un pago.',1);const moneda=$('#gmPagoMoneda').value,monto=Number($('#gmPagoMonto').value)||0,cambio=Number($('#gmPagoCambio').value)||0;if(monto<=0)return msg('El monto debe ser mayor que cero.',1);if(moneda==='USD'&&cambio<=0)return msg('Indica un tipo de cambio válido.',1);const total=moneda==='USD'?Math.round(monto*cambio):Math.round(monto),asignaciones=[...document.querySelectorAll('.gmPagoAsignacion')],asignado=asignaciones.reduce((a,x)=>a+Math.max(0,Math.round(Number(x.value)||0)),0);if(asignado!==total)return msg('La suma asignada ('+gmMontoFmt(asignado)+') debe coincidir con el pago ('+gmMontoFmt(total)+').',1);const distribucion=[];for(const a of asignaciones){const reserva_id=a.dataset.reserva,bruto=Math.max(0,Math.round(Number(a.value)||0)),ex=[...document.querySelectorAll('.gmPagoExcepcion')].filter(x=>x.dataset.reserva===reserva_id).map(x=>({motivo:x.querySelector('.gmPagoMotivo')?.value||'estacionamiento',monto_clp:Math.round(Number(x.querySelector('.gmPagoExcepcionMonto')?.value)||0)}));if(ex.some(x=>!Number.isFinite(x.monto_clp)||x.monto_clp<=0))return msg('Cada excepción debe tener un monto mayor que cero.',1);const excepciones=ex.reduce((n,x)=>n+x.monto_clp,0);if(excepciones>bruto)return msg('Las excepciones de motivo no pueden superar el total asignado a su reserva.',1);const estadia=bruto-excepciones;if(estadia>0)distribucion.push({reserva_id,monto_clp:estadia,motivo:'estadia'});for(const x of ex)if(x.monto_clp>0)distribucion.push({reserva_id,monto_clp:x.monto_clp,motivo:x.motivo})}if(!distribucion.length)return msg('Asigna el pago a por lo menos una reserva.',1);const detalle=GM.miembros.map(m=>{const conceptos=distribucion.filter(x=>x.reserva_id===m.reserva_id).map(x=>({motivo:x.motivo,monto:x.monto_clp}));return (m.reserva?.huesped_nombre_copia||'Huésped')+': '+conceptos.map(x=>(x.motivo==='estadia'?'Estadía':x.motivo==='estacionamiento'?'Estacionamiento':x.motivo.replace(/_/g,' '))+' '+gmMontoFmt(x.monto)).join(', ')}).filter(x=>!x.endsWith(': ')).join('\n');if(!await pmsConfirm('Confirma el pago grupal de '+gmMontoFmt(total)+'.\n\n'+detalle+'\n\n¿Registrar los pagos individuales con estos motivos?'))return;const errorPago=await rpcPagoConMotivo('registrar_pago_compartido_grupo',{p_grupo_id:id,p_metodo:$('#gmPagoMetodo').value,p_moneda:moneda,p_monto_original:monto,p_tipo_cambio:moneda==='USD'?cambio:null,p_id_transaccion:$('#gmPagoTx').value.trim()||null,p_referencia:$('#gmPagoRef').value.trim()||null,p_distribucion:distribucion});if(errorPago)return msg('No se registró el pago: '+errTxt(errorPago),1);await gmAbrirGrupo(id);msg('Pago compartido registrado con sus motivos y distribución confirmados.')}
 
 /* Exponer explícitamente los handlers usados por onclick en el HTML */
 window.abrirGestionGrupos = abrirGestionGrupos;
