@@ -65,8 +65,8 @@ body.tent-13 .tent-hoy::before,.tent-vencida::before{content:'';position:absolut
 .dr-llegada-ok{display:inline-flex;align-items:center;gap:6px;margin:6px 0;padding:6px 10px;border-radius:8px;background:#dbeafe;color:#1e3a8a;font-size:13px}
 [data-theme=dark] .dr-llegada-ok{background:#1e293b;color:#93c5fd}
 .bloqueado{background:repeating-linear-gradient(45deg,#374151,#374151 6px,#4b5563 6px,#4b5563 12px)}
-#dr{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--pn);border-left:1px solid var(--bd);box-shadow:-8px 0 24px rgba(0,0,0,.2);padding:16px;overflow:auto;z-index:10;display:none}
-#mo{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:11}
+#dr{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--pn);border-left:1px solid var(--bd);box-shadow:-8px 0 24px rgba(0,0,0,.2);padding:16px;overflow:auto;z-index:16;display:none}
+#mo{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:22}
 
 /* Modal individual v3.0: cabecera y pie fijos, scroll exclusivo a la derecha */
 #mo.individual-reservation{padding:0;overflow:hidden}
@@ -96,7 +96,8 @@ body.tent-13 .tent-hoy::before,.tent-vencida::before{content:'';position:absolut
 label{display:grid;gap:2px;font-size:12px;color:var(--mu)}
 .al{padding:8px;border-radius:6px;margin:6px 0;background:#fef3c7;color:#78350f}.al.r{background:#fee2e2;color:#7f1d1d}
 .cand{padding:6px;border:1px solid var(--bd);border-radius:6px;margin:4px 0;cursor:pointer}.cand.sel{border-color:var(--ac);background:rgba(37,99,235,.1)}
-#ms{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:8px;color:#fff;z-index:20;display:none}
+#ms{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:8px;color:#fff;z-index:12010;display:none}
+#ms .ms-accion{margin-left:12px;background:#fff;color:#111;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer}
 /* Diálogos personalizados: reemplazan confirm/prompt nativos y reutilizan el lenguaje visual de Reclamos/Sugerencias. */
 #pmsNativeDialog{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;box-sizing:border-box}
 #pmsNativeDialog .pnd-card{width:min(560px,96vw);max-height:min(88vh,760px);overflow:auto;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px;box-sizing:border-box;box-shadow:0 18px 55px rgba(0,0,0,.28)}
@@ -105,6 +106,7 @@ label{display:grid;gap:2px;font-size:12px;color:var(--mu)}
 #pmsNativeDialog .pnd-field{display:block;width:100%;min-height:110px;box-sizing:border-box;resize:vertical;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:0}
 #pmsNativeDialog .pnd-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
 #pmsNativeDialog .pnd-actions button{min-width:92px}
+#pmsNativeDialog .pnd-peligro{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}#pmsNativeDialog .pnd-falta{color:#dc2626;margin:8px 0 0;font-weight:600}
 #mo .rw.sin-guardar{outline:2px solid #d97706;outline-offset:2px;border-radius:8px}#mo .rw.sin-guardar .admin-field-action>span::after{content:' · Sin guardar';color:#b45309;font-weight:700}
 @media(max-width:560px){#pmsNativeDialog{padding:10px}#pmsNativeDialog .pnd-card{padding:16px}#pmsNativeDialog .pnd-actions button{flex:1}}
 
@@ -175,7 +177,7 @@ h4{font-size:16px;margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 #cat .ph img{height:80px}#cat .ph img:first-child{height:220px}#cat .ph .cover{grid-column:1/-1;height:220px;display:grid;place-items:center;background:var(--bg);color:var(--mu);border-radius:8px}#cat .ph .thumb{height:80px;display:grid;place-items:center;background:var(--bg);color:var(--mu);border-radius:8px}
 .dis{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;margin:6px 0}
 .dis.ok{background:#dcfce7;color:#166534}.dis.no{background:#fef3c7;color:#78350f}.dis.nd{background:var(--bg);color:var(--mu)}
-#gal{position:fixed;inset:0;z-index:14;background:rgba(0,0,0,.93);display:none;flex-direction:column;color:#fff}
+#gal{position:fixed;inset:0;z-index:24;background:rgba(0,0,0,.93);display:none;flex-direction:column;color:#fff}
 #gal .gt{display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
 #gal .gm{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
 #gal .gm img{max-width:92vw;max-height:100%;object-fit:contain}
@@ -1225,33 +1227,38 @@ function protegerBotonesMutacion(raiz=document){
 protegerBotonesMutacion();
 const OBSERVADOR_BOTONES_MUTACION=new MutationObserver(mutations=>{for(const m of mutations)for(const node of m.addedNodes)if(node.nodeType===1)protegerBotonesMutacion(node)});
 OBSERVADOR_BOTONES_MUTACION.observe(document.body,{childList:true,subtree:true});
-function msg(t,err){const m=$('#ms');t=String(t??'').replace(/(TypeError: )?(Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)/g,'Sin conexión con el servidor. Revisa internet y vuelve a intentar.');m.textContent=t;m.style.background=err?'#b91c1c':'#111';m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',4500)}
+function msg(t,err){const m=$('#ms');t=String(t??'').replace(/(TypeError: )?(Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)/g,'Sin conexión con el servidor. Revisa internet y vuelve a intentar.');m.textContent=t;if(msg.cb)msg.cb=null;m.style.background=err?'#b91c1c':'#111';m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',4500)}
+// Aviso con un botón («Deshacer») que dura 10 segundos.
+function msgAccion(t,etiqueta,fn){
+ msg(t);const m=$('#ms'),b=document.createElement('button');b.type='button';b.className='ms-accion';b.textContent=etiqueta;
+ b.onclick=()=>{m.style.display='none';fn()};m.append(b);clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',10000);
+}
 // Diálogo reutilizable con el estilo de Reclamos/Sugerencias. Cancelar nunca ejecuta la acción.
-function pmsDialog({title='Confirmar acción',message='',kind='confirm',value='',confirmLabel='Continuar',cancelLabel='Cancelar',requiredText=null}){
+function pmsDialog({title='Confirmar acción',message='',kind='confirm',value='',confirmLabel='Continuar',cancelLabel='Cancelar',requiredText=null,peligro=false,obligatorio='',campo=''}){
  return new Promise(resolve=>{
   const old=document.getElementById('pmsNativeDialog');if(old)old.remove();
   const overlay=document.createElement('div');overlay.id='pmsNativeDialog';
   const card=document.createElement('div');card.className='pnd-card';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','pndTitle');
   const heading=document.createElement('h3');heading.className='pnd-title';heading.id='pndTitle';heading.textContent=title;
   const box=document.createElement('div');box.className='rec-box';
-  const boxTitle=document.createElement('h4');boxTitle.textContent=kind==='confirm'?'Confirmación':'Información';box.appendChild(boxTitle);
+  
   const text=document.createElement('p');text.className='pnd-message';text.textContent=String(message||'');box.appendChild(text);
   let field=null;
   if(kind==='prompt'){
-   field=document.createElement('textarea');field.className='pnd-field';field.value=String(value??'');field.setAttribute('aria-label',String(message||title));field.placeholder='Escribe aquí…';box.appendChild(field);
+   field=document.createElement('textarea');field.className='pnd-field';field.value=String(value??'');field.setAttribute('aria-label',String(campo||message||title));field.placeholder='Escribe aquí…';if(campo){const et=document.createElement('b');et.textContent=campo;et.style.cssText='display:block;margin:0 0 6px';box.appendChild(et)}box.appendChild(field);
   }
   const actions=document.createElement('div');actions.className='pnd-actions';
   const cancel=document.createElement('button');cancel.type='button';cancel.textContent=cancelLabel;
-  const accept=document.createElement('button');accept.type='button';accept.className='p';accept.textContent=confirmLabel;
+  const accept=document.createElement('button');accept.type='button';accept.className=peligro?'pnd-peligro':'p';accept.textContent=confirmLabel;
   actions.append(cancel,accept);card.append(heading,box,actions);overlay.appendChild(card);document.body.appendChild(overlay);
   let finished=false;
   const finish=result=>{if(finished)return;finished=true;document.removeEventListener('keydown',onKey,true);overlay.remove();resolve(result)};
-  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(kind==='prompt'?null:false)}else if(e.key==='Enter'&&kind==='confirm'){e.preventDefault();finish(true)}else if(e.key==='Enter'&&kind==='prompt'&&(e.ctrlKey||e.metaKey)){e.preventDefault();finish(field.value)}};
+  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(kind==='prompt'?null:false)}else if(e.key==='Enter'&&kind==='confirm'&&!peligro){e.preventDefault();finish(true)}else if(e.key==='Enter'&&kind==='prompt'&&(e.ctrlKey||e.metaKey)){e.preventDefault();accept.click()}};
   cancel.addEventListener('click',()=>finish(kind==='prompt'?null:false));
-  accept.addEventListener('click',()=>{const v=field?field.value:null;if(requiredText!==null&&field&&v.trim()!==requiredText){text.textContent='Para confirmar, escribe exactamente: '+requiredText;field.focus();return}finish(field?v:true)});
+  accept.addEventListener('click',()=>{const v=field?field.value:null;if(requiredText!==null&&field&&v.trim()!==requiredText){text.textContent='Para confirmar, escribe exactamente: '+requiredText;field.focus();return}if(obligatorio&&!v.trim()){let av=box.querySelector('.pnd-falta');if(!av){av=document.createElement('p');av.className='pnd-falta';av.setAttribute('role','alert');box.appendChild(av)}av.textContent=obligatorio;field.focus();return}finish(field?v:true)});
   overlay.addEventListener('click',e=>{if(e.target===overlay)finish(kind==='prompt'?null:false)});
   document.addEventListener('keydown',onKey,true);
-  (field||accept).focus();
+  (field||(peligro?cancel:accept)).focus();
  });
 }
 function pmsConfirm(message){return pmsDialog({title:'Confirmar acción',message,kind:'confirm',confirmLabel:'Continuar'})}
@@ -1739,7 +1746,7 @@ async function iniciar(){
  iniciarRealtime();
  if(p.rol==='limpieza')return vistaLimpieza();
  S.cfg=Object.fromEntries((configResult?.data||[]).map(x=>[x.clave,x.valor]));
- await cargar({scrollAnchor:esRecepcion()?0:30*W});
+ await cargar({scrollAnchor:30*W});
  iniciarBuzon();
  await pmsBookingNotifCheck();clearInterval(PMS_BOOKING_NOTIF_TIMER);PMS_BOOKING_NOTIF_TIMER=setInterval(pmsBookingNotifCheck,60000);
 
@@ -2214,7 +2221,7 @@ function revisarBordeCalendario(){
 // Shift+Wheel, deltaX de trackpad y scroll horizontal del mouse pasan directamente al compositor.
 $('#gw').addEventListener('scroll',programarRevisionBorde,{passive:true});
 // v3.18.0 · No perder lo escrito: las ventanas con formulario preguntan antes de descartar.
-const MO_FORM=['#irSaveButton','#rmNombre','#recTxt','#er_nombre'];
+const MO_FORM=['#irSaveButton','#rmNombre','#recTxt','#er_nombre','#co1'];
 let MO_TOCADO=null,MO_ABAJO=false;
 const moFormActual=()=>$('#mo').style.display==='grid'?MO_FORM.find(x=>$('#mo').querySelector(x))||null:null;
 const tarifasSinGuardar=()=>document.querySelectorAll('#mo .rw.sin-guardar').length;
@@ -2372,7 +2379,7 @@ async function rmGuardar(){
  for(const r of v.rows){if(r.parking){const u=S.unidades.find(x=>String(x.id)===String(r.unidad)),cupo=await avisoCupoFechas(u?.edificio_id,r.parkingFechas);if(!cupo)return;r.permitirSobrecupo=!!cupo.permitirSobrecupo}}
 const btn=[...document.querySelectorAll('#mo button')].find(x=>x.getAttribute('onclick')==='rmGuardar()');if(btn){btn.disabled=true;btn.textContent='Guardando grupo…'}
 const payload=v.rows.map(r=>({huesped_id:r.hid||null,huesped_compartido:r.huespedCompartido===true,huesped:{nombre_completo:r.n,tipo_documento:r.docTipo,numero_documento:r.doc,telefono:r.t,correo:r.email,nacionalidad:r.nat,ciudad_origen:r.city},reserva:{id:r.rid,unidad_id:r.unidad,fecha_entrada:r.e,fecha_salida:r.s,estado:'confirmada',canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null,adultos:r.a,menores:r.m,tarifa_noche:r.tarifa,otro_total:r.otro,usa_estacionamiento:r.parking,noches_estacionamiento:r.parkingFechas.length,modelo_vehiculo:r.parking?r.modelo:null,patente_vehiculo:r.parking?r.patente:null,no_mover_unidad:r.noMover,observaciones:r.obs,hora_llegada_aprox:r.horaE||null,hora_salida_aprox:r.horaS||null},parking_fechas:r.parking?r.parkingFechas:[],permitir_sobrecupo:r.permitirSobrecupo===true,pago_asignado_clp:$('#rmPagoActivo').checked?r.pago:0,plan:r.plan||[]}));
-let pago=null;if($('#rmPagoActivo').checked){const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value),c=Number($('#rmCambio').value)||null;pago={metodo:$('#rmMetodo').value,moneda,monto_original:m,tipo_cambio:moneda==='USD'?c:null,monto_clp:moneda==='USD'?Math.round(m*c):Math.round(m),id_transaccion:$('#rmTransaccion').value.trim()||null,referencia:$('#rmReferencia').value.trim()||null}}
+let pago=null;if($('#rmPagoActivo').checked){if($('#rmMetodo').value!=='efectivo'&&!$('#rmTransaccion').value.trim())return campoConError('rmTransaccion','Escribe el ID de transacción del pago. Solo el efectivo puede ir sin él.');const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value),c=Number($('#rmCambio').value)||null;pago={metodo:$('#rmMetodo').value,moneda,monto_original:m,tipo_cambio:moneda==='USD'?c:null,monto_clp:moneda==='USD'?Math.round(m*c):Math.round(m),id_transaccion:$('#rmTransaccion').value.trim()||null,referencia:$('#rmReferencia').value.trim()||null}}
 RM.intentada=true;const {data,error}=await sb.rpc('crear_reserva_grupal_completa',{p_nombre_grupo:$('#rmNombre').value.trim()||'Reserva grupal',p_reservas:payload,p_pago:pago,p_observaciones_grupo:$('#rmObsGrupo').value.trim()||null});if(error){if(btn){btn.disabled=false;btn.textContent='Guardar grupo completo'}return msg(esErrorRed(error)?AVISO_CORTE:'No se creó ninguna reserva del grupo: '+errTxt(error),1)}const count=data?.reservas?.length||v.rows.length;const gid=data?.grupo_id;if(gid){await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);const ids=(data?.reservas||[]).map(x=>x.reserva_id).filter(Boolean);if(ids.length)await sb.from('reservas').update({canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null}).in('id',ids);if(data?.pago_compartido_id)await sb.from('pagos_compartidos').update({grupo_id:gid}).eq('id',data.pago_compartido_id)}cerrar();await cargar();msg('Grupo guardado: '+count+' reservas individuales'+(data?.pago_compartido_id?' y pago compartido distribuido sin duplicar el total en caja.':'.'))}
 
 
@@ -2686,7 +2693,7 @@ function barra(){const q=S.sel,B=$('#bar');
 async function marcarSucia(){const q=S.sel;if(!q)return;const o=await pmsPrompt('Mensaje para limpieza (opcional):');if(o===null)return;
  const {error}=await sb.rpc('pedir_limpieza',{p_unidad_id:q.u,p_observacion:o.trim()||null});if(error)return msg(error.message,1);msg('Marcada como sucia: '+nomU(q.u));cargar()}
 async function marcarLimpiaSeleccionada(){const q=S.sel;if(!q)return;const [a,z]=ord(q);if(!(a<=hoyStr()&&hoyStr()<=z))return msg('Selecciona la casilla de hoy para marcar la unidad limpia.',1);const l=S.lim?.[q.u];if(!l?.limpieza_id||l.estado==='limpia')return msg('La unidad no tiene una limpieza pendiente para finalizar.',1);const o=await pmsPrompt('Observación de limpieza (opcional):');if(o===null)return;const {error}=await sb.rpc('actualizar_limpieza',{p_limpieza_id:l.limpieza_id,p_estado:'limpia',p_observacion:o.trim()||null});if(error)return msg(error.message,1);msg('Unidad marcada como limpia: '+nomU(q.u));try{await refrescarLimpiezaGrid()}catch(e){msg('Se guardó el estado, pero no se pudo actualizar la vista: '+errTxt(e),1)}}
-function desdeSel(b){const [a,z]=ord(S.sel);abrirNueva({unidad:S.sel.u,entrada:a,salida:addD(z,1),bloqueo:b})}
+function desdeSel(b){const [a,z]=ord(S.sel),u=S.sel.u;S.sel=null;dibujar();abrirNueva({unidad:u,entrada:a,salida:addD(z,1),bloqueo:b})}
 function selHtml(id){const q=S.sel;if(!q||q.u!==id)return'';const [a,z]=ord(q),i=Math.max(diff(S.ini,a),0),j=Math.min(diff(S.ini,z)+1,ND);return j>i?`<div class="sl" style="left:${i*W}px;width:${(j-i)*W}px"></div>`:''}
 
 let bt,irGuestSearchSeq=0;function bloquearDatosHuesped(b){
@@ -3149,6 +3156,7 @@ async function sincronizarReservaUI(id,abrir=true){
   dibujar();
   await cargar();
   if(abrir&&$('#dr').style.display==='block')await abrirDr(id);
+  if($('#hosp').style.display==='flex')await hosCargar();
  }else{
   eliminarReservaDeMemoria(id);
   $('#dr').style.display='none';
@@ -3232,7 +3240,8 @@ async function guardarCambioEstadoReserva(){
  if(estado===r.estado)return msg('Selecciona un estado distinto al actual.',1);
  const nota=$('#adminEstadoNota')?.value?.trim()||null;
  const limpieza=$('#adminEstadoLimpieza')?.value?.trim()||null;
- if(estado==='check_out'&&!await pmsConfirm('Se ejecutará el check-out completo: se registrará la salida, se guardará la nota indicada y se generará/actualizará la tarea de limpieza. ¿Continuar?'))return;
+ const deudaSalida=estado==='check_out'?await deudaReserva(r.id):{};
+ if(estado==='check_out'&&!await pmsConfirm((deudaSalida.falta>0?'Falta pagar '+clp(deudaSalida.falta)+'.\n\n':'')+'Se ejecutará el check-out completo: se registrará la salida, se guardará la nota indicada y se generará/actualizará la tarea de limpieza. ¿Continuar?'))return;
  const id=r.id;
  const {error}=await sb.rpc('administracion_cambiar_estado_reserva',{p_reserva_id:id,p_estado:estado,p_nota:nota,p_obs_limpieza:limpieza});
  if(error)return msg(errTxt(error),1);
@@ -3254,13 +3263,52 @@ function avisoConfirmacionLlegadaHtml(r){
  if(id)setTimeout(async()=>{const el=document.getElementById('drLlegadaPor');if(!el)return;const {data}=await sb.from('perfiles').select('nombre_completo').eq('id',id).maybeSingle();if(data?.nombre_completo&&document.getElementById('drLlegadaPor'))document.getElementById('drLlegadaPor').textContent=' por '+data.nombre_completo},0);
  return '<div class="dr-llegada-ok">✓ Llegada confirmada<span id="drLlegadaPor"></span> · '+esc(fmtFechaHoraSantiago(r.llegada_confirmada_en))+'</div>';
 }
+async function deudaReserva(id){
+ const {data,error}=await sb.from('saldo_reserva').select('total_a_pagar,total_pagado').eq('reserva_id',id).maybeSingle();
+ if(error)return {error};
+ const total=+data?.total_a_pagar||0,pagado=+data?.total_pagado||0;
+ return {total,pagado,falta:Math.max(0,total-pagado)};
+}
+// Antes del check-in: unidad ocupada impide seguir; sucia o con deuda, avisa y pide confirmar.
+async function revisarAntesCheckIn(r){
+ const [oc,li,d]=await Promise.all([
+  sb.from('reservas').select('id,huesped_nombre_copia,fecha_salida').eq('unidad_id',r.unidad_id).eq('estado','en_casa').neq('id',r.id).limit(1).maybeSingle(),
+  sb.from('limpieza').select('estado').eq('unidad_id',r.unidad_id).order('creado_en',{ascending:false}).limit(1).maybeSingle(),
+  deudaReserva(r.id)]);
+ if(oc.error){msg('No se pudo revisar si la unidad está libre: '+errTxt(oc.error),1);return false}
+ if(oc.data){
+  const ver=await pmsDialog({title:'La unidad sigue ocupada',message:nomU(r.unidad_id)+' tiene en casa a '+(oc.data.huesped_nombre_copia||'otro huésped')+' (salida '+fmtFechaDia(oc.data.fecha_salida)+').\n\nHaz primero su check-out.',confirmLabel:'Abrir esa reserva',cancelLabel:'Volver'});
+  if(ver)await abrirDr(oc.data.id);
+  return false;
+ }
+ const avisos=[];
+ const est=li.data?.estado;if(est&&est!=='limpia')avisos.push('• La unidad está '+({sucia:'sucia',en_proceso:'en limpieza',defectuosa:'con un problema reportado'}[est]||est)+'.');
+ if(d.falta>0)avisos.push('• Falta pagar '+clp(d.falta)+'.');
+ return !avisos.length||await pmsDialog({title:'Check-in de '+(r.huesped_nombre_copia||'huésped'),message:nomU(r.unidad_id)+'\n\n'+avisos.join('\n'),confirmLabel:'Hacer check-in igual',cancelLabel:'Volver'});
+}
+// Mismo cálculo que hace la base al cancelar o marcar no-show.
+function cargoPorCancelar(r,noShow){
+ const noches=+S.cfg.cancelacion_noches_cobradas||(noShow?1:0),limite=+S.cfg.cancelacion_horas_sin_cargo||0,cargo=(+r.tarifa_noche||0)*noches;
+ if(noShow)return {cargo,limite};
+ const ahora=new Date(new Date().toLocaleString('sv',{timeZone:ZONA_HORARIA_PMS}).replace(' ','T')+'Z'),entrada=new Date(r.fecha_entrada+'T'+String(S.cfg.hora_check_in||'15:00').slice(0,5)+':00Z');
+ return {cargo:(entrada-ahora)/36e5<limite?cargo:0,limite};
+}
+function textoCargoCancelar(r,noShow,d){
+ const {cargo,limite}=cargoPorCancelar(r,noShow),L=[(r.huesped_nombre_copia||'Huésped')+' · '+nomU(r.unidad_id),fmtFechaDia(r.fecha_entrada)+' → '+fmtFechaDia(r.fecha_salida),''];
+ L.push(cargo?'Se cobrará: '+clp(cargo)+(noShow?'':' (falta menos de '+limite+' h para la llegada)'):'Sin cargo'+(noShow?'':' (faltan más de '+limite+' h para la llegada)'));
+ if(!d.error){const extra=Math.max(0,d.total-(+r.tarifa_noche||0)*(+r.noches||0)),debe=cargo+extra;if(extra)L.push('Otros cargos de la reserva: '+clp(extra));L.push('Ya pagó: '+clp(d.pagado));if(d.pagado>debe)L.push('Por devolver o a favor: '+clp(d.pagado-debe));else if(debe>d.pagado)L.push('Quedará debiendo: '+clp(debe-d.pagado))}
+ return L.join('\n');
+}
 async function accion(k){
  const r0=S.cur;if(!r0)return;
+ if(k==='del'&&!await pmsDialog({title:'Quitar bloqueo',message:nomU(r0.unidad_id)+' · '+fmtFechaDia(r0.fecha_entrada)+' → '+fmtFechaDia(r0.fecha_salida)+(r0.observaciones?'\n«'+r0.observaciones+'»':'')+'\n\nLa unidad quedará libre en esas fechas.',confirmLabel:'Quitar bloqueo',cancelLabel:'Volver',peligro:true}))return;
  let cancelacionFallback=false,cargoCancelacion=null,motivoCancelacionUsado=null,cancelacionPreSaveFallida=false;
  // Guardar la ficha antes de una acción solo si realmente hay cambios.
  // Antes el guardado integral se ejecutaba en cada clic y podía bloquear
  // cancelar/check-in/no-show por una validación ajena a la acción.
  if(k!=='del'&&$('#dr').style.display==='block'&&$('#gname')&&formularioReservaModificado(r0.id)){
+  // Un pago escrito se registra antes de la acción: que se vea el monto y el método.
+  if(pagoEscrito()&&+$('#pa').value>0&&!await pmsDialog({title:'Hay un pago sin guardar',message:($('#pm').value==='USD'?'US$'+$('#pa').value:clp(+$('#pa').value))+' · '+($('#pk')?.selectedOptions?.[0]?.textContent||'')+'\n\nSe registrará antes de seguir.',confirmLabel:'Registrar y seguir',cancelLabel:'Volver'}))return;
   const ok=await guardarCambiosReservaDetalle({silencioso:true});
   if(!ok){
    if(k!=='can')return;
@@ -3284,6 +3332,7 @@ async function accion(k){
    return msg('La reserva no está confirmada. Estado actual: '+String(r.estado||'sin estado').replace('_',' '),1);
   }
   if(r.fecha_entrada>hoyStr())return msg('No se puede hacer check-in antes de la fecha de entrada ('+fmtFechaDia(r.fecha_entrada)+'). Si el huésped llegó antes, cambia primero las fechas de la reserva.',1);
+  if(!await revisarAntesCheckIn(r))return;
   const ck=await sb.rpc('hacer_check_in',{p_reserva_id:r.id});
   e=ck.error;
   // Compatibilidad con instalaciones donde el RPC antiguo quedó desactualizado.
@@ -3295,14 +3344,13 @@ async function accion(k){
    if(!e&&!fb.data)e=new Error('La reserva cambió de estado antes de completar el check-in');
   }
  }
- if(k==='out')return abrirCheckOut();
+ if(k==='out')return await abrirCheckOut();
  if(k==='can'){
-  const m=await pmsPrompt('Motivo de la cancelación:');
-  if(m===null)return;
-  motivoCancelacionUsado=m.trim();
-  if(!motivoCancelacionUsado)return msg('Indica un motivo para cancelar la reserva.',1);
   if(!['confirmada','tentativa'].includes(r.estado))
    return msg('Solo se pueden cancelar reservas en estado tentativa o confirmada. Estado actual: '+String(r.estado||'sin estado').replace('_',' '),1);
+  const m=await pmsDialog({title:'Cancelar la reserva',kind:'prompt',message:textoCargoCancelar(r,false,await deudaReserva(r.id)),campo:'Motivo (obligatorio)',obligatorio:'Escribe el motivo para poder cancelar.',confirmLabel:'Cancelar reserva',cancelLabel:'Volver',peligro:true});
+  if(m===null)return;
+  motivoCancelacionUsado=m.trim();
   const x=await sb.rpc('cancelar_reserva',{p_reserva_id:r.id,p_motivo:motivoCancelacionUsado});
   if(!x.error)cargoCancelacion=x.data;
   else{
@@ -3326,7 +3374,7 @@ async function accion(k){
   return msg('Llegada confirmada. La reserva no pasará a tentativa el día del check-in.');
  }
  if(k==='ns'){
-  const n=await pmsPrompt('Nota del no-show (opcional):');if(n===null)return;
+  const n=await pmsDialog({title:'Marcar no-show',kind:'prompt',message:textoCargoCancelar(r,true,await deudaReserva(r.id)),campo:'Nota (opcional)',confirmLabel:'Marcar no-show',cancelLabel:'Volver',peligro:true});if(n===null)return;
   const x=await sb.rpc('marcar_no_show',{p_reserva_id:r.id,p_nota:n});e=x.error;
   if(!e)msg('No-show registrado. Cargo aplicado: '+clp(x.data)+'. Se recomienda cobrarlo, pero no es obligatorio.')
  }
@@ -3401,13 +3449,23 @@ function abrirReclamos(){
  $('#mo').innerHTML=`<div style="width:980px;max-width:96vw"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0"> Reclamos y Sugerencias</h3><button onclick="cerrar()">✕</button></div><p class="mu">Todos los reclamos y sugerencias enviados desde las reservas.</p><input id="recq" style="width:100%;box-sizing:border-box;margin-bottom:12px" placeholder="Buscar por huésped, reserva, unidad, edificio o contenido" oninput="clearTimeout(pRec.t);pRec.t=setTimeout(pRec,250)"><div id="reclamosLista"></div></div>`;
  $('#mo').style.display='grid';pRec();
 }
-function abrirCheckOut(){const r=S.cur;
- $('#mo').innerHTML=`<div style="width:520px"><h3 style="margin:0 0 4px">Check-out · ${esc(r.huesped_nombre_copia||'')}</h3><p class="mu" style="margin-top:0">${esc(nomU(r.unidad_id))}</p>
- <label>Observaciones para el personal de limpieza (opcional)<textarea id="co1" rows="3" placeholder="Ej.: dejó la ventana abierta, cama extra sin desarmar, mancha en la alfombra"></textarea></label>
+let CO_BORRADOR={};
+function cobrarAntesDeSalir(falta){
+ CO_BORRADOR={id:S.cur?.id,v:['co1','co2','co3'].map(i=>$('#'+i)?.value||'')};
+ cerrar();const pa=$('#pa');if(!pa)return;
+ pa.value=falta;pa.dispatchEvent(new Event('input',{bubbles:true}));pa.scrollIntoView({block:'center'});pa.focus();
+ msg('Elige el método, guarda el pago y vuelve a pulsar Check-out.');
+}
+async function abrirCheckOut(){const r=S.cur;
+ const d=await deudaReserva(r.id);if(d.error)return msg('No se pudo revisar la deuda: '+errTxt(d.error),1);
+ const cobro=d.falta>0?`<div class="al r" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div>Falta pagar<br><b style="font-size:26px">${clp(d.falta)}</b><br><span class="mu">Total ${clp(d.total)} · pagado ${clp(d.pagado)}</span></div><button type="button" class="p" onclick="cobrarAntesDeSalir(${d.falta})">Cobrar ahora</button></div>`:`<div class="al" style="background:rgba(22,163,74,.14);color:inherit">✓ Todo pagado: ${clp(d.pagado)}</div>`;
+ $('#mo').innerHTML=`<div style="width:520px"><h3 style="margin:0 0 4px">Check-out · ${esc(r.huesped_nombre_copia||'')}</h3><p class="mu" style="margin-top:0">${esc(nomU(r.unidad_id))}</p>${cobro}
+ <label style="margin-top:10px">Observaciones para el personal de limpieza (opcional)<textarea id="co1" rows="3" placeholder="Ej.: dejó la ventana abierta, cama extra sin desarmar, mancha en la alfombra"></textarea></label>
  <label style="margin-top:8px">Nota para el perfil del huésped (opcional)<textarea id="co2" rows="2" placeholder="Ej.: cliente ruidoso, dejó olvidado un objeto, VIP"></textarea></label><div class="rec-box" style="margin-top:10px"><h4>Observaciones de reclamos o sugerencias</h4><textarea id="co3" class="rec-text" rows="7" placeholder="Registra aquí un reclamo, sugerencia, felicitación u observación comunicada por el huésped…"></textarea></div>
  <div id="coBlacklistArea"></div>
- <div style="margin-top:14px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><div>${(esRecepcion()||esAdminPlus(S.perfil?.rol))?'<button type="button" class="r" onclick="mostrarAgregarListaNegraCheckout()">Agregar a lista negra</button>':''}</div><div style="display:flex;gap:8px"><button onclick="cerrar()">Cancelar</button><button class="p" onclick="hacerCheckOut()">Confirmar check-out</button></div></div></div>`;
- $('#mo').style.display='grid';$('#co1').focus()}
+ <div style="margin-top:14px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><div>${(esRecepcion()||esAdminPlus(S.perfil?.rol))?'<button type="button" class="r" onclick="mostrarAgregarListaNegraCheckout()">Agregar a lista negra</button>':''}</div><div style="display:flex;gap:8px"><button onclick="cerrar()">Volver</button><button class="${d.falta>0?'r':'p'}" onclick="hacerCheckOut()">${d.falta>0?'Salir con deuda':'Confirmar check-out'}</button></div></div></div>`;
+ if(CO_BORRADOR.id===r.id)['co1','co2','co3'].forEach((i,n)=>$('#'+i).value=CO_BORRADOR.v[n]);
+ $('#mo').style.display='grid';if(!(d.falta>0))$('#co1').focus()}
 function mostrarAgregarListaNegraCheckout(){
  if(!(esRecepcion()||esAdminPlus(S.perfil?.rol)))return msg('No tienes permiso para agregar huéspedes a la lista negra',1);
  const area=$('#coBlacklistArea');if(!area)return;
@@ -3441,7 +3499,7 @@ async function hacerCheckOut(){
  if(rec){const {error:re}=await sb.from('reclamos_sugerencias').upsert({reserva_id:r.id,huesped_id:r.huesped_id,contenido:rec},{onConflict:'reserva_id'});if(re)return msg('No se pudo guardar el reclamo: '+re.message,1)}
  const {error}=await sb.rpc('hacer_check_out',{p_reserva_id:r.id,p_nota:n||null,p_obs_limpieza:o||null});
  if(error)return msg(errTxt(error),1);
- cerrar();
+ CO_BORRADOR={};cerrar();
  await sincronizarReservaUI(r.id,true);
  msg('Check-out realizado'+(o?' · observación enviada a limpieza':'')+(rec?' · reclamo/sugerencia guardado':''));
  notificarLimpiezaPush(r.id).catch(()=>{});
@@ -3636,10 +3694,14 @@ async function eliminarDatoFinanciero(tipo,id){
  if(!r?.id||!esGerenciaPlus(S.perfil?.rol))return msg('Solo Gerencia y SysAdmin pueden eliminar cargos o pagos.',1);
  const esPago=tipo==='pago',etiqueta=esPago?'pago':'cargo';
  if(!['pago','cargo'].includes(tipo)||!id)return msg('Registro financiero no válido.',1);
- if(!await pmsConfirm('¿Eliminar definitivamente este '+etiqueta+'? Esta acción se guardará en Supabase y no se puede deshacer.'))return;
- const {error}=await sb.rpc('eliminar_dato_financiero',{p_tipo:tipo,p_id:id,p_reserva_id:r.id});
+ const {data:x,error:xe}=esPago?await sb.from('pagos').select('monto_clp,metodo,pagado_en').eq('id',id).maybeSingle():await sb.from('cargos').select('total,tipo,descripcion,creado_en').eq('id',id).maybeSingle();
+ if(xe||!x)return msg(xe?errTxt(xe):'Ese '+etiqueta+' ya no existe.',1);
+ const monto=clp(esPago?x.monto_clp:x.total),detalle=esPago?String(x.metodo||'').replace(/_/g,' ')+' · '+fmtFechaHoraSantiago(x.pagado_en):(x.descripcion||String(x.tipo||'').replace(/_/g,' '));
+ const motivo=await pmsDialog({title:'Eliminar '+etiqueta+' de '+monto,kind:'prompt',message:(r.huesped_nombre_copia||'Huésped')+' · '+nomU(r.unidad_id)+'\n'+detalle+'\n\nNo se puede deshacer. Quedará en Auditoría con tu nombre y el motivo.',campo:'Motivo (obligatorio)',obligatorio:'Escribe el motivo para poder eliminarlo.',confirmLabel:'Eliminar '+etiqueta,cancelLabel:'Volver',peligro:true});
+ if(motivo===null)return;
+ const {error}=await sb.rpc('eliminar_dato_financiero',{p_tipo:tipo,p_id:id,p_reserva_id:r.id,p_motivo:motivo.trim()});
  if(error)return msg('No se pudo eliminar el '+etiqueta+': '+errTxt(error),1);
- msg((esPago?'Pago':'Cargo')+' eliminado correctamente.');
+ msg((esPago?'Pago':'Cargo')+' de '+monto+' eliminado.');
  await refrescarSaldosGrid();
  await abrirDr(r.id);
  if($('#hosp').style.display==='flex')await hosCargar();
@@ -3773,7 +3835,7 @@ function limpTarjeta(t){
  const pers=t.fecha_salida?`${ad} ${ad===1?'adulto':'adultos'}${me>0?`, ${me} ${me===1?'niño':'niños'}`:''}`:'';
  const hs=hm(t.hora_salida_aprox);
  const salida=t.fecha_salida?(oc?`Sale hoy${hs?' · aprox. '+hs:''}`:`Check-out hecho${hs?' · salida aprox. '+hs:''}`):'Pendiente desde '+(t.pendiente_desde?fm(new Date(t.pendiente_desde).toLocaleDateString('sv',{timeZone:'America/Santiago'})):'hoy');
- const llega=t.hay_ingreso?`<div class="lt-alert${lim?' ok':''}">${pmsIcon('bell')}Llega huésped ${t.hora_llegada?'a las '+hm(t.hora_llegada):'hoy (sin hora)'}</div>`:'';
+ const llega=t.hay_ingreso?`<div class="lt-alert${lim?' ok':''}">${pmsIcon('bell')}Llega huésped ${t.hora_llegada?'a las '+hm(t.hora_llegada):'hoy (sin hora)'}${t.llegada_por_confirmar?', por confirmar':''}</div>`:'';
  const bt=oc||!id?[]:{sucia:[['en_proceso','Iniciar limpieza','p']],defectuosa:[['en_proceso','Iniciar de nuevo','p']],en_proceso:[['limpia','Marcar como limpia','p'],['defectuosa','Reportar problema','sec']]}[t.estado]||[];
  return `<article class="lt-card st-${esc(est)}"><div class="lt-top"><div class="lt-id"><div class="lt-unit">${esc(t.unidad_codigo)}</div><div class="lt-sub">${esc(t.edificio)} · ${esc(t.categoria||'')}</div></div><span class="lt-badge">${etq}</span></div>${llega}
  <p class="lt-facts">${[salida,pers,t.hay_ingreso?'':'Sin ingreso hoy'].filter(Boolean).map(esc).join(' · ')}</p>
@@ -4326,7 +4388,7 @@ async function pUsu(){
   const names=(pm[x.id]||[]).map(id=>edn[id]).filter(Boolean);
   const all=ED_ROLES_TODOS.includes(x.rol),self=x.id===yo,protectedUser=x.rol==='sysadmin'&&!sy;
   const roleName=({recepcion:'Recepción',administracion:'Administración',gerencia:'Gerencia',sysadmin:'SysAdmin',system_admin:'SysAdmin',limpieza:'Limpieza'})[x.rol]||x.rol;
-  return `<tr data-user-row data-name="${esc((x.nombre_completo||'')+' '+(x.usuario||'')).toLowerCase()}" data-role="${esc(x.rol)}" data-buildings="${esc(names.join(' ').toLowerCase())}"><td><div class="us-user-cell"><span class="us-avatar">${esc((x.nombre_completo||'?').trim().split(/\s+/).slice(0,2).map(n=>n[0]||'').join('').toUpperCase())}</span><div class="us-user-meta"><strong>${esc(x.nombre_completo||'Sin nombre')}</strong><span>${esc(x.usuario||'Sin email / usuario')}</span>${self?'<small>Tu cuenta</small>':''}</div></div></td><td><span class="us-role role-${esc(x.rol)}">${esc(roleName)}</span></td><td><div class="us-building-chips">${all?'<span class="us-chip all">Todos los edificios</span>':names.length?names.map(n=>`<span class="us-chip">${esc(n)}</span>`).join(''):'<span class="us-muted">Sin edificios asignados</span>'}</div></td><td><span class="us-status ${x.activo?'on':'off'}"><i></i>${x.activo?'Activo':'Inactivo'}</span></td><td><div class="us-row-actions">${protectedUser?'<span class="us-muted">Cuenta protegida</span>':`<button class="us-edit-btn" onclick="abrirDrawerUsuario('${x.id}')">Editar usuario</button><button class="us-icon-btn" title="Configurar permisos" aria-label="Configurar permisos" onclick="abrirDrawerUsuario('${x.id}','vista')"></button>${self?'':`<button class="us-icon-btn danger" title="Eliminar usuario" aria-label="Eliminar usuario" onclick="borrarU('${x.id}','${esc(x.nombre_completo)}')">⌫</button>`}`}</div></td></tr>`;
+  return `<tr data-user-row data-name="${esc((x.nombre_completo||'')+' '+(x.usuario||'')).toLowerCase()}" data-role="${esc(x.rol)}" data-buildings="${esc(names.join(' ').toLowerCase())}"><td><div class="us-user-cell"><span class="us-avatar">${esc((x.nombre_completo||'?').trim().split(/\s+/).slice(0,2).map(n=>n[0]||'').join('').toUpperCase())}</span><div class="us-user-meta"><strong>${esc(x.nombre_completo||'Sin nombre')}</strong><span>${esc(x.usuario||'Sin email / usuario')}</span>${self?'<small>Tu cuenta</small>':''}</div></div></td><td><span class="us-role role-${esc(x.rol)}">${esc(roleName)}</span></td><td><div class="us-building-chips">${all?'<span class="us-chip all">Todos los edificios</span>':names.length?names.map(n=>`<span class="us-chip">${esc(n)}</span>`).join(''):'<span class="us-muted">Sin edificios asignados</span>'}</div></td><td><span class="us-status ${x.activo?'on':'off'}"><i></i>${x.activo?'Activo':'Inactivo'}</span></td><td><div class="us-row-actions">${protectedUser?'<span class="us-muted">Cuenta protegida</span>':`<button class="us-edit-btn" onclick="abrirDrawerUsuario('${x.id}')">Editar usuario</button><button class="us-icon-btn" title="Configurar permisos" aria-label="Configurar permisos" onclick="abrirDrawerUsuario('${x.id}','vista')">${pmsIcon('lock')}</button>${self?'':`<button class="us-icon-btn danger" title="Eliminar usuario" aria-label="Eliminar usuario" onclick="borrarU('${x.id}','${esc(x.nombre_completo)}')">⌫</button>`}`}</div></td></tr>`;
  }).join('');
  $('#pc').innerHTML=`<section class="us-page"><header class="us-page-head"><div><div class="us-eyebrow">ACCESO Y SEGURIDAD</div><h2>Usuarios</h2><p>Administra cuentas, roles y permisos de acceso del equipo.</p></div><button class="us-primary" onclick="abrirDrawerUsuario(null)">＋ Nuevo usuario</button></header><div class="us-table-card"><div class="us-table-tools"><div class="us-search"><span>⌕</span><input id="us-search" placeholder="Buscar por nombre o email…" oninput="filtrarTablaUsuarios()"></div><select id="us-role-filter" aria-label="Filtrar por rol" onchange="filtrarTablaUsuarios()"><option value="">Todos los roles</option>${R.map(r=>`<option value="${r}">${({recepcion:'Recepción',administracion:'Administración',gerencia:'Gerencia',sysadmin:'SysAdmin',system_admin:'SysAdmin',limpieza:'Limpieza'})[r]||r}</option>`).join('')}</select><select id="us-building-filter" aria-label="Filtrar por edificio" onchange="filtrarTablaUsuarios()"><option value="">Todos los edificios</option>${(ed||[]).map(e=>`<option value="${esc(e.nombre.toLowerCase())}">${esc(e.nombre)}</option>`).join('')}</select><span class="us-result-count" id="us-result-count">${(data||[]).length} usuarios</span></div><div class="us-table-scroll"><table class="us-table"><thead><tr><th>Usuario</th><th>Rol</th><th>Edificios asignados</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="us-table-body">${rows||'<tr><td colspan="5" class="us-empty">No hay usuarios registrados.</td></tr>'}</tbody></table></div><footer class="us-table-foot"><span>Los cambios de permisos se aplican según el rol y las asignaciones de cada usuario.</span><span>${(data||[]).length} cuentas</span></footer></div></section>`;
 }
@@ -4351,7 +4413,7 @@ async function abrirDrawerUsuario(id,tab='datos'){
  UD={user:u,tab,isNew,edificios:buildings,campos:fields,buzon,allBuildings:ed||[],allPerms:ED_ROLES_TODOS,allFields:EDIT_FIELDS};
  renderDrawerUsuario();
 }
-function drawerTab(t){const n=$('#ud-name'),e=$('#ud-email'),r=$('#ud-role'),a=$('#ud-active');if(n)UD.user.nombre_completo=n.value;if(e)UD.user.usuario=e.value;if(r)UD.user.rol=r.value;if(a)UD.user.activo=a.checked;UD.tab=t;renderDrawerUsuario()}
+function drawerTab(t){const n=$('#ud-name'),e=$('#ud-email'),r=$('#ud-role'),a=$('#ud-active');if(n)UD.user.nombre_completo=n.value;if(e)UD.user.usuario=e.value;if(r)UD.user.rol=r.value;if(a)UD.user.activo=a.checked;const c=$('#ud-pass');if(c)UD.clave=c.value;UD.tab=t;renderDrawerUsuario()}
 function drawerCheckAll(on){UD.edificios=on?UD.allBuildings.map(e=>e.id):[];renderDrawerUsuario()}
 function drawerSetBuilding(id,on){UD.edificios=on?[...new Set([...UD.edificios,id])]:UD.edificios.filter(x=>x!==id)}
 function drawerSetField(id,on){UD.campos=on?[...new Set([...UD.campos,id])]:UD.campos.filter(x=>x!==id)}
@@ -4361,7 +4423,7 @@ function renderDrawerUsuario(){
  const u=UD.user,roles=ROLES.filter(r=>S.perfil.rol==='sysadmin'||r!=='sysadmin'),name=u.nombre_completo||'Nuevo usuario';
  const tab=(id,label)=>`<button class="us-drawer-tab ${UD.tab===id?'active':''}" onclick="drawerTab('${id}')">${label}</button>`;
  let body='';
- if(UD.tab==='datos')body=UD.isNew?`<div class="us-form-grid"><label class="us-span2">Nombre completo<input id="ud-name" value="${esc(u.nombre_completo)}" placeholder="Nombre y apellido"></label><label class="us-span2">Email / usuario<input id="ud-email" value="${esc(u.usuario)}" placeholder="correo@empresa.cl" autocomplete="username"></label><label>Rol<select id="ud-role">${roles.map(r=>`<option value="${r}" ${u.rol===r?'selected':''}>${({recepcion:'Recepción',administracion:'Administración',gerencia:'Gerencia',sysadmin:'SysAdmin',system_admin:'SysAdmin',limpieza:'Limpieza'})[r]||r}</option>`).join('')}</select></label><label>Contraseña inicial<input id="ud-pass" type="password" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></label><label class="us-toggle-row us-span2"><span><b>Cuenta activa</b><small>Permite iniciar sesión en el PMS.</small></span><input id="ud-active" type="checkbox" ${u.activo?'checked':''}></label></div>`:`<div class="us-form-grid"><label class="us-span2">Nombre completo<input id="ud-name" value="${esc(u.nombre_completo)}"></label><label class="us-span2">Email / usuario<input id="ud-email" value="${esc(u.usuario)}"></label><label>Rol<select id="ud-role">${roles.map(r=>`<option value="${r}" ${u.rol===r?'selected':''}>${({recepcion:'Recepción',administracion:'Administración',gerencia:'Gerencia',sysadmin:'SysAdmin',system_admin:'SysAdmin',limpieza:'Limpieza'})[r]||r}</option>`).join('')}</select></label><label class="us-toggle-row"><span><b>Cuenta activa</b><small>Permite iniciar sesión en el PMS.</small></span><input id="ud-active" type="checkbox" ${u.activo?'checked':''}></label></div><div class="us-reset-card"><div><b>Restablecer contraseña</b><p>Define una nueva clave para esta cuenta.</p></div><button onclick="claveU('${u.id}')">Cambiar clave</button></div>`;
+ if(UD.tab==='datos')body=UD.isNew?`<div class="us-form-grid"><label class="us-span2">Nombre completo<input id="ud-name" value="${esc(u.nombre_completo)}" placeholder="Nombre y apellido"></label><label class="us-span2">Email / usuario<input id="ud-email" value="${esc(u.usuario)}" placeholder="correo@empresa.cl" autocomplete="username"></label><label>Rol<select id="ud-role">${roles.map(r=>`<option value="${r}" ${u.rol===r?'selected':''}>${({recepcion:'Recepción',administracion:'Administración',gerencia:'Gerencia',sysadmin:'SysAdmin',system_admin:'SysAdmin',limpieza:'Limpieza'})[r]||r}</option>`).join('')}</select></label><label>Contraseña inicial<input id="ud-pass" type="password" value="${esc(UD.clave||'')}" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></label><label class="us-toggle-row us-span2"><span><b>Cuenta activa</b><small>Permite iniciar sesión en el PMS.</small></span><input id="ud-active" type="checkbox" ${u.activo?'checked':''}></label></div>`:`<div class="us-form-grid"><label class="us-span2">Nombre completo<input id="ud-name" value="${esc(u.nombre_completo)}"></label><label class="us-span2">Email / usuario<input id="ud-email" value="${esc(u.usuario)}"></label><label>Rol<select id="ud-role">${roles.map(r=>`<option value="${r}" ${u.rol===r?'selected':''}>${({recepcion:'Recepción',administracion:'Administración',gerencia:'Gerencia',sysadmin:'SysAdmin',system_admin:'SysAdmin',limpieza:'Limpieza'})[r]||r}</option>`).join('')}</select></label><label class="us-toggle-row"><span><b>Cuenta activa</b><small>Permite iniciar sesión en el PMS.</small></span><input id="ud-active" type="checkbox" ${u.activo?'checked':''}></label></div><div class="us-reset-card"><div><b>Restablecer contraseña</b><p>Define una nueva clave para esta cuenta.</p></div><button onclick="claveU('${u.id}')">Cambiar clave</button></div>`;
  else if(UD.tab==='vista')body=`<div class="us-perm-intro"><div><h4>Acceso a edificios</h4><p>Define qué edificios puede consultar este usuario. Los roles con acceso total conservan su alcance global.</p></div><div class="us-bulk"><button onclick="drawerCheckAll(true)">Seleccionar todos</button><button onclick="drawerCheckAll(false)">Desmarcar todos</button></div></div><div class="us-building-list">${UD.allBuildings.map(e=>`<label class="us-perm-item"><span class="us-building-icon">⌂</span><span class="us-perm-copy"><b>${esc(e.nombre)}</b><small>Permiso de visualización</small></span><input type="checkbox" ${UD.allPerms.includes(u.rol)||UD.edificios.includes(e.id)?'checked':''} ${UD.allPerms.includes(u.rol)?'disabled':''} onchange="drawerSetBuilding('${e.id}',this.checked)"></label>`).join('')}</div>${UD.allPerms.includes(u.rol)?'<p class="us-note">Este rol tiene acceso a todos los edificios. Las asignaciones se conservan para cuando cambie a un rol restringido.</p>':''}`;
  else if(UD.tab==='edicion')body=`<div class="us-perm-intro"><div><h4>Campos editables</h4><p>Habilita los campos que este usuario puede modificar. Gerencia y SysAdmin mantienen acceso completo.</p></div></div><div class="us-fields-grid">${EDIT_FIELDS.map(x=>`<label class="us-perm-item"><span class="us-perm-copy"><b>${esc(x[1])}</b></span><input type="checkbox" ${UD.campos.includes(x[0])?'checked':''} onchange="drawerSetField('${x[0]}',this.checked)"></label>`).join('')}</div>${UD.allPerms.includes(u.rol)?'<p class="us-note">El rol actual ya dispone de permisos de edición completos.</p>':''}`;
  else body=`<div class="us-perm-intro"><div><h4>Acceso a conversaciones</h4><p>Estos permisos determinan qué canales puede consultar el usuario. Los chats privados con Gerencia se habilitan automáticamente y solo son visibles para el usuario titular y Gerencia.</p></div></div><div class="us-building-list">${[['recepcion_egana','Recepción Egaña','Canal interno y comunicación Egaña  Huasco / Gerencia'],['recepcion_huasco','Recepción Huasco','Canal interno y comunicación Huasco  Egaña / Gerencia'],['limpieza_egana','Limpieza Egaña','Acceso al chat conjunto Recepción + Limpieza de Egaña'],['limpieza_huasco','Limpieza Huasco','Acceso al chat conjunto Recepción + Limpieza de Huasco']].map(([k,t,d])=>`<label class="us-perm-item"><span class="us-building-icon"></span><span class="us-perm-copy"><b>${t}</b><small>${d}</small></span><input type="checkbox" ${UD.buzon[k]?'checked':''} onchange="drawerSetBuzon('${k}',this.checked)"></label>`).join('')}</div>`;
@@ -4372,15 +4434,19 @@ function renderDrawerUsuario(){
 async function guardarDrawerUsuario(){
  const u=UD.user,nombre=$('#ud-name')?.value?.trim()??u.nombre_completo,usuario=$('#ud-email')?.value?.trim()??u.usuario,rol=$('#ud-role')?.value??u.rol,activo=$('#ud-active')?.checked??u.activo;
  if(!nombre)return msg('Ingresa el nombre completo',1);if(!usuario)return msg('Ingresa el email o nombre de usuario',1);
+ const clave=$('#ud-pass')?.value??UD.clave??'';
+ if(UD.isNew&&clave.length<6){drawerTab('datos');$('#ud-pass')?.focus();return msg('La contraseña debe tener al menos 6 caracteres',1)}
+ if(!ED_ROLES_TODOS.includes(rol)&&!UD.edificios.length){drawerTab('vista');return msg('Elige al menos un edificio: sin edificio, esta persona verá el calendario vacío.',1)}
  let targetId=u.id;
  if(UD.isNew){
-  const clave=$('#ud-pass')?.value||'';if(clave.length<6)return msg('La contraseña debe tener al menos 6 caracteres',1);
   try{
    const created=await fn({accion:'crear',nombre_completo:nombre,usuario,rol,clave});
    targetId=created?.usuario_id||created?.id||created?.perfil?.id||created?.user?.id||null;
    if(!targetId){const q=await sb.from('perfiles').select('id,rol').eq('nombre_completo',nombre).order('id',{ascending:false}).limit(1);if(q.error)throw q.error;targetId=q.data?.[0]?.id||null}
    if(!targetId){msg('La cuenta se creó, pero no pude localizar su perfil para guardar los permisos. Revisa la lista de usuarios antes de volver a crearla.',1);cerrarDrawerUsuario();await pUsu();return}
-   const {error:ue}=await sb.from('perfiles').update({usuario,rol,activo:$('#ud-active')?.checked??true}).eq('id',targetId);if(ue)throw ue;
+   const {error:ue}=await sb.from('perfiles').update({usuario,rol,activo}).eq('id',targetId);if(ue)throw ue;
+   // Si un paso posterior falla, el reintento completa esta cuenta en vez de crear otra.
+   Object.assign(UD.user,{id:targetId,nombre_completo:nombre,usuario,rol,activo});UD.creado=true;UD.isNew=false;
   }catch(e){return msg(e.message||'No se pudo crear el usuario',1)}
  }else{
   const {error}=await sb.from('perfiles').update({nombre_completo:nombre,usuario,rol,activo}).eq('id',targetId);if(error)return msg(error.message,1);
@@ -4392,7 +4458,7 @@ async function guardarDrawerUsuario(){
  const {error:pe}=await sb.from('perfiles_permisos_edicion').delete().eq('perfil_id',targetId);if(pe)return msg(pe.message,1);
  if(UD.campos.length){const {error:pi}=await sb.from('perfiles_permisos_edicion').insert(UD.campos.map(campo=>({perfil_id:targetId,campo,permitido:true})));if(pi)return msg(pi.message,1)}
  const {error:be}=await sb.rpc('buzon_guardar_permisos_v293',{p_usuario_id:targetId,p_recepcion_egana:UD.buzon.recepcion_egana,p_recepcion_huasco:UD.buzon.recepcion_huasco,p_limpieza_egana:UD.buzon.limpieza_egana,p_limpieza_huasco:UD.buzon.limpieza_huasco});if(be)return msg(be.message,1);
- msg(UD.isNew?'Usuario y permisos guardados':'Usuario y permisos guardados');cerrarDrawerUsuario();await pUsu();
+ msg(UD.creado?'Usuario creado con sus permisos':'Usuario y permisos guardados');cerrarDrawerUsuario();await pUsu();
 }
 
 async function pPerm(id){
@@ -4536,6 +4602,7 @@ async function extenderReservaDesdeArrastre(r,ent,sal){
  if(ent!==r.fecha_entrada||sal<=r.fecha_salida){
   dibujar();msg('Una reserva en casa solo puede extender su fecha de salida mediante arrastre.',1);return false;
  }
+ if(!await pmsDialog({title:'Extender estadía',message:(r.huesped_nombre_copia||'Huésped')+' · '+nomU(r.unidad_id)+'\n\nSalida: '+fmtFechaDia(r.fecha_salida)+' → '+fmtFechaDia(sal)+' ('+diff(r.fecha_salida,sal)+' noche'+(diff(r.fecha_salida,sal)>1?'s':'')+' más a '+clp(r.tarifa_noche)+').',confirmLabel:'Extender',cancelLabel:'Volver'})){dibujar();return false}
  const {data:resultado,error}=await sb.rpc('buscar_extension_estadia',{
   p_reserva_id:r.id,p_nueva_entrada:ent,p_nueva_salida:sal
  });
@@ -4584,14 +4651,14 @@ async function moverReserva(r,uid,ent,sal){
  const cambiaFechas=ent!==r.fecha_entrada||sal!==r.fecha_salida;
  if(!cambiaUnidad&&!cambiaFechas){dibujar();return}
  if(cambiaUnidad&&r.no_mover_unidad&&!await pmsConfirm(' Esta reserva está marcada como “No mover de esta unidad”.\\n\\nEl movimiento manual que estás realizando puede moverla igualmente.\\n\\n¿Confirmas que deseas moverla?')){dibujar();return}
- const tar=null;
+ let tar=null;
  if(cambiaUnidad&&!S.unidades.some(x=>x.id===uid)){
   dibujar();return msg('La unidad de destino ya no está disponible.',1)
  }
  // Compare against the live row before doing any writes; don't overwrite another
  // user's change from a stale calendar copy.
  const {data:live,error:liveError}=await sb.from('reservas')
-  .select('id,unidad_id,fecha_entrada,fecha_salida,estado,noches_estacionamiento,usa_estacionamiento,no_mover_unidad,tarifa_noche')
+  .select('id,unidad_id,fecha_entrada,fecha_salida,estado,noches_estacionamiento,usa_estacionamiento,cupo_estacionamiento,no_mover_unidad,tarifa_noche')
   .eq('id',r.id).maybeSingle();
  if(liveError){dibujar();return msg('No se pudo verificar la reserva antes del arrastre: '+liveError.message,1)}
  if(!live){dibujar();return msg('La reserva ya no existe. Se recargará el calendario.',1),await cargar()}
@@ -4611,6 +4678,16 @@ async function moverReserva(r,uid,ent,sal){
  const oldDates=r.usa_estacionamiento?fechasParkingReserva(r,oldPark||[]):[];
  const shift=diff(r.fecha_entrada,ent);
  const expectedPark=oldDates.map(d=>addD(d,shift)).filter(d=>d>=ent&&d<sal).sort();
+
+ const antes={uid:r.unidad_id,ent:r.fecha_entrada,sal:r.fecha_salida,tarifa:r.tarifa_noche,cupo:r.cupo_estacionamiento,park:oldDates};
+ if(cambiaUnidad){
+  const uo=S.unidades.find(x=>x.id===r.unidad_id),ud=S.unidades.find(x=>x.id===uid),bn=+ud?.tipos_unidad?.tarifa_base||0;
+  if(uo?.tipo_unidad_id!==ud?.tipo_unidad_id&&bn>0&&bn!==+r.tarifa_noche){
+   const v=await preguntarTarifa(r.tarifa_noche,bn);
+   if(v===null){dibujar();return msg('No se movió la reserva')}
+   if(v!==r.tarifa_noche)tar=v;
+  }
+ }
 
  // This RPC performs the unit/date update and parking-date transfer atomically.
  const {error}=await sb.rpc('mover_reserva_arrastrada',{
@@ -4651,9 +4728,22 @@ async function moverReserva(r,uid,ent,sal){
   await cargar();return;
  }
  const un=S.unidades.find(x=>x.id===uid);
- msg('Reserva actualizada: '+(un?un.edificios.nombre+' · '+un.codigo:'')+' · '+fm(ent)+' → '+fm(sal));
  await cargar();
  if($('#dr').style.display==='block'&&S.cur&&S.cur.id===r.id)await abrirDr(r.id);
+ msgAccion('Reserva movida: '+(un?un.edificios.nombre+' · '+un.codigo:'')+' · '+fm(ent)+' → '+fm(sal),'Deshacer',()=>deshacerMovimiento(r.id,antes,{uid,ent,sal,tarifa:tarifaEsperada}));
+}
+async function deshacerMovimiento(id,antes,despues){
+ const {data:v,error}=await sb.from('reservas').select('unidad_id,fecha_entrada,fecha_salida,tarifa_noche').eq('id',id).maybeSingle();
+ if(error)return msg('No se pudo deshacer: '+errTxt(error),1);
+ if(!v||v.unidad_id!==despues.uid||v.fecha_entrada!==despues.ent||v.fecha_salida!==despues.sal||+v.tarifa_noche!==+despues.tarifa){await cargar();return msg('No se deshizo: la reserva cambió después del movimiento.',1)}
+ const m=await sb.rpc('mover_reserva_arrastrada',{p_reserva_id:id,p_unidad_id:antes.uid,p_entrada:antes.ent,p_salida:antes.sal,p_tarifa:antes.tarifa});
+ if(m.error){await cargar();return msg('No se pudo deshacer: '+errTxt(m.error),1)}
+ let aviso='';
+ if(antes.park.length){const pe=await guardarFechasParking(id,antes.park);if(pe)aviso=' Revisa el estacionamiento: '+errTxt(pe)}
+ if(antes.cupo){const c=await sb.from('reservas').update({cupo_estacionamiento:antes.cupo}).eq('id',id);if(c.error)aviso+=' Revisa el cupo de estacionamiento.'}
+ await cargar();
+ if($('#dr').style.display==='block'&&S.cur?.id===id)await abrirDr(id);
+ msg('Movimiento deshecho.'+aviso,aviso?1:0);
 }
 async function abrirCambioUnidad(){
  const r=S.cur;if(r.estado==='en_casa')return msg('Una reserva en casa nunca puede ser movida de unidad',1);
@@ -4844,7 +4934,7 @@ async function pCan(){
  const V=CN.t?L.filter(r=>r.estado===CN.t):L,mes=new Date(Date.UTC(y,mo-1,1)).toLocaleDateString('es',{month:'long',year:'numeric',timeZone:'UTC'});
  const chip=(v,t)=>`<button class="${CN.t===v?'p':''}" onclick="CN.t='${v}';pCan()">${t}</button>`;
  const edificiosCN=[...new Map(S.unidades.filter(u=>puedeVerEdificio(u.edificio_id)).map(u=>[u.edificio_id,{id:u.edificio_id,nombre:u.edificios?.nombre||'Edificio'}])).values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
- $('#pc').innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button onclick="cMes(-1)"></button><b style="font-size:18px;min-width:150px;text-align:center;text-transform:capitalize">${mes}</b><button onclick="cMes(1)"></button><span class="mu">Edificio</span><select onchange="CN.ed=this.value;pCan()"><option value="" ${!CN.ed?'selected':''}>Todos los edificios</option>${edificiosCN.map(e=>`<option value="${e.id}" ${CN.ed===e.id?'selected':''}>${esc(e.nombre)}</option>`).join('')}</select><span class="mu">Mes según</span><select onchange="CN.por=this.value;pCan()"><option value="evento" ${CN.por==='evento'?'selected':''}>fecha de cancelación / no-show</option><option value="entrada" ${CN.por==='entrada'?'selected':''}>fecha de entrada de la reserva</option></select></div>
+ $('#pc').innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button onclick="cMes(-1)" aria-label="Mes anterior" title="Mes anterior">${pmsIcon('left')}</button><b style="font-size:18px;min-width:150px;text-align:center;text-transform:capitalize">${mes}</b><button onclick="cMes(1)" aria-label="Mes siguiente" title="Mes siguiente">${pmsIcon('right')}</button><span class="mu">Edificio</span><select onchange="CN.ed=this.value;pCan()"><option value="" ${!CN.ed?'selected':''}>Todos los edificios</option>${edificiosCN.map(e=>`<option value="${e.id}" ${CN.ed===e.id?'selected':''}>${esc(e.nombre)}</option>`).join('')}</select><span class="mu">Mes según</span><select onchange="CN.por=this.value;pCan()"><option value="evento" ${CN.por==='evento'?'selected':''}>fecha de cancelación / no-show</option><option value="entrada" ${CN.por==='entrada'?'selected':''}>fecha de entrada de la reserva</option></select></div>
  <div class="kp" style="grid-template-columns:repeat(5,1fr)"><div>Cancelaciones<b>${nC}</b></div><div>No-shows<b>${nN}</b></div><div>Total original reservas<b>${clp(totO)}</b></div><div>Cargos aplicados<b>${clp(tot)}</b></div><div>Pendiente de cobro<b style="color:${pend?'#dc2626':'#16a34a'}">${clp(pend)}</b></div></div>
  <div style="display:flex;gap:6px;margin-bottom:12px">${chip('','Todas ('+L.length+')')}${chip('cancelada','Cancelaciones ('+nC+')')}${chip('no_show','No-shows ('+nN+')')}</div>
  <div class="cgr2">${V.map(r=>{const u=unidadPorId.get(r.unidad_id),nm=r.huesped_nombre_copia||r.huespedes?.nombre_completo||'(sin nombre)',ca=r.estado==='cancelada',c=car[r.id]||0,f=loc(evento(r)),mot=ca?r.motivo_cancelacion:r.no_show_nota,actorId=ca?r.cancelada_por:r.no_show_por,actor=actorId?(actores[actorId]?.nombre_completo||actores[actorId]?.usuario||'Usuario no disponible'):'No registrado';
@@ -4958,11 +5048,16 @@ function audFila(a){
 function audDet(a){
  const n=a.datos_nuevos||{},o=a.datos_anteriores||{};let head,rows;
  if(a.accion==='UPDATE'){head='<th>Campo</th><th>Antes</th><th>Después</th>';rows=audCambios(a).map(k=>`<tr><td>${esc(audK(k))}</td><td class="bf">${audV(k,o[k])}</td><td class="nf">${audV(k,n[k])}</td></tr>`).join('')}
- else{const d=a.accion==='INSERT'?n:o;head='<th>Campo</th><th>'+(a.accion==='INSERT'?'Valor registrado':'Valor eliminado')+'</th>';rows=Object.keys(d).filter(k=>d[k]!==null&&d[k]!==''&&!AUD_IGN.includes(k)).map(k=>`<tr><td>${esc(audK(k))}</td><td>${audV(k,d[k])}</td></tr>`).join('')}
+ else{const d=a.accion==='INSERT'?n:o;head='<th>Campo</th><th>'+(a.accion==='INSERT'?'Valor registrado':'Valor eliminado')+'</th>';rows=Object.keys(d).filter(k=>d[k]!==null&&d[k]!==''&&!AUD_IGN.includes(k)).map(k=>`<tr><td>${esc(audK(k))}</td><td>${audV(k,d[k])}</td></tr>`).join('');if(a.accion==='DELETE'&&n.motivo_eliminacion)rows='<tr><td><b>Motivo</b></td><td><b>'+esc(n.motivo_eliminacion)+'</b></td></tr>'+rows}
  return`<div class="au-det"><table class="au-dt"><thead><tr>${head}</tr></thead><tbody>${rows||'<tr><td class="mu">Sin diferencias visibles</td></tr>'}</tbody></table><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">${a.registro_id?`<button onclick="audHist('${a.registro_id}')">Historial de este registro</button>`:''}${a.reserva_uid?`<button onclick="audIrRes('${a.reserva_id}')">Abrir reserva ${esc(a.reserva_uid)}</button>`:''}<span class="mu">Evento #${a.id} · ${esc(audFechaHora(a.fecha))}${a.registro_id?' · registro '+esc(a.registro_id):''}</span></div><details style="margin-top:8px"><summary class="mu" style="cursor:pointer">Ver JSON completo</summary><pre class="au-pre">${esc(JSON.stringify({antes:a.datos_anteriores,despues:a.datos_nuevos},null,2))}</pre></details></div>`}
 function audTog(id){AUD.open[id]=!AUD.open[id];const a=AUD.rows.find(x=>x.id===id),el=$('#ar'+id);if(a&&el)el.outerHTML=audFila(a)}
 function audIrRes(id){cerrarAud();abrirDr(id)}
 async function audHist(id){AUD.f=audF0();AUD.f.txt=id;AUD.f.per='todo';await abrirAud()}
+// Abrir una lista desde el menú cierra antes la ficha, que ahora queda siempre encima.
+for(const nombre of ['abrirHospedados','abrirHuespedes','abrirAud','abrirCatalogo','abrirEst']){
+ const fn=window[nombre];if(typeof fn!=='function')continue;
+ window[nombre]=async(...a)=>{if($('#dr').style.display==='block'&&!await pedirCerrarDr())return;return fn(...a)};
+}
 function audHistReservaActual(){return audHist(S.cur?.uid_reserva||'')}
 function audErr(e){return`<div class="al r">No se pudo cargar la auditoría: ${esc(e.message||e)}<br>Si dice que la función no existe, corre primero el script <b>pms_auditoria.sql</b> en Supabase.</div>`}
 function audParams(){
@@ -5301,7 +5396,7 @@ async function pDet(id,volver='tipos'){
  <h4>Fotos (${f.length})</h4>
  <div class="photo-help"><b>Posición de catálogo</b><br><span class="mu">Puedes saltarte posiciones. Por ejemplo, puedes asignar una imagen a Miniatura 1 y otra directamente a Miniatura 3. Las que queden en “Solo galería” no ocupan ninguna miniatura fija.</span></div>
  <div class="photo-toolbar"><input type="file" id="ff" accept="image/*" multiple><button class="p" onclick="subirFotos('${id}')">＋ Subir fotos</button><button onclick="guardarRankingFotos('${id}')">Guardar posiciones</button></div>
- <div class="photo-admin">${f.map((x,i)=>`<div class="photo-card"><img src="${FU(x.path)}" alt=""><div class="pc-body"><div><b>${posLabel(x.rank)}</b></div><div class="pc-name">${esc(x.path.split('/').pop()||x.path)}</div><div class="pc-actions"><select class="foto-pos" data-fi="${i}">${opts(x.rank)}</select><button class="pc-del" onclick="delFoto('${id}',${i})"></button></div></div></div>`).join('')||'<div class="mu">No hay fotos todavía.</div>'}</div>
+ <div class="photo-admin">${f.map((x,i)=>`<div class="photo-card"><img src="${FU(x.path)}" alt=""><div class="pc-body"><div><b>${posLabel(x.rank)}</b></div><div class="pc-name">${esc(x.path.split('/').pop()||x.path)}</div><div class="pc-actions"><select class="foto-pos" data-fi="${i}">${opts(x.rank)}</select><button class="pc-del" aria-label="Quitar foto" onclick="delFoto('${id}',${i})">✕ Quitar</button></div></div></div>`).join('')||'<div class="mu">No hay fotos todavía.</div>'}</div>
  <p class="mu">La portada es la imagen grande; las miniaturas 1–3 son las tres pequeñas. El orden de subida ya no importa. Máximo 5 MB por foto.</p>`;
 }
 async function gDet(id){const o=datos($('#dt'));o.descripcion=$('#dd').value||null;const {error}=await sb.from('tipos_unidad').update(o).eq('id',id);er(error,'Detalle guardado')}
@@ -5353,7 +5448,7 @@ async function abrirEst(){
  if(!E.eds.length)return msg('Ningún edificio tiene cupos de estacionamiento definidos (Administración → Edificios)',1);
  if(!E.eds.some(x=>x.id===E.ed))E.ed=E.eds[0].id;
  E.f=hoyStr();E.s=E.f;
- $('#est').innerHTML=`<div class="ch"><h3> Estacionamiento</h3><button onclick="E.f=addD(E.f,-1);estCargar()"></button><input type="date" id="esf" onchange="if(this.value){E.f=this.value;estCargar()}"><button onclick="E.f=addD(E.f,1);estCargar()"></button><button onclick="E.f=hoyStr();E.s=E.f;estCargar()">Hoy</button><button onclick="cerrarEst()">Cerrar</button></div><div class="cb"><div id="esb">Cargando…</div></div>`;
+ $('#est').innerHTML=`<div class="ch"><h3> Estacionamiento</h3><button onclick="E.f=addD(E.f,-1);estCargar()" aria-label="Día anterior" title="Día anterior">${pmsIcon('left')}</button><input type="date" id="esf" onchange="if(this.value){E.f=this.value;estCargar()}"><button onclick="E.f=addD(E.f,1);estCargar()" aria-label="Día siguiente" title="Día siguiente">${pmsIcon('right')}</button><button onclick="E.f=hoyStr();E.s=E.f;estCargar()">Hoy</button><button onclick="cerrarEst()">Cerrar</button></div><div class="cb"><div id="esb">Cargando…</div></div>`;
  $('#est').style.display='flex';estCargar();
 }
 function cerrarEst(){$('#est').style.display='none'}
@@ -5519,8 +5614,8 @@ async function bRun(){
  BQ.ids=(hs||[]).map(x=>x.id);
  const {data:rs}=BQ.ids.length?await sb.from('reservas').select('id,uid_reserva,huesped_id,unidad_id,fecha_entrada,fecha_salida,estado').in('huesped_id',BQ.ids).order('fecha_entrada',{ascending:false}):{data:[]};
  $('#bbr').innerHTML=BQ.ids.length?`<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><span class="mu">${BQ.ids.length} huésped(es)</span><button class="r" onclick="bDelTodos()">Borrar los ${BQ.ids.length} resultados</button></div>`+hs.map(h=>{const L=(rs||[]).filter(x=>x.huesped_id===h.id);
-  return `<div class="sec c5"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${esc(h.nombre_completo)}</b> <span class="mu">${esc(h.uid_huesped)}${h.numero_documento?' · '+esc(h.numero_documento):''}</span></div><button class="r" onclick="bDelH('${h.id}',${L.length})">Huésped</button></div>${L.map(x=>`<div class="rw"><span style="flex:1">${esc(x.uid_reserva)} · ${esc(nomU(x.unidad_id))} · ${fm(x.fecha_entrada)} → ${fm(x.fecha_salida)} · ${x.estado.replace('_',' ')}</span><button onclick="bDelR('${x.id}')"></button></div>`).join('')||'<p class="mu" style="margin:6px 0 0">Sin reservas</p>'}</div>`}).join(''):'<p class="mu">Sin resultados</p>'}
-async function bDelR(id){if(!await pmsConfirm('¿Borrar esta reserva por completo? No se puede deshacer.'))return;
+  return `<div class="sec c5"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${esc(h.nombre_completo)}</b> <span class="mu">${esc(h.uid_huesped)}${h.numero_documento?' · '+esc(h.numero_documento):''}</span></div><button class="r" onclick="bDelH('${h.id}',${L.length})">Huésped</button></div>${L.map(x=>`<div class="rw"><span style="flex:1">${esc(x.uid_reserva)} · ${esc(nomU(x.unidad_id))} · ${fm(x.fecha_entrada)} → ${fm(x.fecha_salida)} · ${x.estado.replace('_',' ')}</span><button class="r" data-nombre="${esc(h.nombre_completo+' · '+nomU(x.unidad_id)+' · '+fm(x.fecha_entrada)+' → '+fm(x.fecha_salida))}" onclick="bDelR('${x.id}',this.dataset.nombre)">Borrar</button></div>`).join('')||'<p class="mu" style="margin:6px 0 0">Sin reservas</p>'}</div>`}).join(''):'<p class="mu">Sin resultados</p>'}
+async function bDelR(id,nombre=''){if(!await pmsDialog({title:'Borrar reserva',message:nombre+'\n\nSe borran también sus pagos, cargos, acompañantes y notas. No se puede deshacer.',confirmLabel:'Borrar reserva',cancelLabel:'Volver',peligro:true}))return;
  const {error}=await sb.rpc('borrar_reserva',{p_reserva_id:id,p_borrar_huesped:false});if(error)return msg(error.message,1);msg('Reserva borrada');bRun();cargar()}
 async function bDelH(id,n){if(!await pmsConfirm(`¿Borrar al huésped y sus ${n} reserva(s)? No se puede deshacer.`))return;
  const {error}=await sb.rpc('borrar_huesped',{p_huesped_id:id});if(error)return msg(error.message,1);msg('Huésped borrado');bRun();cargar()}
@@ -5668,13 +5763,13 @@ async function gmAbrirGrupo(id){
 }
 
 function gmCargoSeleccionCambio(){const box=$('#gmCargoSelecciones');if(box)box.style.display=$('#gmCargoTodas')?.checked?'none':'block';gmCalcularCargo()}
-function gmCalcularCargo(){const n=$('#gmCargoTodas')?.checked?GM.miembros.length:document.querySelectorAll('.gmCargoReserva:checked').length,q=Number($('#gmCargoCantidad')?.value)||0,m=Number($('#gmCargoMonto')?.value)||0,total=Math.round(n*q*m),out=$('#gmCargoTotal');if(out)out.textContent='Total calculado: $'+total.toLocaleString('es-CL')+' CLP ('+n+' reservas × '+q+' × $'+m.toLocaleString('es-CL')+')'}
-async function gmCargarCargos(id){const out=$('#gmCargosLista');if(!out)return;const q=await sb.from('cargos_grupales').select('id,tipo,descripcion,cantidad_por_reserva,monto_unitario,cantidad_reservas,total,reservas_ids,creado_en').eq('grupo_id',id).order('creado_en',{ascending:false});if(q.error){out.innerHTML='<p class="mu">No se pudieron cargar cargos grupales. Ejecuta la migración de SQL.txt. '+esc(errTxt(q.error))+'</p>';return}out.innerHTML=(q.data||[]).map(c=>'<div class="cat"><b>'+esc(c.descripcion||c.tipo)+'</b><div class="mu">'+esc(c.tipo)+' · '+c.cantidad_reservas+' reservas × '+c.cantidad_por_reserva+' × $'+Number(c.monto_unitario||0).toLocaleString('es-CL')+' = <b>$'+Number(c.total||0).toLocaleString('es-CL')+' CLP</b></div>'+(gmPuedeGestionarFinanzas()?'<button class="r" data-id="'+c.id+'" data-grupo="'+id+'" onclick="bloquearBotonGuardado(this,&#39;Eliminando...&#39;,()=>gmEliminarCargo(this.dataset.grupo,this.dataset.id))"> Eliminar cargo</button>':'')+'</div>').join('')||'<p class="mu">Sin cargos grupales.</p>'}
-async function gmAgregarCargo(id){if(!gmPuedeGestionarFinanzas())return msg('Solo gerencia y administración pueden gestionar cargos grupales.',1);const cantidad=Number($('#gmCargoCantidad')?.value)||0,monto=Number($('#gmCargoMonto')?.value)||0,tipo=$('#gmCargoTipo')?.value,desc=$('#gmCargoDesc')?.value.trim()||null,reservas=$('#gmCargoTodas')?.checked?GM.miembros.map(m=>m.reserva_id):[...document.querySelectorAll('.gmCargoReserva:checked')].map(x=>x.value);if(!reservas.length)return msg('Selecciona al menos una reserva.',1);if(cantidad<=0||monto<=0)return msg('Cantidad y monto unitario deben ser mayores que cero.',1);const total=Math.round(cantidad*monto*reservas.length),head=await sb.from('cargos_grupales').insert({grupo_id:id,tipo,descripcion:desc,cantidad_por_reserva:cantidad,monto_unitario:Math.round(monto),cantidad_reservas:reservas.length,total,reservas_ids:reservas}).select('id').single();if(head.error)return msg('No se pudo crear el cargo grupal: '+errTxt(head.error)+'. Ejecuta la migración SQL.txt.',1);const rows=reservas.map(reserva_id=>({reserva_id,tipo,descripcion:desc||'Cargo grupal',cantidad,monto_unitario:Math.round(monto),cargo_grupal_id:head.data.id})),ins=await sb.from('cargos').insert(rows);if(ins.error){await sb.from('cargos').delete().eq('cargo_grupal_id',head.data.id);await sb.from('cargos_grupales').delete().eq('id',head.data.id);return msg('No se pudo aplicar el cargo a las reservas: '+errTxt(ins.error),1)}await gmCargarCargos(id);msg('Cargo agregado: $'+total.toLocaleString('es-CL')+' CLP en '+reservas.length+' reserva(s).')}
-async function gmEliminarCargo(id,cargoId){if(!gmPuedeGestionarFinanzas())return msg('Solo gerencia y administración pueden eliminar cargos.',1);if(!await pmsConfirm('¿Eliminar este cargo grupal de todas las reservas seleccionadas?'))return;const a=await sb.from('cargos').delete().eq('cargo_grupal_id',cargoId);if(a.error)return msg('No se pudieron eliminar los cargos asociados: '+errTxt(a.error),1);const b=await sb.from('cargos_grupales').delete().eq('id',cargoId);if(b.error)return msg('Se eliminaron los cargos individuales, pero no el registro grupal: '+errTxt(b.error),1);await gmCargarCargos(id);msg('Cargo grupal eliminado.')}
-async function gmEliminarPagoCompartido(id,pagoId){if(!gmPuedeGestionarFinanzas())return msg('Solo gerencia y administración pueden eliminar pagos compartidos.',1);if(!await pmsConfirm('¿Eliminar este pago compartido y los pagos individuales que generó? Esta acción no se puede deshacer.'))return;const d=await sb.from('pagos_compartidos_distribucion').select('pago_id').eq('pago_compartido_id',pagoId);if(d.error)return msg('No se pudieron consultar las asignaciones: '+errTxt(d.error),1);const ids=[...new Set((d.data||[]).map(x=>x.pago_id).filter(Boolean))];if(ids.length){const p=await sb.from('pagos').delete().in('id',ids);if(p.error)return msg('No se pudieron eliminar los pagos individuales: '+errTxt(p.error),1)}const q=await sb.from('pagos_compartidos').delete().eq('id',pagoId);if(q.error)return msg('No se pudo eliminar el pago compartido: '+errTxt(q.error),1);await gmAbrirGrupo(id);msg('Pago compartido y sus asignaciones eliminados.')}
+function gmCalcularCargo(){const n=$('#gmCargoTodas')?.checked?GM.miembros.length:document.querySelectorAll('.gmCargoReserva:checked').length,q=Number($('#gmCargoCantidad')?.value)||0,m=Number($('#gmCargoMonto')?.value)||0,total=Math.round(q*m)*n*($('#gmCargoTipo')?.value==='descuento'?-1:1),out=$('#gmCargoTotal');if(out)out.textContent=($('#gmCargoTipo')?.value==='descuento'?'Descuento total: ':'Total calculado: ')+clp(Math.abs(total))+' ('+n+' reservas × '+q+' × '+clp(m)+')'}
+async function gmCargarCargos(id){const out=$('#gmCargosLista');if(!out)return;const q=await sb.from('cargos_grupales').select('id,tipo,descripcion,cantidad_por_reserva,monto_unitario,cantidad_reservas,total,reservas_ids,creado_en').eq('grupo_id',id).order('creado_en',{ascending:false});if(q.error){out.innerHTML='<p class="mu">No se pudieron cargar los cargos del grupo. '+esc(errTxt(q.error))+'</p>';return}GM.cargos=q.data||[];out.innerHTML=GM.cargos.map(c=>'<div class="cat"><b>'+esc(c.descripcion||c.tipo.replace(/_/g,' '))+'</b><div class="mu">'+esc(c.tipo.replace(/_/g,' '))+' · '+c.cantidad_reservas+' reservas × '+c.cantidad_por_reserva+' × '+clp(Math.abs(c.monto_unitario||0))+' = <b>'+(c.total<0?'−':'')+clp(Math.abs(c.total||0))+'</b></div>'+(gmPuedeGestionarFinanzas()?'<button class="r" data-id="'+c.id+'" data-grupo="'+id+'" onclick="bloquearBotonGuardado(this,&#39;Eliminando...&#39;,()=>gmEliminarCargo(this.dataset.grupo,this.dataset.id))"> Eliminar cargo</button>':'')+'</div>').join('')||'<p class="mu">Sin cargos grupales.</p>'}
+async function gmAgregarCargo(id){if(!gmPuedeGestionarFinanzas())return msg('Solo gerencia y administración pueden gestionar cargos grupales.',1);const cantidad=Number($('#gmCargoCantidad')?.value)||0,monto=Number($('#gmCargoMonto')?.value)||0,tipo=$('#gmCargoTipo')?.value,desc=$('#gmCargoDesc')?.value.trim()||null,reservas=$('#gmCargoTodas')?.checked?GM.miembros.map(m=>m.reserva_id):[...document.querySelectorAll('.gmCargoReserva:checked')].map(x=>x.value);if(!reservas.length)return msg('Selecciona al menos una reserva.',1);if(cantidad<=0||monto<=0)return msg('Cantidad y monto unitario deben ser mayores que cero.',1);const unitario=Math.round(monto)*(tipo==='descuento'?-1:1),porReserva=Math.round(cantidad*unitario),total=porReserva*reservas.length,head=await sb.from('cargos_grupales').insert({grupo_id:id,tipo,descripcion:desc,cantidad_por_reserva:cantidad,monto_unitario:unitario,cantidad_reservas:reservas.length,total,reservas_ids:reservas}).select('id').single();if(head.error)return msg('No se pudo crear el cargo grupal: '+errTxt(head.error),1);const rows=reservas.map(reserva_id=>({reserva_id,tipo,descripcion:desc||'Cargo grupal',cantidad,monto_unitario:unitario,cargo_grupal_id:head.data.id})),ins=await sb.from('cargos').insert(rows);if(ins.error){await sb.from('cargos').delete().eq('cargo_grupal_id',head.data.id);await sb.from('cargos_grupales').delete().eq('id',head.data.id);return msg('No se pudo aplicar el cargo a las reservas: '+errTxt(ins.error),1)}await gmCargarCargos(id);await refrescarSaldosGrid();$('#gmCargoMonto').value=0;$('#gmCargoDesc').value='';gmCalcularCargo();msg((tipo==='descuento'?'Descuento':'Cargo')+' aplicado: '+clp(Math.abs(total))+' en '+reservas.length+' reserva(s).')}
+async function gmEliminarCargo(id,cargoId){if(!gmPuedeGestionarFinanzas())return msg('Solo gerencia y administración pueden eliminar cargos.',1);const cg=(GM.cargos||[]).find(c=>c.id===cargoId);if(!await pmsDialog({title:'Eliminar '+(cg?.tipo==='descuento'?'descuento':'cargo')+' de grupo'+(cg?' de '+clp(Math.abs(cg.total)):''),message:(cg?(cg.descripcion||cg.tipo.replace(/_/g,' '))+' · ':'')+'Se quitará de '+(cg?.cantidad_reservas||'todas las')+' reservas del grupo. No se puede deshacer.',confirmLabel:'Eliminar cargo',cancelLabel:'Volver',peligro:true}))return;const b=await sb.from('cargos_grupales').delete().eq('id',cargoId);if(b.error)return msg('No se pudo eliminar el cargo grupal: '+errTxt(b.error),1);await gmCargarCargos(id);await refrescarSaldosGrid();msg('Cargo grupal eliminado.')}
+async function gmEliminarPagoCompartido(id,pagoId){if(!gmPuedeGestionarFinanzas())return msg('Solo gerencia y administración pueden eliminar pagos compartidos.',1);const pg=(GM.pagos||[]).find(p=>p.id===pagoId);if(!await pmsDialog({title:'Eliminar pago de grupo'+(pg?' de '+clp(pg.monto_clp):''),message:'Se eliminan también las partes que se registraron en cada reserva. No se puede deshacer.',confirmLabel:'Eliminar pago',cancelLabel:'Volver',peligro:true}))return;const d=await sb.from('pagos_compartidos_distribucion').select('pago_id').eq('pago_compartido_id',pagoId);if(d.error)return msg('No se pudieron consultar las asignaciones: '+errTxt(d.error),1);const ids=[...new Set((d.data||[]).map(x=>x.pago_id).filter(Boolean))];if(ids.length){const p=await sb.from('pagos').delete().in('id',ids);if(p.error)return msg('No se pudieron eliminar los pagos individuales: '+errTxt(p.error),1)}const q=await sb.from('pagos_compartidos').delete().eq('id',pagoId);if(q.error)return msg('No se pudo eliminar el pago compartido: '+errTxt(q.error),1);await gmAbrirGrupo(id);msg('Pago compartido y sus asignaciones eliminados.')}
 
-function gmCargoUi(id){const checks=GM.miembros.map((m,i)=>'<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" class="gmCargoReserva" value="'+m.reserva_id+'" checked onchange="gmCalcularCargo()"> Reserva '+(i+1)+' · '+esc(m.reserva?.uid_reserva||m.reserva_id)+' · '+esc(m.reserva?.huesped_nombre_copia||'Huésped')+'</label>').join('');return '<div class="sec c3"><h4 class="st">Cargos para el grupo</h4><p class="mu">Selecciona las reservas afectadas. El total se calcula como cantidad por reserva × monto unitario × número de reservas.</p><div class="g2"><label>Tipo de cargo<select id="gmCargoTipo">'+['check_in_temprano','check_out_tardio','estacionamiento','dano_penalizacion','minibar','lavanderia','desayuno','otro','descuento'].map(x=>'<option value="'+x+'">'+x.replace(/_/g,' ')+'</option>').join('')+'</select></label><label>Descripción<input id="gmCargoDesc" placeholder="Ej. Estacionamiento por noche"></label><label>Cantidad por reserva<input id="gmCargoCantidad" type="number" min="0.01" step="0.01" value="1" oninput="gmCalcularCargo()"></label><label>Monto unitario (CLP)<input id="gmCargoMonto" type="number" min="1" step="1" value="0" oninput="gmCalcularCargo()"></label></div><div style="padding:10px;border:1px solid var(--bd);border-radius:9px;margin:10px 0"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gmCargoTodas" checked onchange="gmCargoSeleccionCambio()"> Aplicar a todas las reservas</label><div id="gmCargoSelecciones" style="display:none;margin-top:8px">'+checks+'</div></div><div id="gmCargoTotal" class="al">Total calculado: $0 CLP</div>'+(gmPuedeGestionarFinanzas()?'<button class="p" data-id="'+id+'" onclick="bloquearBotonGuardado(this,&#39;Guardando...&#39;,()=>gmAgregarCargo(this.dataset.id))">＋ Agregar cargo al grupo</button>':'<p class="mu">Solo gerencia y administración pueden agregar o eliminar cargos.</p>')+'<h4 class="st" style="margin-top:14px">Cargos registrados</h4><div id="gmCargosLista">Cargando cargos…</div></div>'}
+function gmCargoUi(id){const checks=GM.miembros.map((m,i)=>'<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" class="gmCargoReserva" value="'+m.reserva_id+'" checked onchange="gmCalcularCargo()"> Reserva '+(i+1)+' · '+esc(m.reserva?.uid_reserva||m.reserva_id)+' · '+esc(m.reserva?.huesped_nombre_copia||'Huésped')+'</label>').join('');return '<div class="sec c3"><h4 class="st">Cargos para el grupo</h4><p class="mu">Selecciona las reservas afectadas. El total se calcula como cantidad por reserva × monto unitario × número de reservas.</p><div class="g2"><label>Tipo de cargo<select id="gmCargoTipo" onchange="gmCalcularCargo()">'+['check_in_temprano','check_out_tardio','estacionamiento','dano_penalizacion','minibar','lavanderia','desayuno','otro','descuento'].map(x=>'<option value="'+x+'">'+x.replace(/_/g,' ')+'</option>').join('')+'</select></label><label>Descripción<input id="gmCargoDesc" placeholder="Ej. Estacionamiento por noche"></label><label>Cantidad por reserva<input id="gmCargoCantidad" type="number" min="0.01" step="0.01" value="1" oninput="gmCalcularCargo()"></label><label>Monto unitario (CLP)<input id="gmCargoMonto" type="number" min="1" step="1" value="0" oninput="gmCalcularCargo()"></label></div><div style="padding:10px;border:1px solid var(--bd);border-radius:9px;margin:10px 0"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gmCargoTodas" checked onchange="gmCargoSeleccionCambio()"> Aplicar a todas las reservas</label><div id="gmCargoSelecciones" style="display:none;margin-top:8px">'+checks+'</div></div><div id="gmCargoTotal" class="al">Total calculado: $0 CLP</div>'+(gmPuedeGestionarFinanzas()?'<button class="p" data-id="'+id+'" onclick="bloquearBotonGuardado(this,&#39;Guardando...&#39;,()=>gmAgregarCargo(this.dataset.id))">＋ Agregar cargo al grupo</button>':'<p class="mu">Solo gerencia y administración pueden agregar o eliminar cargos.</p>')+'<h4 class="st" style="margin-top:14px">Cargos registrados</h4><div id="gmCargosLista">Cargando cargos…</div></div>'}
 async function gmGuardarNotasGrupo(id){
  const miembros=GM.miembros.filter(m=>m.reserva?.id),obs=$('#gmAccionObs')?.value.trim()||'',reclamo=$('#gmAccionReclamo')?.value.trim()||'';
  if(!obs&&!reclamo)return msg('Escribe una observación o reclamo antes de guardar.',1);
