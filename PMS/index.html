@@ -105,6 +105,7 @@ label{display:grid;gap:2px;font-size:12px;color:var(--mu)}
 #pmsNativeDialog .pnd-field{display:block;width:100%;min-height:110px;box-sizing:border-box;resize:vertical;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:0}
 #pmsNativeDialog .pnd-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
 #pmsNativeDialog .pnd-actions button{min-width:92px}
+#mo .rw.sin-guardar{outline:2px solid #d97706;outline-offset:2px;border-radius:8px}#mo .rw.sin-guardar .admin-field-action>span::after{content:' · Sin guardar';color:#b45309;font-weight:700}
 @media(max-width:560px){#pmsNativeDialog{padding:10px}#pmsNativeDialog .pnd-card{padding:16px}#pmsNativeDialog .pnd-actions button{flex:1}}
 
 .lim{font-size:12px;font-weight:700}
@@ -1149,7 +1150,9 @@ const puedeVerEdificio=id=>!!id&&(rolVeTodosEdificios()||S.permisosEdificios.has
 const puedeVerEdificioNombre=n=>!!n&&S.edificiosPermitidos.some(e=>e.nombre===n);
 const EDIT_FIELDS=[['guest_name','Nombre del huésped'],['guest_document','Documento / DNI'],['guest_contact','Teléfono, correo y nacionalidad'],['status','Estado de reserva'],['dates','Fechas de entrada / salida'],['building_category_unit','Edificio, categoría y unidad'],['rate','Tarifa por noche'],['price_other','Otro del precio'],['total','Total de la reserva'],['parking_nights','Fechas de estacionamiento'],['channel','Canal y código externo'],['occupancy','Adultos y menores'],['vehicle','Vehículo y estacionamiento'],['observations','Observaciones']];
 const rolNormalizado=r=>String(r||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const esRecepcion=()=>rolNormalizado(S.perfil?.rol)==='recepcion';const esAdminPlus=rol=>['administracion','gerencia','sysadmin','system_admin','systemadmin'].includes(rolNormalizado(rol).replace(/[\s-]+/g,'_'));const puedeEditarCampo=k=>esAdminPlus(S.perfil?.rol)||esRecepcion()||S.permisosEdicion.has(k);
-const errTxt=e=>e.code==='23P01'?'La unidad ya está ocupada en esas fechas':e.message;
+const esErrorRed=e=>!!e&&!(e.code&&e.code!=='0')&&/failed to fetch|networkerror|load failed|fetch failed|network request/i.test(String(e.message||e));
+const AVISO_CORTE='Se cortó la conexión al guardar. Vuelve a pulsar Guardar: el sistema comprueba si ya quedó y no la duplica.';
+const errTxt=e=>e.code==='23P01'?'La unidad ya está ocupada en esas fechas':esErrorRed(e)?'Sin conexión con el servidor. Revisa internet y vuelve a intentar.':e.message;
 const er=(e,ok)=>e?msg(errTxt(e),1):msg(ok);
 function normalizarHoraValor(valor){
  const s=String(valor??'').trim();if(!s)return '';
@@ -1222,9 +1225,9 @@ function protegerBotonesMutacion(raiz=document){
 protegerBotonesMutacion();
 const OBSERVADOR_BOTONES_MUTACION=new MutationObserver(mutations=>{for(const m of mutations)for(const node of m.addedNodes)if(node.nodeType===1)protegerBotonesMutacion(node)});
 OBSERVADOR_BOTONES_MUTACION.observe(document.body,{childList:true,subtree:true});
-function msg(t,err){const m=$('#ms');m.textContent=t;m.style.background=err?'#b91c1c':'#111';m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',4500)}
+function msg(t,err){const m=$('#ms');t=String(t??'').replace(/(TypeError: )?(Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)/g,'Sin conexión con el servidor. Revisa internet y vuelve a intentar.');m.textContent=t;m.style.background=err?'#b91c1c':'#111';m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',4500)}
 // Diálogo reutilizable con el estilo de Reclamos/Sugerencias. Cancelar nunca ejecuta la acción.
-function pmsDialog({title='Confirmar acción',message='',kind='confirm',value='',confirmLabel='Continuar',requiredText=null}){
+function pmsDialog({title='Confirmar acción',message='',kind='confirm',value='',confirmLabel='Continuar',cancelLabel='Cancelar',requiredText=null}){
  return new Promise(resolve=>{
   const old=document.getElementById('pmsNativeDialog');if(old)old.remove();
   const overlay=document.createElement('div');overlay.id='pmsNativeDialog';
@@ -1238,7 +1241,7 @@ function pmsDialog({title='Confirmar acción',message='',kind='confirm',value=''
    field=document.createElement('textarea');field.className='pnd-field';field.value=String(value??'');field.setAttribute('aria-label',String(message||title));field.placeholder='Escribe aquí…';box.appendChild(field);
   }
   const actions=document.createElement('div');actions.className='pnd-actions';
-  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancelar';
+  const cancel=document.createElement('button');cancel.type='button';cancel.textContent=cancelLabel;
   const accept=document.createElement('button');accept.type='button';accept.className='p';accept.textContent=confirmLabel;
   actions.append(cancel,accept);card.append(heading,box,actions);overlay.appendChild(card);document.body.appendChild(overlay);
   let finished=false;
@@ -1488,19 +1491,19 @@ async function actualizarRealtime(tabla){
   if(solo('pagos','pagos_motivos','cargos')){
    await refrescarSaldosGrid();
    if($('#hosp').style.display==='flex')await hosCargar();
-   if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id);
+   if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id,{vivo:true});
    return;
   }
   // Cambios de huéspedes, acompañantes y notas solo afectan la ficha abierta.
   // No deben forzar una recarga del calendario completo.
   if(solo('huespedes','acompanantes','notas_huesped')){
-   if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id);
+   if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id,{vivo:true});
    return;
   }
   // Cambios de fechas de estacionamiento no exigen recargar todo el calendario.
   if(solo('estacionamiento_reserva_fechas')){
    if($('#est').style.display==='flex')await estCargar();
-   if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id);
+   if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id,{vivo:true});
    return;
   }
 
@@ -1512,7 +1515,7 @@ async function actualizarRealtime(tabla){
   if($('#hosp').style.display==='flex'&&tiene('reservas','unidades','edificios','perfiles','perfiles_edificios'))await hosCargar();
   if($('#cat').style.display==='flex'&&tiene('unidades','edificios'))await catDibujar();
   if($('#aud').style.display==='flex'&&tiene('reservas','pagos','cargos','limpieza','unidades'))await audCargar(true);
-  if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id);
+  if(detallePuedeActualizarseSinPerderEdicion())await abrirDr(S.cur.id,{vivo:true});
  }finally{
   RT.working=false;
   drenarRealtime();
@@ -1521,7 +1524,7 @@ async function actualizarRealtime(tabla){
 
 function protegerMutacionesRealtime(){
  const nombres=[
-  'guardarNueva','guardarEditorReserva','marcarPagadaHistorica','guardarPermisosEdicion','guardarCambiosReservaDetalle','accion',
+  'guardarNueva','rmGuardar','ejecutarExtensionEstadia','guardarEditorReserva','marcarPagadaHistorica','guardarPermisosEdicion','guardarCambiosReservaDetalle','accion',
   'guardarReclamo','hacerCheckOut','guardarR','guardarG','notaNueva','addAc','delAc','addCargo','addPago',
   'cambiarLimp','marcarSucia','gd','nw','guardarRanking','gCfg','guardarPermisos','borrarU',
   'addGarantia','omitirGarantia','reactivarGarantia','moverReserva','extenderReservaDesdeArrastre','gAplicar','gQuitarFecha','gDet',
@@ -1893,7 +1896,7 @@ async function cargar(op={}){
 function esVistaMovil(){return !!(window.matchMedia&&window.matchMedia('(max-width: 900px)').matches)}
 function actualizarModoMovil(){const m=esVistaMovil()&&!!S.perfil&&rolNormalizado(S.perfil.rol)!=='limpieza';document.body.classList.toggle('mobile-pms',m);const d=$('#mobileDate');if(d)d.value=S.vista||hoyStr()}
 function mobileIrFecha(v){
- if(!v)return;
+ if(!fechaRazonable(v))return;
  if(esRecepcion()&&v<(S.recepMin||S.ini)){
   const d=$('#mobileDate');if(d)d.value=S.vista||hoyStr();
   return msg('Recepción no puede desplazarse antes del rango inicial cargado.',1);
@@ -2183,7 +2186,7 @@ async function ampliarVentanaCalendario(dir){
   requestAnimationFrame(revisarBordeCalendario);
 }
 }
-function cambiarFechaGrid(v){
+function cambiarFechaGrid(v){if(v&&!fechaRazonable(v))return;
  if(!v)return;
  const hoy=hoyStr();
  if(esRecepcion()&&v<(S.recepMin||addD(hoy,-30))){ $('#hf').value=S.vista||hoy; return msg('Recepción no puede seleccionar fechas anteriores a la carga inicial.',1); }
@@ -2210,8 +2213,56 @@ function revisarBordeCalendario(){
 // El navegador hace el desplazamiento horizontal de forma nativa porque #gw tiene overflow-x:auto.
 // Shift+Wheel, deltaX de trackpad y scroll horizontal del mouse pasan directamente al compositor.
 $('#gw').addEventListener('scroll',programarRevisionBorde,{passive:true});
-$('#mo').onclick=e=>{if(e.target.id==='mo')cerrar()};
-const cerrar=()=>{$('#mo').classList.remove('stats-full','admin-full','individual-reservation');$('#mo').style.display='none';if(PT){const f=PT;PT=null;f(null)}if(A.open){A.open=false;cargar()}};
+// v3.18.0 · No perder lo escrito: las ventanas con formulario preguntan antes de descartar.
+const MO_FORM=['#irSaveButton','#rmNombre','#recTxt','#er_nombre'];
+let MO_TOCADO=null,MO_ABAJO=false;
+const moFormActual=()=>$('#mo').style.display==='grid'?MO_FORM.find(x=>$('#mo').querySelector(x))||null:null;
+const tarifasSinGuardar=()=>document.querySelectorAll('#mo .rw.sin-guardar').length;
+function moSucio(){const f=moFormActual();return tarifasSinGuardar()>0||!!f&&(MO_TOCADO===f||(f==='#irSaveButton'&&!!N.h)||(f==='#rmNombre'&&RM.rows.length>1))}
+function drSucio(){return $('#dr').style.display==='block'&&!!S.cur?.id&&!!$('#gname')&&formularioReservaModificado(S.cur.id)}
+const preguntarDescartar=m=>pmsDialog({title:'¿Descartar lo escrito?',message:m||'Hay cambios sin guardar. Si cierras ahora, se pierden.',confirmLabel:'Descartar',cancelLabel:'Seguir editando'});
+async function pedirCerrar(){if(moSucio()&&!await preguntarDescartar())return false;cerrar();return true}
+async function pedirCerrarDr(){if(drSucio()&&!await preguntarDescartar())return false;cerrarDr();return true}
+for(const ev of ['input','change'])$('#mo').addEventListener(ev,e=>{if(e.isTrusted&&!e.target.matches('#nq,#rmGHbuscar,.rm-q'))MO_TOCADO=moFormActual()});
+$('#mo').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const cierra=b.getAttribute('onclick')==='cerrar()',cambiaSeccion=b.classList.contains('admin-nav-btn')&&tarifasSinGuardar()>0;
+ if(!(cierra||cambiaSeccion)||!moSucio())return;
+ e.preventDefault();e.stopImmediatePropagation();
+ preguntarDescartar().then(ok=>{if(!ok)return;document.querySelectorAll('#mo .sin-guardar').forEach(x=>x.classList.remove('sin-guardar'));if(cierra)cerrar();else b.click()});
+},true);
+// Las acciones del menú «Más acciones» vuelven a cargar la ficha: avisar antes de perder lo escrito.
+$('#dr').addEventListener('click',e=>{
+ const b=e.target.closest('.dr-sec');if(!b||!drSucio())return;
+ e.preventDefault();e.stopImmediatePropagation();cerrarMenus();
+ preguntarDescartar('Hay cambios sin guardar en la ficha. Guárdalos primero, o descártalos para continuar.').then(ok=>{if(!ok)return;const id=S.cur.id,accionMenu=b.getAttribute('onclick');RESERVA_FORM_BASELINE=null;abrirDr(id,{descartar:true}).then(()=>{const n=[...document.querySelectorAll('#dr .dr-sec')].find(x=>x.getAttribute('onclick')===accionMenu);if(n&&S.cur?.id===id)n.click()})});
+},true);
+// El clic fuera solo cierra si empezó fuera: seleccionar texto arrastrando ya no cierra la ventana.
+$('#mo').addEventListener('pointerdown',e=>{MO_ABAJO=e.target.id==='mo'});
+$('#mo').onclick=e=>{if(e.target.id==='mo'&&MO_ABAJO)pedirCerrar()};
+window.addEventListener('beforeunload',e=>{if(moSucio()||drSucio()){e.preventDefault();e.returnValue=''}});
+// Botón «atrás»: cierra primero la ventana de arriba en vez de salir del PMS.
+function capaSuperior(){
+ const v=(id,d)=>$(id)&&$(id).style.display===d;
+ const dialogo=document.getElementById('pmsNativeDialog');if(dialogo)return()=>dialogo.querySelector('.pnd-actions button').click();
+ if(v('#politicasLinkModal','grid')||v('#politicasLinkModal','flex'))return()=>cerrarModalPoliticasLink();
+ if($('#us-drawer-overlay'))return()=>cerrarDrawerUsuario();
+ if($('#mobileMenuSheet')?.classList.contains('open'))return()=>$('#mobileMenuSheet').classList.remove('open');
+ if(v('#gal','flex'))return()=>galCerrar();
+ if(v('#mo','grid'))return()=>pedirCerrar();
+ if(v('#dr','block'))return()=>pedirCerrarDr();
+ if(v('#aud','flex'))return()=>cerrarAud();
+ if(v('#hue','flex'))return()=>cerrarHuespedes();
+ if(v('#hosp','flex'))return()=>cerrarHospedados();
+ if(v('#cat','flex'))return()=>cerrarCatalogo();
+ if(v('#est','flex'))return()=>cerrarEst();
+ return null;
+}
+const marcaAtras=()=>{if(S.perfil&&!history.state?.pmsCapa&&capaSuperior())history.pushState({pmsCapa:1},'')};
+document.addEventListener('click',()=>setTimeout(marcaAtras,0));
+window.addEventListener('popstate',()=>{const c=S.perfil&&capaSuperior();if(!c)return;history.pushState({pmsCapa:1},'');c()});
+const cerrar=()=>{$('#mo').classList.remove('stats-full','admin-full','individual-reservation');$('#mo').style.display='none';MO_TOCADO=null;if(PT){const f=PT;PT=null;f(null)}if(A.open){A.open=false;cargar()}};
+let DR_BASE={},DR_FILA=null,DR_SEQ=0;
 let RESERVA_FORM_BASELINE_ID=null,RESERVA_FORM_BASELINE=null;
 function firmaFormularioReserva(){
  return JSON.stringify([...document.querySelectorAll('#dr input,#dr select,#dr textarea')].map((el,i)=>({
@@ -2225,18 +2276,23 @@ function firmaFormularioReserva(){
 function registrarFirmaFormularioReserva(id){
  RESERVA_FORM_BASELINE_ID=id;
  RESERVA_FORM_BASELINE=firmaFormularioReserva();
+ DR_BASE={};document.querySelectorAll('#dr input[id],#dr select[id]').forEach(el=>DR_BASE[el.id]=el.type==='checkbox'?el.checked:el.value);
 }
 function formularioReservaModificado(id){
  if(RESERVA_FORM_BASELINE_ID!==id||RESERVA_FORM_BASELINE===null)return true;
  return firmaFormularioReserva()!==RESERVA_FORM_BASELINE;
 }
-const cerrarDr=()=>{$('#dr').style.display='none';RESERVA_FORM_BASELINE_ID=null;RESERVA_FORM_BASELINE=null;if($('#est').style.display==='flex')estCargar()};
+const cerrarDr=()=>{DR_SEQ++;$('#dr').style.display='none';RESERVA_FORM_BASELINE_ID=null;RESERVA_FORM_BASELINE=null;if($('#est').style.display==='flex')estCargar()};
 
+// Al escribir el año con el teclado, el campo entrega «0002-01-05»: no calcular hasta que la fecha tenga sentido.
+const MAX_NOCHES=730;
+const fechaRazonable=f=>/^\d{4}-\d{2}-\d{2}$/.test(f||'')&&f>='2020-01-01'&&f<'2100-01-01';
+const fechasRazonables=(a,b)=>fechaRazonable(a)&&fechaRazonable(b)&&b>a&&diff(a,b)<=MAX_NOCHES;
 function sincronizarPrecio(totalId,tarifaId,entId,salId,origen){
  const total=$('#'+totalId),tarifa=$('#'+tarifaId),ent=$('#'+entId)?.value,sal=$('#'+salId)?.value;
  if(!total||!tarifa||!ent||!sal)return;
  const noches=diff(ent,sal);
- if(noches<=0)return;
+ if(noches<=0||!fechasRazonables(ent,sal))return;
  if(origen==='total'){
   const v=parseFloat(total.value); if(Number.isFinite(v)) tarifa.value=(v/noches).toFixed(0);
  }else{
@@ -2253,32 +2309,36 @@ function instalarSincronizacionPrecios(totalId,tarifaId,entId,salId){
 }
 // ---------- Reserva múltiple / grupo v2.9.6 ----------
 let RM={rows:[],next:1,cache:{},alternativas:{},group:{nombre:'',obs:'',pagoActivo:false,metodo:'efectivo',moneda:'CLP',monto:0,cambio:900,transaccion:'',referencia:''}};
-function rmNuevoRow(){return {id:RM.next++,ed:'',cat:'',unidad:'',e:RM.group?.entrada||hoyStr(),s:RM.group?.salida||addD(hoyStr(),1),usarFechasGrupo:true,usarHuespedGrupo:true,canal:'directo',ref:'',hid:'',n:'',docTipo:'rut',doc:'',t:'',email:'',nat:'',city:'',a:1,m:0,tarifa:0,total:0,otro:0,horaE:'',horaS:'',parking:false,parkingFechas:[],modelo:'',patente:'',noMover:false,obs:'',pago:0,plan:[],permitirSobrecupo:false}}
+function rmNuevoRow(){return {id:RM.next++,rid:crypto.randomUUID(),ed:'',cat:'',unidad:'',e:RM.group?.entrada||hoyStr(),s:RM.group?.salida||addD(hoyStr(),1),usarFechasGrupo:true,usarHuespedGrupo:true,canal:'directo',ref:'',hid:'',n:'',docTipo:'rut',doc:'',t:'',email:'',nat:'',city:'',a:1,m:0,tarifa:0,total:0,otro:0,horaE:'',horaS:'',parking:false,parkingFechas:[],modelo:'',patente:'',noMover:false,obs:'',pago:0,plan:[],permitirSobrecupo:false}}
 function rmE(x){return esc(x==null?'':String(x))}
 function rmCapturar(){if($('#rmNombre')){RM.group.nombre=$('#rmNombre').value;RM.group.obs=$('#rmObsGrupo').value;RM.group.canal=$('#rmCanalGrupo')?.value||'directo';RM.group.ref=$('#rmCodigoExternoGrupo')?.value.trim()||'';RM.group.pagoActivo=$('#rmPagoActivo').checked;RM.group.metodo=$('#rmMetodo').value;RM.group.moneda=$('#rmMoneda').value;RM.group.monto=$('#rmMonto').value;RM.group.cambio=$('#rmCambio').value;RM.group.transaccion=$('#rmTransaccion').value;RM.group.referencia=$('#rmReferencia').value;RM.group.entrada=$('#rmFechaGrupoEntrada').value;RM.group.salida=$('#rmFechaGrupoSalida').value;RM.group.huesped={id:$('#rmGHid').value||null,nombre:$('#rmGHnombre').value.trim(),docTipo:$('#rmGHtipo').value,doc:$('#rmGHdoc').value.trim(),telefono:$('#rmGHtel').value.trim(),email:$('#rmGHemail').value.trim(),nat:$('#rmGHnat').value.trim(),city:$('#rmGHcity').value.trim()}}document.querySelectorAll('.rm-row').forEach(el=>{const r=RM.rows.find(x=>x.id===+el.dataset.rm);if(!r)return;const g=s=>el.querySelector(s);r.usarFechasGrupo=g('.rm-use-group-dates').checked;r.usarHuespedGrupo=g('.rm-use-group-guest').checked;r.ed=g('.rm-ed').value;r.cat=g('.rm-cat').value;r.unidad=g('.rm-unidad').value;if(!r.usarFechasGrupo){r.e=g('.rm-e').value;r.s=g('.rm-s').value}r.canal=$('#rmCanalGrupo')?.value||'directo';r.ref=$('#rmCodigoExternoGrupo')?.value.trim()||'';if(!r.usarHuespedGrupo){r.hid=g('.rm-hid').value;r.n=g('.rm-n').value.trim();r.docTipo=g('.rm-doctipo').value;r.doc=g('.rm-doc').value.trim();r.t=g('.rm-tel').value.trim();r.email=g('.rm-email').value.trim();r.nat=g('.rm-nat').value.trim();r.city=g('.rm-city').value.trim()}r.a=Number(g('.rm-a').value);r.m=Number(g('.rm-m').value);r.tarifa=Number(g('.rm-tarifa').value)||0;r.total=Number(g('.rm-total').value)||0;r.otro=Number(g('.rm-otro').value)||0;r.horaE=g('.rm-horae').value.trim();r.horaS=g('.rm-horas').value.trim();r.parking=g('.rm-parking').checked;r.parkingFechas=[...el.querySelectorAll('.rm-pdate:checked')].map(x=>x.value);r.modelo=g('.rm-modelo').value.trim();r.patente=g('.rm-patente').value.trim();r.noMover=g('.rm-nomover').checked;r.obs=g('.rm-obs').value.trim();r.pago=Number(g('.rm-pago').value)||0})}
 function rmOpts(items,val,placeholder){return '<option value="">'+placeholder+'</option>'+items.map(([id,n])=>'<option value="'+rmE(id)+'" '+(String(val)===String(id)?'selected':'')+'>'+rmE(n)+'</option>').join('')}
 function rmRowHtml(r){const eds=S.edificiosPermitidos||S.edificios||[],cats=Object.entries(S.tipos||{}).filter(([id])=>(S.unidades||[]).some(u=>u.activo!==false&&String(u.tipo_unidad_id)===String(id)&&(!r.ed||String(u.edificio_id)===String(r.ed)))).map(([id,t])=>[id,t.nombre]),us=(S.unidades||[]).filter(u=>u.activo!==false&&(!r.ed||String(u.edificio_id)===String(r.ed))&&(!r.cat||String(u.tipo_unidad_id)===String(r.cat)));const uopts='<option value="__auto__" '+(r.unidad==='__auto__'?'selected':'')+'> Asignar automáticamente</option><option value="">Seleccionar unidad manualmente</option>'+us.map(u=>'<option value="'+rmE(u.id)+'" '+(String(r.unidad)===String(u.id)?'selected':'')+'>'+rmE((u.edificios?.nombre?u.edificios.nombre+' · ':'')+u.codigo)+'</option>').join('');const chans=[['directo','Directo'],['booking','Booking.com'],['expedia','Expedia'],['airbnb','Airbnb'],['otro','Otro']],docs=[['rut','RUT'],['pasaporte','Pasaporte'],['dni','DNI'],['otro','Otro']];let dates=[];if(r.e&&r.s&&r.s>r.e){let d=r.e;for(let i=0;i<400&&d<r.s;i++,d=addD(d,1))dates.push(d)}const picked=r.parkingFechas?.length?r.parkingFechas:dates;return '<section class="sec c3 rm-row" data-rm="'+r.id+'"><div class="rm-rowhead"><h4 class="st" style="margin:0">Reserva '+(RM.rows.indexOf(r)+1)+'</h4><div><button onclick="rmDuplicar('+r.id+')">▣ Duplicar</button> <button onclick="rmBuscarAlternativas('+r.id+')">Disponibilidad</button> <button onclick="rmQuitar('+r.id+')" '+(RM.rows.length<=1?'disabled':'')+'>Quitar</button></div></div>'+
-'<div class="g2" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;flex-direction:row"><input class="rm-use-group-dates" type="checkbox" '+(r.usarFechasGrupo!==false?'checked':'')+' onchange="rmToggleFechasGrupo('+r.id+')"> Usar fechas comunes del grupo</label><label style="display:flex;gap:6px;align-items:center;flex-direction:row"><input class="rm-use-group-guest" type="checkbox" '+(r.usarHuespedGrupo!==false?'checked':'')+' onchange="rmToggleHuespedGrupo('+r.id+')"> Usar huésped principal del grupo</label><label>Edificio<select class="rm-ed" onchange="rmFiltros('+r.id+')">'+rmOpts(eds.map(e=>[e.id,e.nombre]),r.ed,'Seleccionar edificio')+'</select></label><label>Categoría<select class="rm-cat" onchange="rmFiltros('+r.id+')">'+rmOpts(cats,r.cat,'Seleccionar categoría')+'</select></label><label>Unidad<select class="rm-unidad">'+uopts+'</select></label><label>Entrada<input class="rm-e" type="date" value="'+rmE(r.usarFechasGrupo!==false?(RM.group.entrada||r.e):r.e)+'" '+(r.usarFechasGrupo!==false?'disabled':'')+' onchange="rmFechas('+r.id+')"></label><label>Salida<input class="rm-s" type="date" value="'+rmE(r.usarFechasGrupo!==false?(RM.group.salida||r.s):r.s)+'" '+(r.usarFechasGrupo!==false?'disabled':'')+' onchange="rmFechas('+r.id+')"></label></div>'+
+'<div class="g2" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;flex-direction:row"><input class="rm-use-group-dates" type="checkbox" '+(r.usarFechasGrupo!==false?'checked':'')+' onchange="rmToggleFechasGrupo('+r.id+')"> Usar fechas comunes del grupo</label><label style="display:flex;gap:6px;align-items:center;flex-direction:row"><input class="rm-use-group-guest" type="checkbox" '+(r.usarHuespedGrupo!==false?'checked':'')+' onchange="rmToggleHuespedGrupo('+r.id+')"> Usar huésped principal del grupo</label><label>Edificio<select class="rm-ed" onchange="rmFiltros('+r.id+')">'+rmOpts(eds.map(e=>[e.id,e.nombre]),r.ed,'Seleccionar edificio')+'</select></label><label>Categoría<select class="rm-cat" onchange="rmFiltros('+r.id+')">'+rmOpts(cats,r.cat,'Seleccionar categoría')+'</select></label><label>Unidad<select class="rm-unidad" onchange="rmUnidadElegida('+r.id+')">'+uopts+'</select></label><label>Entrada<input class="rm-e" type="date" value="'+rmE(r.usarFechasGrupo!==false?(RM.group.entrada||r.e):r.e)+'" '+(r.usarFechasGrupo!==false?'disabled':'')+' onchange="rmFechas('+r.id+')"></label><label>Salida<input class="rm-s" type="date" value="'+rmE(r.usarFechasGrupo!==false?(RM.group.salida||r.s):r.s)+'" '+(r.usarFechasGrupo!==false?'disabled':'')+' onchange="rmFechas('+r.id+')"></label></div>'+
 '<div class="sec c1 rm-guest-fields" style="margin-top:12px;display:'+(r.usarHuespedGrupo!==false?'none':'block')+'"><h4 class="st"> Huésped distinto para esta unidad</h4><input class="rm-q" style="width:100%;box-sizing:border-box" placeholder="Buscar huésped frecuente por nombre o documento" oninput="rmBuscarH('+r.id+')"><div class="rm-list" style="margin-top:5px"></div><input type="hidden" class="rm-hid" value="'+rmE(r.hid)+'"><div class="g2" style="margin-top:8px"><label>Nombre completo<input class="rm-n" value="'+rmE(r.n)+'" required></label><label>Tipo de documento<select class="rm-doctipo">'+rmOpts(docs,r.docTipo,'Seleccionar tipo')+'</select></label><label>N.º documento<input class="rm-doc" value="'+rmE(r.doc)+'"></label><label>Teléfono<input class="rm-tel" value="'+rmE(r.t)+'"></label><label>Correo<input class="rm-email" type="email" value="'+rmE(r.email)+'"></label><label>Nacionalidad<input class="rm-nat" value="'+rmE(r.nat)+'"></label><label>Ciudad de origen<input class="rm-city" value="'+rmE(r.city)+'"></label></div><div class="rm-antecedentes mu" style="margin-top:5px"></div></div>'+
 '<div class="sec c2" style="margin-top:12px"><h4 class="st"> Datos de esta reserva</h4><div class="g2"><label>Adultos<input class="rm-a" type="number" min="1" value="'+rmE(r.a)+'"></label><label>Menores<input class="rm-m" type="number" min="0" value="'+rmE(r.m)+'"></label><label>Tarifa por noche CLP<input class="rm-tarifa" type="number" min="0" value="'+rmE(r.tarifa)+'" oninput="rmPrecio('+r.id+',\'tarifa\')"></label><label>Total estadía CLP<input class="rm-total" type="number" min="0" value="'+rmE(r.total)+'" oninput="rmPrecio('+r.id+',\'total\')"></label><label>Otro total / cargo adicional CLP<input class="rm-otro" type="number" min="0" value="'+rmE(r.otro)+'"></label><label>Hora aproximada llegada<input class="rm-horae" maxlength="5" inputmode="numeric" placeholder="HH:MM" value="'+rmE(r.horaE)+'" oninput="rmHora(this)"></label><label>Hora aproximada salida<input class="rm-horas" maxlength="5" inputmode="numeric" placeholder="HH:MM" value="'+rmE(r.horaS)+'" oninput="rmHora(this)"></label></div>'+
 '<label style="display:flex;gap:7px;align-items:center;flex-direction:row;margin-top:9px"><input class="rm-parking" type="checkbox" '+(r.parking?'checked':'')+' onchange="rmToggleParking('+r.id+')"> Usa estacionamiento</label><div class="rm-parking-box" style="display:'+(r.parking?'block':'none')+';margin-top:8px"><div class="mu">Fechas exactas de estacionamiento</div><div class="ns rm-pdates" style="margin-top:6px">'+dates.map(d=>'<label class="nd"><input class="rm-pdate" type="checkbox" value="'+d+'" '+(picked.includes(d)?'checked':'')+'><span>'+d.slice(8,10)+'/'+d.slice(5,7)+'</span></label>').join('')+'</div><div class="g2" style="margin-top:8px"><label>Modelo vehículo<input class="rm-modelo" value="'+rmE(r.modelo)+'"></label><label>Patente<input class="rm-patente" value="'+rmE(r.patente)+'"></label></div></div><label style="display:flex;gap:7px;align-items:center;flex-direction:row;margin-top:9px"><input class="rm-nomover" type="checkbox" '+(r.noMover?'checked':'')+'> No mover esta reserva automáticamente</label><label style="margin-top:9px">Observaciones<textarea class="rm-obs" rows="2">'+rmE(r.obs)+'</textarea></label><label style="margin-top:9px">Parte del pago compartido asignada (CLP)<input class="rm-pago" type="number" min="0" value="'+rmE(r.pago)+'" oninput="rmPagoResumen()"></label><div class="rm-alternativas" style="margin-top:8px"></div></div></section>'}
-function abrirReservaMultiple(){const e=hoyStr(),s=addD(e,1);RM={rows:[],next:1,cache:{},alternativas:{},group:{nombre:'Reserva grupal '+new Date().toLocaleDateString('es-CL'),obs:'',entrada:e,salida:s,huesped:{id:'',nombre:'',docTipo:'rut',doc:'',telefono:'',email:'',nat:'',city:''},pagoActivo:false,metodo:'efectivo',moneda:'CLP',monto:0,cambio:900,transaccion:'',referencia:''}};RM.rows=[rmNuevoRow()];rmDibujar()}
+function abrirReservaMultiple(){const e=hoyStr(),s=addD(e,1);RM={rows:[],next:1,cache:{},alternativas:{},group:{nombre:'Reserva grupal '+new Date().toLocaleDateString('es-CL'),obs:'',entrada:e,salida:s,huesped:{id:'',nombre:'',docTipo:'rut',doc:'',telefono:'',email:'',nat:'',city:''},pagoActivo:false,metodo:'efectivo',moneda:'CLP',monto:0,cambio:900,transaccion:'',referencia:''}};RM.rows=[rmNuevoRow()];MO_TOCADO=null;rmDibujar()}
 function rmDibujar(){$('#mo').innerHTML='<div class="rm-shell"><div class="rm-head"><div><h3 style="margin:0">Reservas de grupo</h3><p class="mu">Rellena una reserva y usa «Duplicar» para reutilizar sus datos. Fechas y huésped se comparten por defecto.</p></div><button onclick="cerrar()">Cerrar</button></div><div class="rm-workspace"><aside class="rm-sidebar"><label class="sec c3" style="margin-top:10px">Nombre del grupo<input id="rmNombre" value="'+rmE(RM.group.nombre||'Reserva grupal')+'"></label><div class="sec c3 rm-shared rm-global-channel"><h4 class="st">Canal de reserva (para todo el grupo)</h4><div class="g2"><label>Canal<select id="rmCanalGrupo" onchange="rmSyncRef()">'+rmOpts([['directo','Directo'],['booking','Booking.com'],['expedia','Expedia'],['airbnb','Airbnb'],['otro','Otro']],RM.group.canal||'directo','Seleccionar canal')+'</select></label><label>Código externo global<input id="rmCodigoExternoGrupo" value="'+rmE(RM.group.ref||'')+'" placeholder="Código del canal para todas las reservas" oninput="rmCapturar()"></label></div><p class="mu">El canal y su código se guardan a nivel de grupo y se aplican a todas sus reservas.</p></div><div class="sec c3 rm-shared" style="margin-top:10px"><h4 class="st">1. Estadía común</h4><div class="g2"><label>Entrada para todas las unidades<input id="rmFechaGrupoEntrada" type="date" value="'+rmE(RM.group.entrada||hoyStr())+'" onchange="rmAplicarFechasGrupo()"></label><label>Salida para todas las unidades<input id="rmFechaGrupoSalida" type="date" value="'+rmE(RM.group.salida||addD(hoyStr(),1))+'" onchange="rmAplicarFechasGrupo()"></label></div><p class="mu">Las unidades usan estas fechas por defecto. Activa “fechas diferentes” solo en las unidades que lo necesiten.</p></div><div class="sec c3 rm-shared"><h4 class="st">2. Huésped principal (se reutiliza automáticamente)</h4><input id="rmGHbuscar" style="width:100%;box-sizing:border-box" placeholder="Buscar huésped frecuente por nombre o documento (una sola vez)" oninput="rmBuscarHuespedGrupo()"><div id="rmGHresultados" style="margin-top:5px"></div><button type="button" style="margin-top:6px" onclick="rmCrearHuespedGrupo()">＋ Crear huésped nuevo</button><div id="rmGHmodo" class="mu" style="margin-top:4px"></div><input id="rmGHid" type="hidden" value="'+rmE(RM.group.huesped?.id||'')+'"><div class="g2" style="margin-top:8px"><label>Nombre completo<input id="rmGHnombre" value="'+rmE(RM.group.huesped?.nombre||'')+'" oninput="rmGrupoHuespedEditado()" required></label><label>Tipo documento<select id="rmGHtipo" onchange="rmGrupoHuespedEditado()">'+rmOpts([['rut','RUT'],['pasaporte','Pasaporte'],['dni','DNI'],['otro','Otro']],RM.group.huesped?.docTipo||'rut','Tipo documento')+'</select></label><label>N.º documento<input id="rmGHdoc" value="'+rmE(RM.group.huesped?.doc||'')+'" oninput="rmGrupoHuespedEditado()"></label><label>Teléfono<input id="rmGHtel" value="'+rmE(RM.group.huesped?.telefono||'')+'" oninput="rmGrupoHuespedEditado()"></label><label>Correo<input id="rmGHemail" type="email" value="'+rmE(RM.group.huesped?.email||'')+'" oninput="rmGrupoHuespedEditado()"></label><label>Nacionalidad<input id="rmGHnat" value="'+rmE(RM.group.huesped?.nat||'')+'" oninput="rmGrupoHuespedEditado()"></label><label>Ciudad de origen<input id="rmGHcity" value="'+rmE(RM.group.huesped?.city||'')+'" oninput="rmGrupoHuespedEditado()"></label></div><p class="mu">Se reutiliza en todas las unidades por defecto. Puedes indicar un huésped distinto en una unidad concreta.</p></div><label class="sec c3">Observaciones generales<textarea id="rmObsGrupo" rows="2">'+rmE(RM.group.obs||'')+'</textarea></label><div class="sec c4" style="margin-top:12px"><h4 class="st"> Pago del grupo (opcional)</h4><label style="display:flex;gap:7px;align-items:center;flex-direction:row"><input id="rmPagoActivo" type="checkbox" '+(RM.group.pagoActivo?'checked':'')+' onchange="rmPagoToggle()"> Registrar un pago compartido y distribuirlo entre estas reservas</label><div id="rmPagoBox" style="display:'+(RM.group.pagoActivo?'block':'none')+';margin-top:8px"><div class="g2"><label>Método<select id="rmMetodo">'+[['efectivo','Efectivo'],['transferencia','Transferencia'],['webpay','Webpay'],['tarjeta_debito','Tarjeta débito'],['tarjeta_credito','Tarjeta crédito']].map(x=>'<option value="'+x[0]+'" '+(RM.group.metodo===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label><label>Moneda<select id="rmMoneda" onchange="rmPagoResumen()"><option value="CLP" '+(RM.group.moneda==='CLP'?'selected':'')+'>CLP</option><option value="USD" '+(RM.group.moneda==='USD'?'selected':'')+'>USD</option></select></label><label>Monto recibido<input id="rmMonto" type="number" min="0" value="'+rmE(RM.group.monto)+'" oninput="rmPagoResumen()"></label><label>Tipo de cambio CLP/USD<input id="rmCambio" type="number" min="0" step="0.01" value="'+rmE(RM.group.cambio)+'" oninput="rmPagoResumen()"></label><label>ID transacción<input id="rmTransaccion" value="'+rmE(RM.group.transaccion)+'"></label><label>Referencia<input id="rmReferencia" value="'+rmE(RM.group.referencia)+'"></label></div><div id="rmPagoResumen" class="al" style="margin-top:8px"></div><p class="mu">Los importes se asignan a cada reserva; caja y saldos contabilizan la suma de las asignaciones, no duplican el total recibido.</p></div></div></aside><main class="rm-main"><div class="rm-list-head"><h4>Unidades del grupo ('+RM.rows.length+')</h4><p>Duplica una reserva y despliega sus detalles solo cuando los necesites.</p><div><button class="p" onclick="rmAgregar()">＋ Añadir unidad</button> <button onclick="rmDuplicarUltima()">▣ Duplicar última</button></div></div><div id="rmRows">'+RM.rows.map(rmRowHtml).join('')+'</div><div class="rm-actions"><button onclick="rmValidar()">Revisar grupo</button></div></main></div><div id="rmStatus" style="margin-top:10px"></div><footer class="rm-footer"><button onclick="cerrar()">Cancelar</button><div><span id="rmFooterTotal"></span><button class="p" onclick="bloquearBotonGuardado(this,&#39;Guardando...&#39;,()=>rmGuardar())">Guardar reserva de grupo ('+RM.rows.length+')</button></div></footer></div>';$('#mo').style.display='grid';rmSyncRef();RM.rows.forEach(r=>rmFiltros(r.id));rmPagoResumen();rmActualizarPie()}
 function rmActualizarPie(){const out=$('#rmFooterTotal');if(!out||!RM)return;const total=RM.rows.reduce((sum,r)=>{const e=r.usarFechasGrupo!==false?(RM.group.entrada||r.e):r.e,s=r.usarFechasGrupo!==false?(RM.group.salida||r.s):r.s,n=e&&s&&s>e?Math.max(0,Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(e+'T00:00:00Z'))/86400000)):0;return sum+(Number(r.tarifa)||0)*n},0);out.textContent='Total unidades: '+RM.rows.length+' · Total estadía: $'+total.toLocaleString('es-CL')+' CLP';const b=document.querySelector('.rm-footer .p');if(b)b.textContent='Guardar reserva de grupo ('+RM.rows.length+' unidades)'}
 
 function rmLeer(){rmCapturar();const gh=RM.group.huesped||{};return RM.rows.map(r=>({...r,e:r.usarFechasGrupo?RM.group.entrada:r.e,s:r.usarFechasGrupo?RM.group.salida:r.s,hid:r.usarHuespedGrupo?(gh.id||''):r.hid,n:r.usarHuespedGrupo?gh.nombre:r.n,docTipo:r.usarHuespedGrupo?gh.docTipo:r.docTipo,doc:r.usarHuespedGrupo?gh.doc:r.doc,t:r.usarHuespedGrupo?gh.telefono:r.t,email:r.usarHuespedGrupo?gh.email:r.email,nat:r.usarHuespedGrupo?gh.nat:r.nat,city:r.usarHuespedGrupo?gh.city:r.city,parkingFechas:[...(r.parkingFechas||[])],plan:[...(r.plan||[])],huespedCompartido:r.usarHuespedGrupo}))}
-function rmFiltros(id){rmCapturar();const r=RM.rows.find(x=>x.id===id),el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(!r||!el)return;r.ed=el.querySelector('.rm-ed').value;r.cat=el.querySelector('.rm-cat').value;const catSel=el.querySelector('.rm-cat'),cats=Object.entries(S.tipos||{}).filter(([id])=>(S.unidades||[]).some(u=>u.activo!==false&&String(u.tipo_unidad_id)===String(id)&&(!r.ed||String(u.edificio_id)===String(r.ed)))).map(([id,t])=>[id,t.nombre]);if(!cats.some(c=>String(c[0])===String(r.cat)))r.cat='';catSel.innerHTML=rmOpts(cats,r.cat,'Seleccionar categoría');r.cat=catSel.value;const sel=el.querySelector('.rm-unidad'),prev=sel.value,us=(S.unidades||[]).filter(u=>u.activo!==false&&(!r.ed||String(u.edificio_id)===String(r.ed))&&(!r.cat||String(u.tipo_unidad_id)===String(r.cat)));sel.innerHTML='<option value="__auto__" '+(r.unidad==='__auto__'?'selected':'')+'> Asignar automáticamente</option><option value="">Seleccionar unidad manualmente</option>'+us.map(u=>'<option value="'+rmE(u.id)+'" '+(String(u.id)===String(prev||r.unidad)?'selected':'')+'>'+rmE((u.edificios?.nombre?u.edificios.nombre+' · ':'')+u.codigo)+'</option>').join('');r.unidad=sel.value}
+function rmFiltros(id){rmCapturar();const r=RM.rows.find(x=>x.id===id),el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(!r||!el)return;r.ed=el.querySelector('.rm-ed').value;r.cat=el.querySelector('.rm-cat').value;const catSel=el.querySelector('.rm-cat'),cats=Object.entries(S.tipos||{}).filter(([id])=>(S.unidades||[]).some(u=>u.activo!==false&&String(u.tipo_unidad_id)===String(id)&&(!r.ed||String(u.edificio_id)===String(r.ed)))).map(([id,t])=>[id,t.nombre]);if(!cats.some(c=>String(c[0])===String(r.cat)))r.cat='';catSel.innerHTML=rmOpts(cats,r.cat,'Seleccionar categoría');r.cat=catSel.value;const sel=el.querySelector('.rm-unidad'),prev=sel.value,us=(S.unidades||[]).filter(u=>u.activo!==false&&(!r.ed||String(u.edificio_id)===String(r.ed))&&(!r.cat||String(u.tipo_unidad_id)===String(r.cat)));sel.innerHTML='<option value="__auto__" '+(r.unidad==='__auto__'?'selected':'')+'> Asignar automáticamente</option><option value="">Seleccionar unidad manualmente</option>'+us.map(u=>'<option value="'+rmE(u.id)+'" '+(String(u.id)===String(prev||r.unidad)?'selected':'')+'>'+rmE((u.edificios?.nombre?u.edificios.nombre+' · ':'')+u.codigo)+'</option>').join('');r.unidad=sel.value;rmTarifaCategoria(r,el)}
+// La tarifa de la categoría se propone sola, igual que en la reserva individual.
+const rmNoches=r=>{const e=r.usarFechasGrupo!==false?(RM.group.entrada||r.e):r.e,s=r.usarFechasGrupo!==false?(RM.group.salida||r.s):r.s;return e&&s&&s>e?diff(e,s):1};
+function rmTarifaCategoria(r,el){if(!r.cat||r.cat===r.catTarifa)return;r.catTarifa=r.cat;r.tarifa=Number(S.tipos[r.cat]?.tarifa_base)||0;r.total=r.tarifa*rmNoches(r);if(el){el.querySelector('.rm-tarifa').value=r.tarifa;el.querySelector('.rm-total').value=r.total;rmActualizarPie()}}
+function rmUnidadElegida(id){const el=document.querySelector('.rm-row[data-rm="'+id+'"]'),u=S.unidades.find(x=>String(x.id)===el?.querySelector('.rm-unidad').value);if(!u)return;el.querySelector('.rm-ed').value=u.edificio_id;rmFiltros(id);el.querySelector('.rm-cat').value=u.tipo_unidad_id;rmFiltros(id);el.querySelector('.rm-unidad').value=u.id;rmCapturar()}
 
 function rmGrupoHuespedEditado(){const id=$('#rmGHid');if(id)id.value='';if(RM.group.huesped)RM.group.huesped.id=''}
 function rmCrearHuespedGrupo(){rmCapturar();RM.group.huesped={id:'',nombre:'',docTipo:'rut',doc:'',telefono:'',email:'',nat:'',city:''};rmDibujar();const mode=$('#rmGHmodo');if(mode)mode.textContent='Nuevo huésped: completa sus datos. Se creará al guardar el grupo.';$('#rmGHnombre')?.focus();}
 async function rmBuscarHuespedGrupo(){const q=$('#rmGHbuscar').value.trim(),out=$('#rmGHresultados');if(q.length<2){out.innerHTML='';return}const qd=q.replace(/[^0-9A-Za-z]/g,'').toUpperCase();let f='nombre_completo.ilike.%'+q.replace(/[,()%]/g,' ')+'%';if(qd.length>=4)f+=',documento_normalizado.ilike.%'+qd+'%';const {data,error}=await sb.from('huespedes').select('id,uid_huesped,nombre_completo,tipo_documento,numero_documento,telefono,correo,nacionalidad,ciudad_origen').or(f).limit(8);if(error){out.innerHTML='<div class="al r">'+rmE(errTxt(error))+'</div>';return}RM.cache.grupo=Object.fromEntries((data||[]).map(x=>[x.id,x]));out.innerHTML=(data||[]).map(g=>'<div class="cand" onclick="rmElegirHuespedGrupo(\''+g.id+'\')"><b>'+rmE(g.nombre_completo)+'</b> <span class="mu">'+rmE(g.uid_huesped||'')+'</span><br><span class="mu">'+rmE(g.telefono||'Sin teléfono')+' · doc …'+rmE((g.numero_documento||'').slice(-4)||'—')+'</span></div>').join('')||'<div class="mu">No se encontraron huéspedes.</div>'}
 function rmElegirHuespedGrupo(id){rmCapturar();const g=RM.cache.grupo?.[id];if(!g)return;RM.group.huesped={id:g.id,nombre:g.nombre_completo||'',docTipo:g.tipo_documento||'rut',doc:g.numero_documento||'',telefono:g.telefono||'',email:g.correo||'',nat:g.nacionalidad||'',city:g.ciudad_origen||''};rmDibujar();const mode=$('#rmGHmodo');if(mode)mode.textContent='Huésped existente seleccionado. Sus datos se reutilizarán en el grupo.';}
-function rmAplicarFechasGrupo(){rmCapturar();const e=$('#rmFechaGrupoEntrada').value,s=$('#rmFechaGrupoSalida').value;if(!e||!s||s<=e){msg('La salida debe ser posterior a la entrada',1);return}RM.group.entrada=e;RM.group.salida=s;for(const r of RM.rows){if(r.usarFechasGrupo!==false){r.e=e;r.s=s;const dates=[];for(let d=e,i=0;d<s&&i<400;d=addD(d,1),i++)dates.push(d);if(r.parking)r.parkingFechas=dates}}rmDibujar()}
+function rmAplicarFechasGrupo(){const e=$('#rmFechaGrupoEntrada').value,s=$('#rmFechaGrupoSalida').value;if((e&&!fechaRazonable(e))||(s&&!fechaRazonable(s)))return;rmCapturar();if(!e||!s)return;if(s<=e){msg('La salida debe ser posterior a la entrada',1);return}RM.group.entrada=e;RM.group.salida=s;for(const r of RM.rows){if(r.usarFechasGrupo!==false){r.e=e;r.s=s;r.total=(Number(r.tarifa)||0)*diff(e,s);const dates=[];for(let d=e,i=0;d<s&&i<400;d=addD(d,1),i++)dates.push(d);if(r.parking)r.parkingFechas=dates}}rmDibujar()}
 function rmToggleFechasGrupo(id){rmCapturar();const el=document.querySelector('.rm-row[data-rm="'+id+'"]'),r=RM.rows.find(x=>x.id===id);if(!el||!r)return;const use=el.querySelector('.rm-use-group-dates').checked;r.usarFechasGrupo=use;if(use){r.e=RM.group.entrada;r.s=RM.group.salida;if(r.parking)r.parkingFechas=Array.from({length:Math.min(400,Math.max(0,Math.round((Date.parse(r.s+'T00:00:00Z')-Date.parse(r.e+'T00:00:00Z'))/86400000)))},(_,i)=>addD(r.e,i))}rmDibujar()}
 function rmToggleHuespedGrupo(id){rmCapturar();const el=document.querySelector('.rm-row[data-rm="'+id+'"]'),r=RM.rows.find(x=>x.id===id);if(!el||!r)return;const use=el.querySelector('.rm-use-group-guest').checked;if(!use){const g=RM.group.huesped||{};el.querySelector('.rm-hid').value=g.id||'';el.querySelector('.rm-n').value=g.nombre||'';el.querySelector('.rm-doctipo').value=g.docTipo||'rut';el.querySelector('.rm-doc').value=g.doc||'';el.querySelector('.rm-tel').value=g.telefono||'';el.querySelector('.rm-email').value=g.email||'';el.querySelector('.rm-nat').value=g.nat||'';el.querySelector('.rm-city').value=g.city||''}r.usarHuespedGrupo=use;rmCapturar();rmDibujar()}
 
 function rmAgregar(){rmCapturar();if(RM.rows.length>=20)return msg('Máximo 20 reservas por grupo.',1);RM.rows.push(rmNuevoRow());rmDibujar()}
-function rmDuplicar(id){rmCapturar();if(RM.rows.length>=20)return msg('Máximo 20 reservas por grupo.',1);const src=RM.rows.find(x=>x.id===id);if(!src)return;const copy=JSON.parse(JSON.stringify(src));copy.id=RM.next++;copy.unidad='__auto__';copy.ref='';copy.plan=[];copy.permitirSobrecupo=false;copy.pago=0;copy.parkingFechas=[...(copy.parkingFechas||[])];RM.rows.push(copy);rmDibujar()}
+function rmDuplicar(id){rmCapturar();if(RM.rows.length>=20)return msg('Máximo 20 reservas por grupo.',1);const src=RM.rows.find(x=>x.id===id);if(!src)return;const copy=JSON.parse(JSON.stringify(src));copy.id=RM.next++;copy.rid=crypto.randomUUID();copy.unidad='__auto__';copy.ref='';copy.plan=[];copy.permitirSobrecupo=false;copy.pago=0;copy.parkingFechas=[...(copy.parkingFechas||[])];RM.rows.push(copy);rmDibujar()}
 function rmDuplicarUltima(){rmCapturar();const src=RM.rows[RM.rows.length-1];if(src)rmDuplicar(src.id)}
 function rmQuitar(id){rmCapturar();if(RM.rows.length<=1)return;RM.rows=RM.rows.filter(r=>r.id!==id);delete RM.cache[id];rmDibujar()}
 function rmHora(el){let v=el.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+':'+v.slice(2);el.value=v}
@@ -2290,7 +2350,7 @@ async function rmBuscarH(id){const el=document.querySelector('.rm-row[data-rm="'
 async function rmElegirH(id,hid){rmCapturar();const r=RM.rows.find(x=>x.id===id),g=RM.cache[id]?.[hid];if(!r||!g)return;r.hid=hid;r.n=g.nombre_completo||'';r.docTipo=g.tipo_documento||'rut';r.doc=g.numero_documento||'';r.t=g.telefono||'';r.email=g.correo||'';r.nat=g.nacionalidad||'';r.city=g.ciudad_origen||'';rmDibujar();const el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(el){el.querySelector('.rm-q').value=g.nombre_completo;el.querySelector('.rm-list').innerHTML='<div class="cand sel"><b>'+rmE(g.nombre_completo)+'</b> · Huésped frecuente seleccionado</div>';el.querySelector('.rm-antecedentes').textContent='Comprobando antecedentes…'}const [black,hs]=await Promise.all([sb.rpc('revisar_lista_negra',{p_documento:g.numero_documento,p_nombre:g.nombre_completo}),sb.from('reservas').select('estado').eq('huesped_id',hid).in('estado',['cancelada','no_show'])]);const out=document.querySelector('.rm-row[data-rm="'+id+'"] .rm-antecedentes');if(out)out.innerHTML=(black.data?.length?'<div class="al r"> Lista negra: '+rmE(black.data[0].motivo||'coincidencia')+'</div>':'')+((hs.data||[]).length?'<div class="al">Antecedentes: '+hs.data.filter(x=>x.estado==='cancelada').length+' cancelaciones, '+hs.data.filter(x=>x.estado==='no_show').length+' no-show.</div>':'')}
 function rmNuevoH(id){rmCapturar();const r=RM.rows.find(x=>x.id===id),el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(!r||!el)return;r.hid='';r.n=el.querySelector('.rm-q').value.trim();r.doc='';r.t='';r.email='';r.nat='';r.city='';r.docTipo='rut';rmDibujar();const row=document.querySelector('.rm-row[data-rm="'+id+'"]');if(row){row.querySelector('.rm-q').value=r.n;row.querySelector('.rm-list').innerHTML='<div class="cand sel">Se creará un huésped nuevo. Completa sus datos.</div>'}}
 async function rmBuscarAlternativas(id){rmCapturar();const r=RM.rows.find(x=>x.id===id),el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(!r||!el)return;if(!r.e||!r.s||r.s<=r.e)return msg('Define primero fechas válidas.',1);const out=el.querySelector('.rm-alternativas');out.innerHTML='<div class="al">Buscando disponibilidad y reacomodaciones inteligentes…</div>';const {data,error}=await sb.rpc('buscar_disponibilidad_global',{p_entrada:r.e,p_salida:r.s});if(error){out.innerHTML='<div class="al r">No se pudo evaluar disponibilidad: '+rmE(errTxt(error))+'</div>';return}const rows=(Array.isArray(data)?data:(data&&typeof data==='object'?[data]:[])).filter(x=>{const u=S.unidades.find(u=>String(u.id)===String(x.unidad_id));return u&&(!r.ed||String(u.edificio_id)===String(r.ed))&&(!r.cat||String(u.tipo_unidad_id)===String(r.cat))});RM.alternativas[id]=rows;out.innerHTML=rows.slice(0,40).map((x,i)=>'<div class="cand" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>'+rmE(x.edificio||'Edificio')+' · '+rmE(x.unidad||'Unidad')+'</b><br><span class="mu">'+rmE(x.categoria||'')+' · '+(x.tipo==='reacomodacion'?'Con reacomodación':'Disponible')+(x.plan?.length?' · '+x.plan.length+' movimiento(s)':'')+'</span></span><button onclick="rmAplicarAlternativa('+id+','+i+')">Usar unidad</button></div>').join('')||'<div class="al">No se encontraron alternativas.</div>'}
-function rmAplicarAlternativa(id,i){rmCapturar();const x=RM.alternativas[id]?.[i],r=RM.rows.find(y=>y.id===id);if(!x||!r)return;const u=S.unidades.find(y=>String(y.id)===String(x.unidad_id));if(!u)return;r.ed=u.edificio_id;r.cat=u.tipo_unidad_id;r.unidad=u.id;r.plan=Array.isArray(x.plan)?x.plan:[];rmDibujar();const el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(el)el.querySelector('.rm-alternativas').innerHTML='<div class="al">Seleccionada '+rmE(u.edificios?.nombre||'')+' · '+rmE(u.codigo)+(r.plan.length?' · Reacomodación incluida en la transacción.':'')+'</div>'}
+function rmAplicarAlternativa(id,i){rmCapturar();const x=RM.alternativas[id]?.[i],r=RM.rows.find(y=>y.id===id);if(!x||!r)return;const u=S.unidades.find(y=>String(y.id)===String(x.unidad_id));if(!u)return;r.ed=u.edificio_id;r.cat=u.tipo_unidad_id;r.unidad=u.id;r.plan=Array.isArray(x.plan)?x.plan:[];rmTarifaCategoria(r);rmDibujar();const el=document.querySelector('.rm-row[data-rm="'+id+'"]');if(el)el.querySelector('.rm-alternativas').innerHTML='<div class="al">Seleccionada '+rmE(u.edificios?.nombre||'')+' · '+rmE(u.codigo)+(r.plan.length?' · Reacomodación incluida en la transacción.':'')+'</div>'}
 function rmPagoToggle(){RM.group.pagoActivo=$('#rmPagoActivo').checked;$('#rmPagoBox').style.display=$('#rmPagoActivo').checked?'block':'none';rmPagoResumen()}
 function rmPagoResumen(){const out=$('#rmPagoResumen');if(!out)return;const moneda=$('#rmMoneda')?.value||'CLP',m=Number($('#rmMonto')?.value)||0,c=Number($('#rmCambio')?.value)||0,total=moneda==='USD'?Math.round(m*c):Math.round(m),asignado=[...document.querySelectorAll('.rm-pago')].reduce((s,x)=>s+(Number(x.value)||0),0);out.innerHTML='Equivalente <b>'+total.toLocaleString('es-CL')+' CLP</b> · Distribuido <b>'+asignado.toLocaleString('es-CL')+' CLP</b> · '+(asignado===total?'✓ Exacto':'Diferencia: '+(total-asignado).toLocaleString('es-CL')+' CLP')}
 async function rmValidar(silencioso=false){const rs=rmLeer(),err=[],seen=new Set();for(let i=0;i<rs.length;i++){const r=rs[i];if(r.unidad==='__auto__'){if(!r.ed||!r.cat||!r.e||!r.s||r.s<=r.e){err.push('Reserva '+(i+1)+': para asignar automáticamente, elige edificio, categoría y fechas válidas.');continue}const {data,error}=await sb.rpc('buscar_disponibilidad_global',{p_entrada:r.e,p_salida:r.s});if(error){err.push('Reserva '+(i+1)+': no se pudo asignar unidad automáticamente: '+errTxt(error));continue}const candidates=(Array.isArray(data)?data:(data&&typeof data==='object'?[data]:[])).filter(x=>{const u=S.unidades.find(y=>String(y.id)===String(x.unidad_id));return u&&u.activo!==false&&String(u.edificio_id)===String(r.ed)&&String(u.tipo_unidad_id)===String(r.cat)&&x.tipo!=='reacomodacion'&&!rs.some((other,j)=>j!==i&&String(other.unidad)===String(u.id)&&other.e<r.s&&other.s>r.e)});if(candidates.length){r.unidad=candidates[0].unidad_id;r.plan=[]}else err.push('Reserva '+(i+1)+': no hay unidades disponibles para asignación automática con esos filtros y fechas.')}}if(err.length){if(!silencioso)$('#rmStatus').innerHTML='<div class="al r">'+err.map(esc).join('<br>')+'</div>';return {ok:false,rows:rs,err}}if(rs.length<2)err.push('Una reserva múltiple requiere al menos dos reservas.');rs.forEach((r,i)=>{const n=i+1;if(!r.ed)err.push('Reserva '+n+': selecciona edificio.');if(!r.cat)err.push('Reserva '+n+': selecciona categoría.');if(!r.unidad)err.push('Reserva '+n+': selecciona unidad.');if(!r.e||!r.s||r.s<=r.e)err.push('Reserva '+n+': fechas inválidas.');if(!r.n)err.push('Reserva '+n+': falta nombre del huésped.');if(!Number.isInteger(r.a)||r.a<1)err.push('Reserva '+n+': adultos inválidos.');if(!Number.isInteger(r.m)||r.m<0)err.push('Reserva '+n+': menores inválidos.');if(r.tarifa<0||r.total<0||r.otro<0)err.push('Reserva '+n+': tarifa o cargo negativo.');if(['booking','airbnb'].includes(RM.group.canal||'directo')&&!RM.group.ref)err.push('Falta código externo del canal para todo el grupo.');if(r.unidad&&seen.has(String(r.unidad)))err.push('No puedes asignar la misma unidad más de una vez.');if(r.unidad)seen.add(String(r.unidad));const u=S.unidades.find(x=>String(x.id)===String(r.unidad));if(u&&String(u.tipo_unidad_id)!==String(r.cat))err.push('Reserva '+n+': categoría no corresponde a la unidad.');if(r.parking&&(!r.modelo||!r.patente||!r.parkingFechas.length))err.push('Reserva '+n+': faltan datos/fechas de estacionamiento.');if(r.horaE&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.horaE))err.push('Reserva '+n+': hora de llegada inválida (HH:MM).');if(r.horaS&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.horaS))err.push('Reserva '+n+': hora de salida inválida (HH:MM).')});for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=rs[i],b=rs[j];if(a.unidad===b.unidad&&a.e<b.s&&a.s>b.e)err.push('Dos reservas del grupo se superponen en la misma unidad.')}
@@ -2300,18 +2360,28 @@ const conflicts=[];rs.forEach((r,i)=>(ocup||[]).filter(x=>String(x.unidad_id)===
 for(let i=0;i<rs.length;i++){const r=rs[i],chk=await sb.rpc('revisar_lista_negra',{p_documento:r.doc||null,p_nombre:r.n});if(chk.error){const e='No se pudieron comprobar antecedentes: '+errTxt(chk.error);if(!silencioso)$('#rmStatus').innerHTML='<div class="al r">'+rmE(e)+'</div>';return {ok:false,rows:rs,err:[e]}}if(chk.data?.length){const e='Reserva '+(i+1)+': huésped coincide con lista negra ('+(chk.data[0].motivo||'sin motivo')+').';if(!silencioso)$('#rmStatus').innerHTML='<div class="al r">'+rmE(e)+'</div>';return {ok:false,rows:rs,err:[e]}}}
 if($('#rmPagoActivo')?.checked){const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value)||0,c=Number($('#rmCambio').value)||0,total=moneda==='USD'?Math.round(m*c):Math.round(m),assigned=rs.reduce((s,r)=>s+r.pago,0);if(m<=0)err.push('El pago compartido debe ser mayor que cero.');if(moneda==='USD'&&c<=0)err.push('El tipo de cambio debe ser mayor que cero.');if(total<=0||assigned!==total)err.push('Las asignaciones deben sumar exactamente '+total.toLocaleString('es-CL')+' CLP.');if(rs.some(r=>r.pago<0))err.push('No se permiten asignaciones negativas.')}
 if(err.length){if(!silencioso)$('#rmStatus').innerHTML='<div class="al r">'+err.map(esc).join('<br>')+'</div>';return {ok:false,rows:rs,err}}if(!silencioso)$('#rmStatus').innerHTML='<div class="al" style="background:#dcfce7;color:#166534">✓ Validación completada. Se guardará en una sola transacción.</div>';return {ok:true,rows:rs,err:[]}}
-async function rmGuardar(){const v=await rmValidar();if(!v.ok)return;for(const r of v.rows){if(r.parking){const u=S.unidades.find(x=>String(x.id)===String(r.unidad)),cupo=await avisoCupoFechas(u?.edificio_id,r.parkingFechas);if(!cupo)return;r.permitirSobrecupo=!!cupo.permitirSobrecupo}}
+async function rmGuardar(){
+ if(RM.intentada){
+  const ids=RM.rows.map(r=>r.rid).filter(Boolean),{data:ya,error:ye}=await sb.from('reserva_grupo_miembros').select('grupo_id,reserva_id').in('reserva_id',ids);
+  if(ye)return msg(errTxt(ye),1);
+  if(ya?.length){const gid=ya[0].grupo_id;await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);cerrar();await cargar();return msg('El grupo ya había quedado guardado con '+ya.length+' reservas. No se creó otro.')}
+ }
+ const v=await rmValidar();if(!v.ok)return;
+ const cero=v.rows.map((r,i)=>r.tarifa>0?0:i+1).filter(Boolean);
+ if(cero.length&&!await pmsConfirm('Sin tarifa: reserva '+cero.join(', ')+'. Quedará'+(cero.length>1?'n':'')+' en $0 y sin deuda. ¿Guardar igual?'))return;
+ for(const r of v.rows){if(r.parking){const u=S.unidades.find(x=>String(x.id)===String(r.unidad)),cupo=await avisoCupoFechas(u?.edificio_id,r.parkingFechas);if(!cupo)return;r.permitirSobrecupo=!!cupo.permitirSobrecupo}}
 const btn=[...document.querySelectorAll('#mo button')].find(x=>x.getAttribute('onclick')==='rmGuardar()');if(btn){btn.disabled=true;btn.textContent='Guardando grupo…'}
-const payload=v.rows.map(r=>({huesped_id:r.hid||null,huesped_compartido:r.huespedCompartido===true,huesped:{nombre_completo:r.n,tipo_documento:r.docTipo,numero_documento:r.doc,telefono:r.t,correo:r.email,nacionalidad:r.nat,ciudad_origen:r.city},reserva:{unidad_id:r.unidad,fecha_entrada:r.e,fecha_salida:r.s,estado:'confirmada',canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null,adultos:r.a,menores:r.m,tarifa_noche:r.tarifa,otro_total:r.otro,usa_estacionamiento:r.parking,noches_estacionamiento:r.parkingFechas.length,modelo_vehiculo:r.parking?r.modelo:null,patente_vehiculo:r.parking?r.patente:null,no_mover_unidad:r.noMover,observaciones:r.obs,hora_llegada_aprox:r.horaE||null,hora_salida_aprox:r.horaS||null},parking_fechas:r.parking?r.parkingFechas:[],permitir_sobrecupo:r.permitirSobrecupo===true,pago_asignado_clp:$('#rmPagoActivo').checked?r.pago:0,plan:r.plan||[]}));
+const payload=v.rows.map(r=>({huesped_id:r.hid||null,huesped_compartido:r.huespedCompartido===true,huesped:{nombre_completo:r.n,tipo_documento:r.docTipo,numero_documento:r.doc,telefono:r.t,correo:r.email,nacionalidad:r.nat,ciudad_origen:r.city},reserva:{id:r.rid,unidad_id:r.unidad,fecha_entrada:r.e,fecha_salida:r.s,estado:'confirmada',canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null,adultos:r.a,menores:r.m,tarifa_noche:r.tarifa,otro_total:r.otro,usa_estacionamiento:r.parking,noches_estacionamiento:r.parkingFechas.length,modelo_vehiculo:r.parking?r.modelo:null,patente_vehiculo:r.parking?r.patente:null,no_mover_unidad:r.noMover,observaciones:r.obs,hora_llegada_aprox:r.horaE||null,hora_salida_aprox:r.horaS||null},parking_fechas:r.parking?r.parkingFechas:[],permitir_sobrecupo:r.permitirSobrecupo===true,pago_asignado_clp:$('#rmPagoActivo').checked?r.pago:0,plan:r.plan||[]}));
 let pago=null;if($('#rmPagoActivo').checked){const moneda=$('#rmMoneda').value,m=Number($('#rmMonto').value),c=Number($('#rmCambio').value)||null;pago={metodo:$('#rmMetodo').value,moneda,monto_original:m,tipo_cambio:moneda==='USD'?c:null,monto_clp:moneda==='USD'?Math.round(m*c):Math.round(m),id_transaccion:$('#rmTransaccion').value.trim()||null,referencia:$('#rmReferencia').value.trim()||null}}
-const {data,error}=await sb.rpc('crear_reserva_grupal_completa',{p_nombre_grupo:$('#rmNombre').value.trim()||'Reserva grupal',p_reservas:payload,p_pago:pago,p_observaciones_grupo:$('#rmObsGrupo').value.trim()||null});if(error){if(btn){btn.disabled=false;btn.textContent='Guardar grupo completo'}return msg('No se creó ninguna reserva del grupo: '+errTxt(error),1)}const count=data?.reservas?.length||v.rows.length;const gid=data?.grupo_id;if(gid){await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);const ids=(data?.reservas||[]).map(x=>x.reserva_id).filter(Boolean);if(ids.length)await sb.from('reservas').update({canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null}).in('id',ids);if(data?.pago_compartido_id)await sb.from('pagos_compartidos').update({grupo_id:gid}).eq('id',data.pago_compartido_id)}cerrar();await cargar();msg('Grupo guardado: '+count+' reservas individuales'+(data?.pago_compartido_id?' y pago compartido distribuido sin duplicar el total en caja.':'.'))}
+RM.intentada=true;const {data,error}=await sb.rpc('crear_reserva_grupal_completa',{p_nombre_grupo:$('#rmNombre').value.trim()||'Reserva grupal',p_reservas:payload,p_pago:pago,p_observaciones_grupo:$('#rmObsGrupo').value.trim()||null});if(error){if(btn){btn.disabled=false;btn.textContent='Guardar grupo completo'}return msg(esErrorRed(error)?AVISO_CORTE:'No se creó ninguna reserva del grupo: '+errTxt(error),1)}const count=data?.reservas?.length||v.rows.length;const gid=data?.grupo_id;if(gid){await sb.from('reserva_grupos').update({canal:RM.group.canal||'directo',codigo_externo:RM.group.ref||null}).eq('id',gid);const ids=(data?.reservas||[]).map(x=>x.reserva_id).filter(Boolean);if(ids.length)await sb.from('reservas').update({canal:RM.group.canal||'directo',referencia_externa:RM.group.ref||null}).in('id',ids);if(data?.pago_compartido_id)await sb.from('pagos_compartidos').update({grupo_id:gid}).eq('id',data.pago_compartido_id)}cerrar();await cargar();msg('Grupo guardado: '+count+' reservas individuales'+(data?.pago_compartido_id?' y pago compartido distribuido sin duplicar el total en caja.':'.'))}
 
 
 
 // ---------- Nueva reserva / bloqueo ----------
 let N={h:null,c:[],lista:false,plan:[],reacomodacion:null};
 function abrirNueva(p={}){
- N={h:null,c:[],lista:false,plan:[],reacomodacion:null,modoHuesped:'ninguno'};
+ if(!S.tipos)return msg('Todavía se están cargando los datos. Intenta en unos segundos.');
+ N={h:null,c:[],lista:false,plan:[],reacomodacion:null,modoHuesped:'ninguno',rid:crypto.randomUUID(),gid:crypto.randomUUID(),intentada:false};MO_TOCADO=null;
  const ent=p.entrada||hoyStr(),ed=[...new Map(S.unidades.map(u=>[u.edificio_id,u.edificios.nombre]))],pu=S.unidades.find(u=>u.id===p.unidad),pe=p.edificio||(pu?pu.edificio_id:'');
  $('#mo').classList.add('individual-reservation');
  $('#mo').innerHTML=`<div class="ir-modal">
@@ -2430,14 +2500,14 @@ async function consultarDisponibilidad(){
  }
 }
 function syncBookingRef(){const c=$('#nc')?.value,b=c==='booking',a=c==='airbnb',x=$('#nx');if(!x)return;x.required=b||a;x.placeholder=b?'Obligatorio para Booking':a?'Obligatorio para Airbnb (ID de transacción)':'Opcional';if(b||a)x.closest('label')?.querySelector('span')?.remove()}
-function parkingDateList(fe=$('#ne')?.value,fs=$('#ns')?.value){if(!fe||!fs||fs<=fe)return[];const a=[];for(let d=fe;d<fs;d=addD(d,1))a.push(d);return a}
+function parkingDateList(fe=$('#ne')?.value,fs=$('#ns')?.value){if(!fechasRazonables(fe,fs))return[];const a=[];for(let d=fe;d<fs;d=addD(d,1))a.push(d);return a}
 function renderParkingDates(selectAll=true){const box=$('#npdates');if(!box)return;const old=new Set([...box.querySelectorAll('input:checked')].map(x=>x.value));const days=parkingDateList();box.innerHTML=days.map(d=>`<label class="nd" style="border:1px solid var(--bd);border-radius:8px;cursor:pointer"><input type="checkbox" class="npd" value="${d}" ${selectAll||old.has(d)?'checked':''}><b>${d.slice(8,10)}/${d.slice(5,7)}</b><span class="mu">${new Date(d+'T12:00:00').toLocaleDateString('es-CL',{weekday:'short'})}</span></label>`).join('');}
 function parkingSelectedDates(){return [...document.querySelectorAll('#npdates input.npd:checked')].map(x=>x.value).sort()}
 function toggleNochesEst(){const on=$('#nk')?.checked,row=$('#nparkrow');if(!row)return;row.style.display=on?'block':'none';['nv','np'].forEach(id=>{const l=$('#'+id)?.closest('label');if(l)l.style.display=on?'grid':'none'});if(on){renderParkingDates(false);const box=$('#npdates');if(box){box.querySelectorAll('input[type=checkbox]').forEach(x=>{x.disabled=false});box.style.display='grid';const note=$('#npauto');if(note)note.remove()}}}
 function fechasParkingFallback(r){return[]}
 function fechasParkingReserva(r,rows){if(Array.isArray(rows))return [...new Set(rows.map(x=>x.fecha).filter(x=>x>=r.fecha_entrada&&x<r.fecha_salida))].sort();return fechasParkingFallback(r)}
 function fechasParkingSeleccionadas(id){return [...document.querySelectorAll('#'+id+' input[type=checkbox]:checked')].map(x=>x.value).sort()}
-function dibujarFechasParking(id,dates,editable=true,fe=null,fs=null){const box=$('#'+id);if(!box)return;const ent=fe||$('#er_ent')?.value||S.cur?.fecha_entrada,sal=fs||$('#er_sal')?.value||S.cur?.fecha_salida;if(!ent||!sal||sal<=ent)return;const days=parkingDateList(ent,sal);box.innerHTML='';days.forEach(d=>{const l=document.createElement('label');l.className='nd';l.style.cssText='border:1px solid var(--bd);border-radius:8px;cursor:'+(editable?'pointer':'default');const i=document.createElement('input');i.type='checkbox';i.value=d;i.checked=dates.includes(d);i.disabled=!editable;l.append(i);const b=document.createElement('b');b.textContent=d.slice(8,10)+'/'+d.slice(5,7);l.append(b);const s=document.createElement('span');s.className='mu';s.textContent=new Date(d+'T12:00:00').toLocaleDateString('es-CL',{weekday:'short'});l.append(s);box.append(l)})}
+function dibujarFechasParking(id,dates,editable=true,fe=null,fs=null){const box=$('#'+id);if(!box)return;const ent=fe||$('#er_ent')?.value||S.cur?.fecha_entrada,sal=fs||$('#er_sal')?.value||S.cur?.fecha_salida;if(!fechasRazonables(ent,sal))return;const days=parkingDateList(ent,sal);box.innerHTML='';days.forEach(d=>{const l=document.createElement('label');l.className='nd';l.style.cssText='border:1px solid var(--bd);border-radius:8px;cursor:'+(editable?'pointer':'default');const i=document.createElement('input');i.type='checkbox';i.value=d;i.checked=dates.includes(d);i.disabled=!editable;l.append(i);const b=document.createElement('b');b.textContent=d.slice(8,10)+'/'+d.slice(5,7);l.append(b);const s=document.createElement('span');s.className='mu';s.textContent=new Date(d+'T12:00:00').toLocaleDateString('es-CL',{weekday:'short'});l.append(s);box.append(l)})}
 async function guardarFechasParking(reservaId,dates,permitirSobrecupo=false){
  const expected=[...new Set((dates||[]).filter(Boolean).map(d=>String(d).slice(0,10)))].sort();
  const {error:rpcError}=await sb.rpc('guardar_fechas_estacionamiento',{
@@ -2654,8 +2724,17 @@ async function elegirH(id){
  N.lista=!!l.data?.length;const sm=sum.data||{};
  $('#na').innerHTML='<div class="ir-summary"><b>Ficha del huésped</b><span>Documento: '+esc(g.numero_documento||'No registrado')+'</span><span>Teléfono: '+esc(g.telefono||'No registrado')+'</span><span>Correo: '+esc(g.correo||'No registrado')+'</span><span>Ciudad: '+esc(g.ciudad_origen||'No registrada')+'</span><span>Estadías: '+esc(sm.estadias??0)+'</span></div>'+antec(hh.data||[])+(N.lista?'<div class="al r"> LISTA NEGRA: '+esc(l.data[0].motivo||'Revisar antecedentes')+'</div>':'')+(n.data||[]).map(x=>'<div class="al '+(x.gravedad>1?'r':'')+'"> '+esc(x.nota)+' <span class="mu">'+esc(fmtFechaSantiago(x.creado_en))+'</span></div>').join('');
 }async function guardarNueva(){
- const fe=$('#ne').value,fs=$('#ns').value,horaE=$('#nhe')?.value.trim()||'',horaS=$('#nhs')?.value.trim()||'';if(!(fs>fe))return msg('La salida debe ser posterior a la entrada',1);if(horaE&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(horaE))return msg('La hora aproximada de llegada debe usar HH:MM',1);if(horaS&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(horaS))return msg('La hora aproximada de salida debe usar HH:MM',1);const unidad=await elegirUnidad(fe,fs);if(!unidad)return;const parkingDates=parkingSelectedDates();
- if($('#nt').value==='b'){const {error}=await sb.from('reservas').insert({unidad_id:unidad,fecha_entrada:fe,fecha_salida:fs,estado:'bloqueado',observaciones:$('#nm').value||'Bloqueo'});if(error)return msg(errTxt(error),1);cerrar();return cargar()}
+ const fe=$('#ne').value,fs=$('#ns').value,horaE=$('#nhe')?.value.trim()||'',horaS=$('#nhs')?.value.trim()||'';if(!(fs>fe))return msg('La salida debe ser posterior a la entrada',1);if(!fechasRazonables(fe,fs))return msg('Revisa las fechas: el año o la cantidad de noches no es correcto',1);if(horaE&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(horaE))return msg('La hora aproximada de llegada debe usar HH:MM',1);if(horaS&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(horaS))return msg('La hora aproximada de salida debe usar HH:MM',1);
+ if(N.intentada){
+  // El intento anterior perdió la respuesta: comprobar si la reserva ya quedó guardada antes de crear otra.
+  const {data:ya,error:ye}=await sb.from('reservas').select('id,unidad_id,estado,fecha_entrada,fecha_salida,canal').eq('id',N.rid).maybeSingle();
+  if(ye)return msg(errTxt(ye),1);
+  if(ya)return terminarReservaReintentada(ya);
+ }
+ const unidad=await elegirUnidad(fe,fs);if(!unidad)return;
+ if($('#nt').value!=='b'&&!(+$('#nta').value>0)&&!await pmsConfirm('La tarifa por noche es $0: la reserva quedará sin deuda. ¿Guardar igual?'))return;
+ const parkingDates=parkingSelectedDates();
+ if($('#nt').value==='b'){N.intentada=true;const {error}=await sb.from('reservas').insert({id:N.rid,unidad_id:unidad,fecha_entrada:fe,fecha_salida:fs,estado:'bloqueado',observaciones:$('#nm').value||'Bloqueo'});if(error)return msg(esErrorRed(error)?AVISO_CORTE:errTxt(error),1);cerrar();return cargar()}
  if($('#nk').checked&&(!$('#nv').value||!$('#np').value))return msg('Indica modelo y patente del vehículo',1);
  const nochesEst=$('#nk').checked?parkingDates.length:0;
  let parkingCupo={permitirSobrecupo:false};
@@ -2674,9 +2753,12 @@ async function elegirH(id){
   if(errLista)return msg('No se pudo comprobar la lista negra. La reserva no se guardó: '+errTxt(errLista),1);
   if(coincidencias?.length)return msg('No se puede crear la reserva: el huésped coincide con la lista negra. Motivo: '+(coincidencias[0].motivo||'sin motivo'),1);
   if(!hid){
-   if(doc){const {data:du,error:de}=await sb.from('huespedes').select('id,nombre_completo').eq('numero_documento',doc).limit(1);if(de)return msg(errTxt(de),1);if(du?.length)return msg('Ya existe un huésped con ese documento ('+du[0].nombre_completo+'). Búscalo y selecciónalo para evitar duplicados.',1)}
-   const {data:g,error:e1}=await sb.from('huespedes').insert({nombre_completo:nom,tipo_documento:doc?$('#hd').value:null,numero_documento:doc||null,telefono:$('#ht').value.trim()||null,correo:$('#hemail')?.value.trim()||null,nacionalidad:$('#hna').value.trim()||null,ciudad_origen:$('#hc').value.trim()||null}).select('id').single();
-   if(e1)return msg(e1.code==='23505'?'Ya existe un huésped con ese documento: búscalo arriba':errTxt(e1),1);hid=g.id
+   if(doc){const {data:du,error:de}=await sb.from('huespedes').select('id,nombre_completo').eq('numero_documento',doc).neq('id',N.gid).limit(1);if(de)return msg(errTxt(de),1);if(du?.length)return msg('Ya existe un huésped con ese documento ('+du[0].nombre_completo+'). Búscalo y selecciónalo para evitar duplicados.',1)}
+   const {data:g,error:e1}=await sb.from('huespedes').insert({id:N.gid,nombre_completo:nom,tipo_documento:doc?$('#hd').value:null,numero_documento:doc||null,telefono:$('#ht').value.trim()||null,correo:$('#hemail')?.value.trim()||null,nacionalidad:$('#hna').value.trim()||null,ciudad_origen:$('#hc').value.trim()||null}).select('id').single();
+   // Si el huésped ya se creó en un intento anterior, se reutiliza en vez de duplicarlo.
+   if(e1?.code==='23505'&&/huespedes_pkey/.test(e1.message||''))hid=N.gid;
+   else if(e1)return msg(e1.code==='23505'?'Ya existe un huésped con ese documento: búscalo arriba':errTxt(e1),1);
+   else hid=g.id;
   }
  }
 const canal=$('#nc').value,ref=$('#nx').value.trim();if((canal==='booking'||canal==='airbnb')&&!ref)return msg(canal==='airbnb'?'El código externo es obligatorio para Airbnb para registrar su pago automáticamente':'El código externo es obligatorio para Booking',1);
@@ -2689,8 +2771,9 @@ const canal=$('#nc').value,ref=$('#nx').value.trim();if((canal==='booking'||cana
   const {error:eh}=await sb.from('huespedes').update({nombre_completo:nom,tipo_documento:doc?$('#hd').value:null,numero_documento:doc||null,telefono:$('#ht').value.trim()||null,correo:$('#hemail').value.trim()||null,nacionalidad:$('#hna').value.trim()||null,ciudad_origen:$('#hc').value.trim()||null}).eq('id',hid);
   if(eh)return msg(eh.code==='23505'?'Ese documento ya está registrado en otro huésped.':errTxt(eh),1);
  }
- const {data:rnew,error}=await sb.rpc('crear_reserva_con_reacomodacion',{p_reserva:{huesped_id:hid,unidad_id:unidad,fecha_entrada:fe,fecha_salida:fs,estado:'confirmada',canal,referencia_externa:ref||null,adultos:+$('#nad').value||1,menores:+$('#nme').value||0,tarifa_noche:+$('#nta').value||0,usa_estacionamiento:$('#nk').checked,noches_estacionamiento:nochesEst,modelo_vehiculo:$('#nk').checked?$('#nv').value.trim():null,patente_vehiculo:$('#nk').checked?$('#np').value.trim():null,no_mover_unidad:$('#nnm').checked,hora_llegada_aprox:horaE||null,hora_salida_aprox:horaS||null},p_plan:N.plan||[],p_iva:0,p_otro:+$('#notro').value||0});
- if(error)return msg(errTxt(error),1);
+ N.intentada=true;
+ const {data:rnew,error}=await sb.rpc('crear_reserva_con_reacomodacion',{p_reserva:{id:N.rid,huesped_id:hid,unidad_id:unidad,fecha_entrada:fe,fecha_salida:fs,estado:'confirmada',canal,referencia_externa:ref||null,adultos:+$('#nad').value||1,menores:+$('#nme').value||0,tarifa_noche:+$('#nta').value||0,usa_estacionamiento:$('#nk').checked,noches_estacionamiento:nochesEst,modelo_vehiculo:$('#nk').checked?$('#nv').value.trim():null,patente_vehiculo:$('#nk').checked?$('#np').value.trim():null,no_mover_unidad:$('#nnm').checked,hora_llegada_aprox:horaE||null,hora_salida_aprox:horaS||null},p_plan:N.plan||[],p_iva:0,p_otro:+$('#notro').value||0});
+ if(error)return msg(esErrorRed(error)?AVISO_CORTE:errTxt(error),1);
  if($('#nk').checked){const pe=await guardarFechasParking(rnew,parkingDates,parkingCupo.permitirSobrecupo);if(pe){await sb.from('reservas').delete().eq('id',rnew);return msg('La reserva se creó pero no se pudieron guardar las fechas de estacionamiento: '+pe.message,1)}}
  if(canal==='airbnb'){
   let pagoAirbnb=await sb.rpc('registrar_pago_airbnb',{p_reserva_id:rnew});
@@ -2706,6 +2789,16 @@ const canal=$('#nc').value,ref=$('#nx').value.trim();if((canal==='booking'||cana
  await cargar();
  msg(canal==='airbnb'?'Reserva Airbnb guardada con pago anticipado registrado en '+nomU(unidad):'Reserva guardada en '+nomU(unidad));
 
+}
+
+// La reserva se guardó en un intento anterior cuya respuesta no llegó: completar lo que faltó, sin crear otra.
+async function terminarReservaReintentada(ya){
+ const bloqueo=ya.estado==='bloqueado',avisos=[];
+ if(!bloqueo&&$('#nk')?.checked&&$('#ne').value===ya.fecha_entrada&&$('#ns').value===ya.fecha_salida){const pe=await guardarFechasParking(ya.id,parkingSelectedDates());if(pe)avisos.push('revisa las fechas de estacionamiento')}
+ if(!bloqueo&&ya.canal==='airbnb'){const p=await sb.rpc('registrar_pago_airbnb',{p_reserva_id:ya.id});if(p.error)avisos.push('revisa el pago de Airbnb')}
+ cerrar();await cargar();
+ if(!bloqueo)await abrirDr(ya.id);
+ msg((bloqueo?'El bloqueo':'La reserva')+' ya había quedado guardad'+(bloqueo?'o':'a')+' en '+nomU(ya.unidad_id)+'. No se creó otr'+(bloqueo?'o':'a')+'.'+(avisos.length?' Por favor, '+avisos.join(' y ')+'.':''),avisos.length?1:0);
 }
 
 // ---------- Detalle de reserva ----------
@@ -2726,27 +2819,43 @@ async function obtenerUidReservaReal(r){
   return r.uid_reserva||'—';
 }
 
-async function abrirDr(id){
- let r=S.res.find(x=>x.id===id);if(!r){const {data:rr}=await sb.from('reservas').select('*').eq('id',id).maybeSingle();r=rr}
- if(!r)return cerrarDr();
+function drNoCargo(id,error){
+ $('#dr').innerHTML='<div class="dr-top" style="display:flex;justify-content:flex-end"><button class="dr-close" onclick="cerrarDr()" aria-label="Cerrar">✕</button></div><div class="al r" role="alert" style="padding:16px"><b>No se pudo cargar la reserva</b><p style="margin:6px 0 12px">'+esc(errTxt(error))+' No se cambió nada.</p><button class="p" onclick="abrirDr(\''+esc(id)+'\')">Reintentar</button></div>';
+}
+// op.vivo: recarga automática por cambios de otra persona; nunca pisa lo que se está escribiendo.
+async function abrirDr(id,op={}){
+ if(!op.descartar&&S.cur?.id!==id&&drSucio()&&!await preguntarDescartar())return;
+ const seq=++DR_SEQ,vigente=()=>seq===DR_SEQ&&!(op.vivo&&drSucio());
+ const D=$('#dr');
+ if(!op.vivo){D.style.display='block';D.innerHTML='<p>Cargando…</p>'}
+ // Leer siempre la reserva desde la base: la copia del calendario puede tener fechas antiguas.
+ const {data:fila,error:fe}=await sb.from('reservas').select('*').eq('id',id).maybeSingle();
+ if(!vigente())return;
+ if(fe){if(!op.vivo)drNoCargo(id,fe);return}
+ if(!fila)return cerrarDr();
+ const enGrilla=S.res.findIndex(x=>x.id===id);if(enGrilla>=0)S.res[enGrilla]={...S.res[enGrilla],...fila};
+ const r=enGrilla>=0?S.res[enGrilla]:fila;
  const u=S.unidades.find(x=>x.id===r.unidad_id);
  if(!u||!puedeVerEdificio(u.edificio_id)){msg('No tienes permiso para ver este edificio',1);return cerrarDr()}
- S.cur=r;const uidReservaPromise=obtenerUidReservaReal(r);const D=$('#dr');D.style.display='block';
- const topConUid=uid=>`<div class="dr-top" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b class="dr-uid">${esc(uid)} · ${esc(u.edificios.nombre)} ${esc(u.codigo)}</b><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">${AUDR.includes(S.perfil?.rol)?'<button class="hue29-audit" onclick="audHistReservaActual()">◷ Ver historial de auditoría</button>':''}<button type="button" onclick="abrirModalPoliticasLink(S.cur.id)">Políticas y firma</button><button class="dr-close" onclick="cerrarDr()" aria-label="Cerrar">✕</button></div></div>`;
+ const uidReservaPromise=obtenerUidReservaReal(r);
+ const topConUid=uid=>`<div class="dr-top" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b class="dr-uid">${esc(uid)} · ${esc(u.edificios.nombre)} ${esc(u.codigo)}</b><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">${AUDR.includes(S.perfil?.rol)?'<button class="hue29-audit" onclick="audHistReservaActual()">◷ Ver historial de auditoría</button>':''}<button type="button" onclick="abrirModalPoliticasLink(S.cur.id)">Políticas y firma</button><button class="dr-close" onclick="pedirCerrarDr()" aria-label="Cerrar">✕</button></div></div>`;
  if(r.estado==='bloqueado'){
-  const uidReservaReal=await uidReservaPromise;r.uid_reserva=uidReservaReal;
+  const uidReservaReal=await uidReservaPromise;if(!vigente())return;r.uid_reserva=uidReservaReal;S.cur=r;
   D.innerHTML=topConUid(uidReservaReal)+`<p> ${esc(r.observaciones)}</p><p>${fmtFechaDia(r.fecha_entrada)} → ${fmtFechaDia(r.fecha_salida)}</p><button class="r" onclick="accion('del')">Quitar bloqueo</button>`;
   return;
  }
- D.innerHTML='<p>Cargando…</p>';
  const q=(t,c,v)=>sb.from(t).select('*').eq(c,v);
- const [c,p,a,n,s,g,gq,hq,pd,uidReservaReal]=await Promise.all([q('cargos','reserva_id',id).order('creado_en'),q('pagos','reserva_id',id).order('pagado_en'),q('acompanantes','reserva_id',id),q('notas_huesped','huesped_id',r.huesped_id).order('creado_en',{ascending:false}).limit(6),q('saldo_reserva','reserva_id',id).maybeSingle(),q('huespedes','id',r.huesped_id).single(),q('garantia_reserva','reserva_id',id).maybeSingle(),sb.from('reservas').select('estado').eq('huesped_id',r.huesped_id).in('estado',['cancelada','no_show']).neq('id',id),sb.from('estacionamiento_reserva_fechas').select('fecha').eq('reserva_id',id).order('fecha'),uidReservaPromise]);
+ const [c,p,a,n,s,g,gq,hq,pd,uidReservaReal]=await Promise.all([q('cargos','reserva_id',id).order('creado_en'),q('pagos','reserva_id',id).order('pagado_en'),q('acompanantes','reserva_id',id),q('notas_huesped','huesped_id',r.huesped_id).order('creado_en',{ascending:false}).limit(6),q('saldo_reserva','reserva_id',id).maybeSingle(),q('huespedes','id',r.huesped_id).maybeSingle(),q('garantia_reserva','reserva_id',id).maybeSingle(),sb.from('reservas').select('estado').eq('huesped_id',r.huesped_id).in('estado',['cancelada','no_show']).neq('id',id),sb.from('estacionamiento_reserva_fechas').select('fecha').eq('reserva_id',id).order('fecha'),uidReservaPromise]);
+ if(!vigente())return;
+ const falla=[c,p,a,n,s,g,gq,hq,pd].find(x=>x.error)?.error;
+ if(falla){if(!op.vivo)drNoCargo(id,falla);return}
  r.uid_reserva=uidReservaReal;
  const pagoIds=(p.data||[]).map(x=>x.id);
  const {data:pmRows,error:pmError}=pagoIds.length?await sb.from('pagos_motivos').select('*').in('pago_id',pagoIds):{data:[],error:null};
  if(pmError)msg('No se pudieron cargar los motivos de los pagos: '+errTxt(pmError),1);
  let grupoHtml='';
-  const {data:gm}=await sb.from('reserva_grupo_miembros').select('grupo_id,orden').eq('reserva_id',id).maybeSingle();
+  const {data:gm,error:gme}=await sb.from('reserva_grupo_miembros').select('grupo_id,orden').eq('reserva_id',id).maybeSingle();
+  if(gme){if(vigente()&&!op.vivo)drNoCargo(id,gme);return}
   if(gm){
    const [gr,mi]=await Promise.all([sb.from('reserva_grupos').select('nombre,estado').eq('id',gm.grupo_id).maybeSingle(),sb.from('reserva_grupo_miembros').select('reserva_id,orden').eq('grupo_id',gm.grupo_id).order('orden')]);
    const ids=(mi.data||[]).map(x=>x.reserva_id);
@@ -2755,6 +2864,8 @@ async function abrirDr(id){
   }else{
    grupoHtml='<div class="sec c3" style="margin:8px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>Sin grupo</b><div class="mu" style="margin-top:3px">Puedes vincularla a un grupo activo o crear uno nuevo.</div></div><button class="p" type="button" onclick="abrirAgregarReservaGrupo()">＋ Agregar a grupo</button></div>';
   }
+  if(!vigente())return;
+  S.cur=r;
   const G=g.data||{},sa=s.data||{},pmL=pmRows||[],parkDates=fechasParkingReserva(r,pd.data||[]);r._parkingDates=parkDates.slice();const dead=['cancelada','no_show'].includes(r.estado),cgs=c.data||[],esCar=x=>['cancelacion','no_show'].includes(x.tipo),cargoCan=cgs.filter(esCar).reduce((a,x)=>a+(+x.total||0),0),totOrig=(r.noches||0)*(r.tarifa_noche||0)+cgs.filter(x=>!esCar(x)).reduce((a,x)=>a+(+x.total||0),0),pagado=dead?(p.data||[]).reduce((a,x)=>a+(+x.monto_clp||0),0):(sa.total_pagado||0),total=dead?totOrig:(sa.total_a_pagar||0),pend=dead?Math.max(0,cargoCan-pagado):Math.max(0,total-pagado);
  const faltaCargoParking=!!r.usa_estacionamiento&&!cgs.some(x=>x.tipo==='estacionamiento');
   const nsOK=r.fecha_entrada<=hoyStr(),B0=({confirmada:[['in','Check-in','p'],['ns','No-show',''],['can','Cancelar','r']],tentativa:[['conf','Confirmar','p'],['ns','No-show',''],['can','Cancelar','r']],en_casa:[['out','Check-out','p']]}[r.estado]||[]).filter(b=>(b[0]!=='ns'||nsOK)&&(b[0]!=='conf'||puedeConfirmarReserva())),
@@ -2776,12 +2887,13 @@ async function abrirDr(id){
  <div class="g2" style="margin-top:10px">${SEL('pk','Método',['efectivo','transferencia','webpay','tarjeta_debito','tarjeta_credito'],'efectivo')}${SEL('pm','Moneda',['CLP','USD'],'CLP')}${F('pa','Monto','','number')}${F('pt','Tipo de cambio (solo USD)','','number')}${F('ptx','ID de transacción (comprobante, transferencia, voucher…)')}</div>
  <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Motivos del mismo pago</b><span class="mu">La suma debe coincidir con el monto del pago.</span></div><div id="pml" style="display:grid;gap:6px;margin-top:7px"></div><button type="button" onclick="agregarMotivoPago()" style="margin-top:7px">＋ Añadir motivo</button></div></div>
  <label style="flex-direction:row;display:flex;gap:6px;margin:8px 0"><input type="checkbox" id="pn"> Pago anticipado</label><div class="sec c5"><h4 class="st"> Cargos extra</h4>${faltaCargoParking ? `<div class="al" role="status"> Esta reserva tiene estacionamiento, pero aún no registra un cargo de estacionamiento. Recuerda agregarlo y revisar el monto antes de guardar. <button type="button" onclick="prepararCargoEstacionamiento(${parkDates.length})">Preparar cargo de estacionamiento</button></div>` : ''}${(c.data||[]).map(x=>{const protegido=['__PMS_IVA__','__PMS_OTRO_PRECIO__','__PMS_AJUSTE_TOTAL_MANUAL__'].includes(x.descripcion);return `<div class="pg" style="position:relative;padding-right:${esGerenciaPlus(S.perfil?.rol)&&!protegido?'86px':'8px'}">${esc(x.tipo.replace(/_/g,' '))} · ${x.cantidad} × ${clp(x.monto_unitario)} = <b>${clp(x.total)}</b> ${esc(x.descripcion||'')}${esGerenciaPlus(S.perfil?.rol)&&!protegido?`<button type="button" class="r" style="position:absolute;right:6px;top:6px;padding:4px 7px;font-size:11px" onclick="eliminarDatoFinanciero('cargo','${x.id}')">Eliminar</button>`:''}</div>`}).join('')||'<p class="mu" style="margin-top:0">Sin cargos extra</p>'}
- <div class="g2" style="margin-top:10px"><label>Tipo de cargo<select id="ct" onchange="defCargo()">${['check_in_temprano','check_out_tardio','estacionamiento','dano_penalizacion','minibar','lavanderia','desayuno','otro','descuento'].map(x=>`<option value="${x}">${x.replace(/_/g,' ')}</option>`).join('')}</select></label>${F('cd','Descripción del cargo')}${F('cq','Cantidad de horas (o noches)',1,'number')}${F('cm','Monto unitario',0,'number')}</div></div></div>
+ <div class="g2" style="margin-top:10px"><label>Tipo de cargo<select id="ct" onchange="defCargo()"><option value="">Elegir…</option>${['check_in_temprano','check_out_tardio','estacionamiento','dano_penalizacion','minibar','lavanderia','desayuno','otro','descuento'].map(x=>`<option value="${x}">${x.replace(/_/g,' ')}</option>`).join('')}</select></label>${F('cd','Descripción del cargo')}${F('cq','Cantidad de horas (o noches)',1,'number')}${F('cm','Monto unitario',0,'number')}</div></div></div>
  
  </div></div>`;
  instalarSincronizacionPrecios('rto','rt','rhent','rhsal');
 sincronizarPrecio('rto','rt','rhent','rhsal','tarifa');
  prepararParkingDetalle(r,parkDates);
+ DR_FILA={r:{...fila},g:{...G}};CARGO_ID=null;
  registrarFirmaFormularioReserva(r.id);
 }
 function prepararParkingDetalle(r,dates){
@@ -2877,9 +2989,13 @@ async function guardarEditorReserva(){
   if(!cupo)return;
   permitirSobrecupo=!!cupo.permitirSobrecupo;
  }
- const payload={p_reserva_id:r.id,p_huesped_nombre:puedeEditarCampo('guest_name')?v('er_nombre'):null,p_tipo_documento:puedeEditarCampo('guest_document')?v('er_td'):null,p_numero_documento:puedeEditarCampo('guest_document')?v('er_doc'):null,p_telefono:puedeEditarCampo('guest_contact')?v('er_tel'):null,p_correo:puedeEditarCampo('guest_contact')?v('er_correo'):null,p_nacionalidad:puedeEditarCampo('guest_contact')?v('er_nac'):null,p_ciudad_origen:puedeEditarCampo('guest_contact')?v('er_ciudad'):null,p_estado:puedeEditarCampo('status')?v('er_estado'):null,p_fecha_entrada:puedeEditarCampo('dates')?v('er_ent'):null,p_fecha_salida:puedeEditarCampo('dates')?v('er_sal'):null,p_unidad_id:puedeEditarCampo('building_category_unit')?v('er_uni'):null,p_canal:puedeEditarCampo('channel')?v('er_canal'):null,p_referencia_externa:puedeEditarCampo('channel')?v('er_ref'):null,p_adultos:puedeEditarCampo('occupancy')?n('er_ad'):null,p_menores:puedeEditarCampo('occupancy')?n('er_me'):null,p_tarifa_noche:puedeEditarCampo('rate')?n('er_tar'):null,p_iva_total:0,p_otro_precio:puedeEditarCampo('price_other')?n('er_otro'):null,p_total_manual:puedeEditarCampo('total')?n('er_total'):null,p_modelo_vehiculo:modelo,p_patente_vehiculo:patente,p_cupo_estacionamiento:puedeEditarCampo('vehicle')?(usa?n('er_cupo'):null):null,p_noches_estacionamiento:usa===true&&editableDates?dates.length:null,p_usa_estacionamiento:puedeEditarCampo('vehicle')?$('#er_est').checked:null,p_observaciones:puedeEditarCampo('observations')?v('er_obs'):null};
+ const payload={p_reserva_id:r.id,p_huesped_nombre:puedeEditarCampo('guest_name')?v('er_nombre'):null,p_tipo_documento:puedeEditarCampo('guest_document')?v('er_td'):null,p_numero_documento:puedeEditarCampo('guest_document')?v('er_doc'):null,p_telefono:puedeEditarCampo('guest_contact')?v('er_tel'):null,p_correo:puedeEditarCampo('guest_contact')?v('er_correo'):null,p_nacionalidad:puedeEditarCampo('guest_contact')?v('er_nac'):null,p_ciudad_origen:puedeEditarCampo('guest_contact')?v('er_ciudad'):null,p_estado:puedeEditarCampo('status')?v('er_estado'):null,p_fecha_entrada:puedeEditarCampo('dates')?v('er_ent'):null,p_fecha_salida:puedeEditarCampo('dates')?v('er_sal'):null,p_unidad_id:puedeEditarCampo('building_category_unit')?v('er_uni'):null,p_canal:puedeEditarCampo('channel')?v('er_canal'):null,p_referencia_externa:puedeEditarCampo('channel')?v('er_ref'):null,p_adultos:puedeEditarCampo('occupancy')?n('er_ad'):null,p_menores:puedeEditarCampo('occupancy')?n('er_me'):null,p_tarifa_noche:puedeEditarCampo('rate')?n('er_tar'):null,p_iva_total:0,p_otro_precio:puedeEditarCampo('price_other')?n('er_otro'):null,p_total_manual:puedeEditarCampo('total')?n('er_total'):null,p_modelo_vehiculo:modelo,p_patente_vehiculo:patente,p_cupo_estacionamiento:puedeEditarCampo('vehicle')?(usa?n('er_cupo'):null):null,p_noches_estacionamiento:usa===true&&editableDates?dates.length:null,p_usa_estacionamiento:puedeEditarCampo('vehicle')?$('#er_est').checked:null,p_observaciones:puedeEditarCampo('observations')?($('#er_obs')?.value??null):null};
  if(payload.p_fecha_salida&&payload.p_fecha_entrada&&payload.p_fecha_salida<=payload.p_fecha_entrada)return msg('La salida debe ser posterior a la entrada',1);if(payload.p_canal==='booking'&&!String(payload.p_referencia_externa||'').trim())return msg('El código externo es obligatorio para Booking',1);
+ const ahora=await leerFichaBase(r);if(ahora.error)return msg(errTxt(ahora.error)+' No se guardó nada.',1);
+ const ajenos=FICHA_CAMPOS.filter(c=>c.tabla==='r'&&valorFicha(c.tipo,r[c.col])!==valorFicha(c.tipo,ahora.r[c.col]));
+ if(ajenos.length){const {data:quien}=await sb.rpc('reserva_ultimo_cambio',{p_reserva_id:r.id});if(!await pmsDialog({title:(quien?.[0]?.nombre||'Otra persona')+' modificó esta reserva',message:'Cambió mientras tenías el editor abierto:\n\n'+ajenos.map(c=>'• '+c.nombre+': «'+textoFicha(c,valorFicha(c.tipo,ahora.r[c.col]))+'»').join('\n')+'\n\nSi guardas, se reemplaza por lo que muestra tu editor.',confirmLabel:'Usar lo mío',cancelLabel:'Volver'}))return}
  const {error}=await sb.rpc('editar_reserva_completa',payload);if(error)return msg(errTxt(error),1);
+ if(usa&&puedeEditarCampo('vehicle')&&payload.p_cupo_estacionamiento===null&&r.cupo_estacionamiento){const {error:ce}=await sb.from('reservas').update({cupo_estacionamiento:null}).eq('id',r.id);if(ce)return msg(errTxt(ce),1)}
  if(puedeEditarCampo('guest_name')||puedeEditarCampo('guest_document')||puedeEditarCampo('guest_contact')){
   const gh=await sb.from('huespedes').select('nombre_completo,tipo_documento,numero_documento,telefono,correo,nacionalidad,ciudad_origen').eq('id',r.huesped_id).maybeSingle();
   if(gh.error||!gh.data)return msg('No se pudieron verificar los datos del huésped después de guardar.',1);
@@ -3008,6 +3124,7 @@ async function ejecutarExtensionEstadia(){
  if(actual.fecha_entrada!==e.nuevaEntrada||actual.fecha_salida!==e.nuevaSalida||Number(actual.noches)!==diff(e.nuevaEntrada,e.nuevaSalida))
   return msg('La extensión no quedó guardada con las fechas solicitadas. No se cerró la ventana para que puedas revisar.',1);
  cerrar();
+ $('#dr').innerHTML='<p>Cargando…</p>';
  await cargar();
  await abrirDr(e.reservaId);
  msg('Estadía extendida correctamente: '+e.nuevaEntrada+' → '+e.nuevaSalida);
@@ -3360,176 +3477,146 @@ async function guardarR(){
  await guardarDesglosePrecio(S.cur.id,0,+$('#ro2').value||0);refrescar()
 }
 function agregarAcompananteDetalle(){const box=$('#acEditList'),nameEl=$('#an'),docEl=$('#ad'),minorEl=$('#am');if(!box)return;const nombre=(nameEl?.value||'').trim();if(!nombre){msg('Ingresa el nombre del acompañante antes de añadirlo.',1);nameEl?.focus();return}const documento=(docEl?.value||'').trim(),menor=!!minorEl?.checked;box.insertAdjacentHTML('beforeend',`<div class="pg ac-edit-row" data-new="1" data-id=""><div class="g2"><input class="ac-name" value="${esc(nombre)}"><input class="ac-doc" value="${esc(documento)}"></div><label style="display:flex;flex-direction:row;gap:6px;margin-top:5px"><input class="ac-minor" type="checkbox" ${menor?'checked':''}> Menor</label><button type="button" onclick="marcarAcEliminado(this)" style="margin-top:5px">Quitar</button></div>`);if(nameEl)nameEl.value='';if(docEl)docEl.value='';if(minorEl)minorEl.checked=false;msg('Acompañante añadido a la ficha. Pulsa «Guardar Cambios» para guardarlo.')}function marcarAcEliminado(btn){const row=btn.closest('.ac-edit-row');if(!row)return;row.dataset.deleted='1';row.style.opacity='.45';row.querySelectorAll('input').forEach(x=>x.disabled=true);btn.textContent='Se eliminará';btn.onclick=null}
+// v3.18.0 · La ficha guarda solo lo que se cambió: lo que otra persona modificó mientras tanto no se pisa.
+// [campo, nombre, tabla, columna, tipo, parámetro del RPC]
+const FICHA_CAMPOS=[
+ ['gname','Nombre del huésped','h','nombre_completo','txt','p_huesped_nombre'],['gd','Tipo de documento','h','tipo_documento','txt'],['gn','N° de documento','h','numero_documento','txt'],['gt','Teléfono','h','telefono','txt'],['gna','Nacionalidad','h','nacionalidad','txt'],['gc','Ciudad','h','ciudad_origen','txt'],
+ ['rhent','Entrada','r','fecha_entrada','fecha','p_fecha_entrada'],['rhsal','Salida','r','fecha_salida','fecha','p_fecha_salida'],
+ ['rh1','Hora de llegada','r','hora_llegada_aprox','hora'],['rh2','Hora de salida','r','hora_salida_aprox','hora'],['rb','N° de boleta','r','numero_boleta','txt'],['rx','Código externo','r','referencia_externa','txt'],['rnm','No mover unidad','r','no_mover_unidad','bool'],
+ ['rc','Canal','r','canal','txt','p_canal'],['ra','Adultos','r','adultos','num','p_adultos'],['rm','Menores','r','menores','num','p_menores'],['rt','Tarifa por noche','r','tarifa_noche','num','p_tarifa_noche'],
+ ['re','Usa estacionamiento','r','usa_estacionamiento','bool','p_usa_estacionamiento'],['rv','Vehículo','r','modelo_vehiculo','txt','p_modelo_vehiculo'],['rp','Patente','r','patente_vehiculo','txt','p_patente_vehiculo'],['rcu','Cupo de estacionamiento','r','cupo_estacionamiento','num','p_cupo_estacionamiento']
+].map(([id,nombre,tabla,col,tipo,rpc])=>({id,nombre,tabla,col,tipo,rpc}));
+function valorFicha(tipo,v){
+ if(tipo==='bool')return !!v;
+ const t=String(v??'').trim();if(!t)return null;
+ if(tipo==='num')return Number(t);
+ if(tipo==='fecha')return t.slice(0,10);
+ if(tipo==='hora'){const m=t.match(/^(\d{1,2}):([0-5]\d)/);return m?m[1].padStart(2,'0')+':'+m[2]:t}
+ return t;
+}
+function textoFicha(c,v){
+ if(c.tipo==='bool')return v?'sí':'no';if(v===null||v===undefined)return '(vacío)';
+ return c.tipo==='fecha'?fmtFechaDia(v):c.id==='rt'?clp(v):String(v);
+}
+async function leerFichaBase(r){
+ const [a,b]=await Promise.all([sb.from('reservas').select('*').eq('id',r.id).maybeSingle(),sb.from('huespedes').select('*').eq('id',r.huesped_id).maybeSingle()]);
+ const error=a.error||b.error||(!a.data?new Error('La reserva ya no existe'):null);
+ return {error,r:a.data,h:b.data||{}};
+}
 async function guardarCambiosReservaDetalle(op={}){
- const r=S.cur;if(!r)return false;
- const v=id=>$('#'+id)?.value||null,raw=id=>$('#'+id)?.value??'',n=id=>$('#'+id)?.value===''?null:+$('#'+id).value;
- const horaLlegada=normalizarHoraValor(raw('rh1')),horaSalida=normalizarHoraValor(raw('rh2'));
- if(horaLlegada===null){msg('La hora de llegada debe estar en formato 24 horas HH:MM (por ejemplo, 14:30).',1);return false}
- if(horaSalida===null){msg('La hora de salida debe estar en formato 24 horas HH:MM (por ejemplo, 14:30).',1);return false}
- const usa=$('#re')?.checked??false,dates=usa?fechasParkingSeleccionadas('rpdates'):[];
- if(usa&&(!v('rv')?.trim()||!v('rp')?.trim())){msg('Para usar estacionamiento debes indicar modelo y patente',1);return false}
- if(usa&&!dates.length){msg('Selecciona al menos una fecha de estacionamiento',1);return false}
+ const r=S.cur;if(!r||!DR_FILA)return false;
+ const fallo=t=>{msg(t,1);return false},el=id=>$('#'+id),leer=id=>{const e=el(id);return e?(e.type==='checkbox'?e.checked:e.value):undefined};
+ const tocado=id=>el(id)&&String(leer(id))!==String(DR_BASE[id]??'');
+ if(el('an')?.value.trim())agregarAcompananteDetalle();
+ else if(el('ad')?.value.trim())return fallo('Falta el nombre del acompañante. No se guardó nada.');
+ const cambios=FICHA_CAMPOS.filter(c=>el(c.id)).map(c=>({...c,mio:valorFicha(c.tipo,leer(c.id)),base:valorFicha(c.tipo,DR_BASE[c.id])})).filter(c=>c.mio!==c.base);
+ const cambia=id=>cambios.some(c=>c.id===id),mio=id=>{const c=FICHA_CAMPOS.find(x=>x.id===id);return valorFicha(c.tipo,leer(id))};
+ if(cambia('gname')&&!mio('gname'))return fallo('El nombre del huésped no puede quedar vacío. No se guardó nada.');
+ for(const [id,cual] of [['rh1','llegada'],['rh2','salida']])if(cambia(id)&&normalizarHoraValor(leer(id))===null)return fallo('La hora de '+cual+' debe estar en formato 24 horas HH:MM (por ejemplo, 14:30).');
+ const cambianFechas=cambia('rhent')||cambia('rhsal');
+ if(cambianFechas){
+  if(!mio('rhent')||!mio('rhsal')||mio('rhsal')<=mio('rhent'))return fallo('La salida debe ser posterior a la entrada');
+  if(!fechasRazonables(mio('rhent'),mio('rhsal')))return fallo('Revisa las fechas: el año o la cantidad de noches no es correcto');
+ }
+ const usa=!!leer('re'),entrada=mio('rhent'),salida=mio('rhsal');
+ const limpias=l=>[...new Set((l||[]).map(d=>String(d).slice(0,10)))].sort();
+ const dates=usa?limpias(fechasParkingSeleccionadas('rpdates')).filter(d=>d>=entrada&&d<salida):[];
+ const parkingCambia=['re','rv','rp','rcu'].some(cambia)||JSON.stringify(dates)!==JSON.stringify(r.usa_estacionamiento?limpias(r._parkingDates):[])||(cambianFechas&&usa);
+ if(parkingCambia&&usa){
+  if(!mio('rv')||!mio('rp'))return fallo('Para usar estacionamiento debes indicar modelo y patente');
+  if(!dates.length)return fallo('Selecciona al menos una fecha de estacionamiento');
+ }
+ const filas=[...document.querySelectorAll('#acEditList .ac-edit-row')].map(row=>{
+  const nom=row.querySelector('.ac-name'),doc=row.querySelector('.ac-doc'),men=row.querySelector('.ac-minor'),id=row.dataset.id,borrar=row.dataset.deleted==='1';
+  return {row,id,borrar,nombre:nom?.value.trim()||'',doc:doc?.value.trim()||null,menor:!!men?.checked,cambia:borrar?!!id:!id||nom.value!==nom.defaultValue||doc.value!==doc.defaultValue||men.checked!==men.defaultChecked};
+ }).filter(x=>x.cambia);
+ if(filas.some(x=>!x.borrar&&!x.nombre))return fallo('Cada acompañante debe tener un nombre. Corrige la fila vacía antes de guardar.');
+ const errorDinero=revisarDinero();if(errorDinero)return fallo(errorDinero.message);
+ const precioCambia=cambianFechas||cambia('rt')||tocado('rto'),otroCambia=tocado('ro2'),hayPago=pagoEscrito(),hayCargo=cargoEscrito();
+ if(!cambios.length&&!parkingCambia&&!filas.length&&!precioCambia&&!otroCambia&&!hayPago&&!hayCargo){if(!op.silencioso)msg('No hay cambios para guardar');registrarFirmaFormularioReserva(r.id);return true}
+
+ // Comparar con lo que hay ahora en la base: si otra persona cambió lo mismo, preguntar antes de reemplazar.
+ const ahora=await leerFichaBase(r);
+ if(ahora.error)return fallo(errTxt(ahora.error)+' No se guardó nada.');
+ const revisar=new Set(cambios.map(c=>c.id));
+ if(precioCambia)['rhent','rhsal','rt'].forEach(x=>revisar.add(x));
+ if(parkingCambia)['re','rv','rp','rcu'].forEach(x=>revisar.add(x));
+ const choques=FICHA_CAMPOS.filter(c=>revisar.has(c.id)&&el(c.id)).map(c=>({...c,mio:mio(c.id),antes:valorFicha(c.tipo,DR_FILA[c.tabla==='h'?'g':'r']?.[c.col]),actual:valorFicha(c.tipo,ahora[c.tabla]?.[c.col])})).filter(c=>c.antes!==c.actual&&c.actual!==c.mio);
+ if(choques.length){
+  const {data:quien}=await sb.rpc('reserva_ultimo_cambio',{p_reserva_id:r.id});
+  const nombre=quien?.[0]?.nombre||'Otra persona';
+  const ok=await pmsDialog({title:nombre+' modificó esta reserva',message:'Cambió lo mismo que tú mientras tenías la ficha abierta:\n\n'+choques.map(c=>'• '+c.nombre+': ahora dice «'+textoFicha(c,c.actual)+'» y tú escribiste «'+textoFicha(c,c.mio)+'»').join('\n')+'\n\n¿Reemplazar por lo tuyo?',confirmLabel:'Usar lo mío',cancelLabel:'Volver a la ficha'});
+  if(!ok)return false;
+ }
  let permitirSobrecupo=false;
- if(usa){
-  const u0=S.unidades.find(u=>u.id===r.unidad_id);
-  const cupo=await avisoCupoFechas(u0?.edificio_id,dates,r.id);
+ if(parkingCambia&&usa){
+  const cupo=await avisoCupoFechas(S.unidades.find(u=>u.id===r.unidad_id)?.edificio_id,dates,r.id);
   if(!cupo)return false;
   permitirSobrecupo=!!cupo.permitirSobrecupo;
  }
- const payload={p_reserva_id:r.id,p_huesped_nombre:v('gname'),p_tipo_documento:v('gd'),p_numero_documento:v('gn'),p_telefono:v('gt'),p_correo:null,p_nacionalidad:v('gna'),p_ciudad_origen:v('gc'),p_estado:null,p_fecha_entrada:v('rhent'),p_fecha_salida:v('rhsal'),p_unidad_id:null,p_canal:v('rc'),p_referencia_externa:raw('rx'),p_adultos:n('ra'),p_menores:n('rm'),p_tarifa_noche:n('rt'),p_total_manual:n('rto'),p_modelo_vehiculo:usa?v('rv'):null,p_patente_vehiculo:usa?v('rp'):null,p_cupo_estacionamiento:usa?n('rcu'):null,p_usa_estacionamiento:usa,p_observaciones:v('ro'),p_iva_total:0,p_otro_precio:n('ro2'),p_noches_estacionamiento:dates.length};
- if(payload.p_fecha_salida<=payload.p_fecha_entrada){msg('La salida debe ser posterior a la entrada',1);return false}
- const {error}=await sb.rpc('editar_reserva_completa',payload);if(error){msg(errTxt(error),1);return false}
- // Estos campos están en reservas, pero no forman parte de la firma histórica del RPC.
- // Guardarlos explícitamente evita que la UI parezca guardar y luego revierta los valores.
- const camposDirectos={
-  hora_llegada_aprox:horaLlegada||null,
-  hora_salida_aprox:horaSalida||null,
-  numero_boleta:v('rb'),
-  // Una cadena vacía es una instrucción explícita de borrar el código externo.
-  // No usar v('rx') aquí: convierte "" en null y el RPC interpreta null como "no cambiar".
-  referencia_externa:raw('rx').trim()||null
- };
- // Un solo UPDATE para los campos complementarios de la reserva; la actualización
- // del huésped se ejecuta en paralelo porque afecta otra tabla y no depende de este UPDATE.
- const guestUpdate={
-  nombre_completo:payload.p_huesped_nombre,
-  tipo_documento:payload.p_tipo_documento,
-  numero_documento:payload.p_numero_documento,
-  telefono:payload.p_telefono,
-  nacionalidad:payload.p_nacionalidad,
-  ciudad_origen:payload.p_ciudad_origen
- };
- const noMoverValue=$('#rnm')?.checked??r.no_mover_unidad;
- const igual=(a,b)=>String(a??'').trim()===String(b??'').trim();
- const horaCanonica=valor=>{const s=String(valor??'').trim();if(!s)return '';const m=s.match(/^(\d{1,2}):([0-5]\d)/);if(m&&Number(m[1])<=23)return String(Number(m[1])).padStart(2,'0')+':'+m[2];return s.slice(0,5)};
- const horaIgual=(a,b)=>horaCanonica(a)===horaCanonica(b);
- const directChanged=
-  !horaIgual(camposDirectos.hora_llegada_aprox,r.hora_llegada_aprox)||
-  !horaIgual(camposDirectos.hora_salida_aprox,r.hora_salida_aprox)||
-  !igual(camposDirectos.numero_boleta,r.numero_boleta)||
-  !igual(camposDirectos.referencia_externa,r.referencia_externa);
- const moverChanged=Boolean(noMoverValue)!==Boolean(r.no_mover_unidad);
- // Persistir siempre las horas normalizadas: S.cur puede contener una fila antigua de la grilla.
- const patchReserva={hora_llegada_aprox:camposDirectos.hora_llegada_aprox,hora_salida_aprox:camposDirectos.hora_salida_aprox};
- if(directChanged)Object.assign(patchReserva,camposDirectos);
- if(moverChanged)patchReserva.no_mover_unidad=noMoverValue;
- const [directResult,guestResult]=await Promise.all([
-  Object.keys(patchReserva).length
-   ?sb.from('reservas').update(patchReserva).eq('id',r.id)
-   :Promise.resolve({error:null}),
-  sb.from('huespedes').update(guestUpdate).eq('id',r.huesped_id)
- ]);
- if(directResult.error){msg('La reserva se guardó parcialmente, pero no se pudieron guardar la llegada/salida aproximadas, la boleta, el código externo o la regla de movimiento: '+errTxt(directResult.error),1);return false}
- if(guestResult.error){msg('No se pudieron guardar los datos del huésped: '+errTxt(guestResult.error),1);return false}
- const originalesParking=Array.isArray(r._parkingDates)?[...new Set(r._parkingDates.map(d=>String(d).slice(0,10)))].sort():null;
- const fechasActualesParking=[...new Set((usa?dates:[]).map(d=>String(d).slice(0,10)))].sort();
- const parkingSinCambios=originalesParking!==null
-  &&Boolean(usa)===Boolean(r.usa_estacionamiento)
-  &&Number(r.noches_estacionamiento||0)===(usa?dates.length:0)
-  &&JSON.stringify(originalesParking)===JSON.stringify(fechasActualesParking);
- // No reescribir ni releer tres veces estacionamiento cuando el usuario no lo modificó.
- // Si no tenemos el snapshot original, mantenemos el camino de verificación completo.
- if(!parkingSinCambios){
-  const pe=await guardarFechasParking(r.id,dates,permitirSobrecupo);
-  if(pe){msg('La reserva se guardó, pero no se pudieron actualizar las fechas de estacionamiento: '+pe.message,1);return false}
-  r._parkingDates=fechasActualesParking.slice();
- }
- const pagoErr=await guardarPagoFormulario();if(pagoErr){msg('La reserva se guardó, pero no se pudo registrar el pago: '+errTxt(pagoErr),1);return false}
- const cargoErr=await guardarCargoFormulario();if(cargoErr){msg('La reserva se guardó, pero no se pudo registrar el cargo: '+errTxt(cargoErr),1);return false}
 
- // Verificación final: no cerramos la ficha ni mostramos "guardado" hasta
- // comprobar que Supabase realmente conservó los valores enviados.
- const vr=await sb.from('reservas').select('id,fecha_entrada,fecha_salida,hora_llegada_aprox,hora_salida_aprox,numero_boleta,canal,referencia_externa,adultos,menores,tarifa_noche,modelo_vehiculo,patente_vehiculo,cupo_estacionamiento,usa_estacionamiento,noches_estacionamiento,observaciones,no_mover_unidad,huesped_nombre_copia').eq('id',r.id).maybeSingle();
- if(vr.error||!vr.data)return msg('Los cambios no pudieron verificarse en Supabase: '+errTxt(vr.error||new Error('Reserva no encontrada después de guardar')),1),false;
- let vv=vr.data;const same=(a,b)=>String(a??'')===String(b??'');
- const construirChecks=()=>[
-  ['entrada',payload.p_fecha_entrada,vv.fecha_entrada],
-  ['salida',payload.p_fecha_salida,vv.fecha_salida],
-  ['hora de llegada aproximada',camposDirectos.hora_llegada_aprox,vv.hora_llegada_aprox],
-  ['hora de salida aproximada',camposDirectos.hora_salida_aprox,vv.hora_salida_aprox],
-  ['número de boleta',camposDirectos.numero_boleta,vv.numero_boleta],
-  ['código externo',camposDirectos.referencia_externa,vv.referencia_externa],
-  ['canal',payload.p_canal,vv.canal],
-  ['adultos',payload.p_adultos,vv.adultos],
-  ['menores',payload.p_menores,vv.menores],
-  ['tarifa',payload.p_tarifa_noche,vv.tarifa_noche],
-  ['vehículo',payload.p_modelo_vehiculo,vv.modelo_vehiculo],
-  ['patente',payload.p_patente_vehiculo,vv.patente_vehiculo],
-  ['cupo estacionamiento',payload.p_cupo_estacionamiento,vv.cupo_estacionamiento],
-  ['usa estacionamiento',payload.p_usa_estacionamiento,vv.usa_estacionamiento],
-  ['noches estacionamiento',payload.p_noches_estacionamiento,vv.noches_estacionamiento],
-  ['observaciones',payload.p_observaciones,vv.observaciones],
-  ['no mover unidad',$('#rnm')?.checked??r.no_mover_unidad,vv.no_mover_unidad]
- ];
- let checks=construirChecks();
- let bad=checks.find(x=>!(x[0].startsWith('hora de')?horaIgual(x[1],x[2]):same(x[1],x[2])));
- // Una lectura inmediata puede devolver un valor temporalmente desfasado tras la escritura.
- // Si el único problema detectado es una hora, confirmar con una segunda lectura antes de avisar.
- if(bad&&(bad[0]==='hora de llegada aproximada'||bad[0]==='hora de salida aproximada')){
-  const {data:horaReleida,error:horaRelecturaError}=await sb.from('reservas')
-   .select('hora_llegada_aprox,hora_salida_aprox').eq('id',r.id).maybeSingle();
-  if(!horaRelecturaError&&horaReleida){
-   vv={...vv,...horaReleida};checks=construirChecks();
-   bad=checks.find(x=>!(x[0].startsWith('hora de')?horaIgual(x[1],x[2]):same(x[1],x[2])));
-  }
+ // Reserva: el RPC conserva todo parámetro que no se envía.
+ const payload={};
+ cambios.filter(c=>c.rpc&&c.mio!==null).forEach(c=>payload[c.rpc]=c.mio);
+ if(precioCambia){payload.p_fecha_entrada=entrada;payload.p_fecha_salida=salida;if(mio('rt')!==null)payload.p_tarifa_noche=mio('rt');const total=valorFicha('num',leer('rto'));if(total!==null)payload.p_total_manual=total}
+ if(otroCambia)payload.p_otro_precio=valorFicha('num',leer('ro2'))||0;
+ if(cambia('rc')||cambia('rx')){payload.p_canal=mio('rc');payload.p_referencia_externa=mio('rx')||''}
+ if(parkingCambia){payload.p_usa_estacionamiento=usa;payload.p_noches_estacionamiento=dates.length;if(usa){payload.p_modelo_vehiculo=mio('rv');payload.p_patente_vehiculo=mio('rp')}}
+ if(Object.keys(payload).length){const {error}=await sb.rpc('editar_reserva_completa',{p_reserva_id:r.id,...payload});if(error)return fallo(errTxt(error))}
+ // Campos que el RPC no maneja o no puede dejar vacíos.
+ const directos={},huesped={};
+ cambios.forEach(c=>{if(c.tabla==='h')huesped[c.col]=c.mio;else if(!c.rpc||(c.id==='rcu'&&c.mio===null))directos[c.col]=c.mio});
+ const [dr,hr]=await Promise.all([
+  Object.keys(directos).length?sb.from('reservas').update(directos).eq('id',r.id):{error:null},
+  Object.keys(huesped).length?sb.from('huespedes').update(huesped).eq('id',r.huesped_id):{error:null}
+ ]);
+ if(hr.error)return fallo(hr.error.code==='23505'?'Ya existe otro huésped con ese documento. Los datos del huésped no se guardaron.':'No se pudieron guardar los datos del huésped: '+errTxt(hr.error));
+ if(dr.error)return fallo('No se pudieron guardar todos los datos de la reserva: '+errTxt(dr.error));
+ if(parkingCambia){
+  const pe=await guardarFechasParking(r.id,dates,permitirSobrecupo);
+  if(pe)return fallo('La reserva se guardó, pero no se pudieron actualizar las fechas de estacionamiento: '+errTxt(pe));
+  r._parkingDates=dates.slice();
  }
- if(bad)return msg('El cambio de '+bad[0]+' no quedó guardado en Supabase. El sistema no cerró la ficha para evitar que pierdas el cambio.',1),false;
- if(puedeEditarCampo('guest_name')||puedeEditarCampo('guest_document')||puedeEditarCampo('guest_contact')){
-  const hg=await sb.from('huespedes').select('nombre_completo,tipo_documento,numero_documento,telefono,correo,nacionalidad,ciudad_origen').eq('id',r.huesped_id).maybeSingle();
-  if(hg.error||!hg.data)return msg('No se pudieron verificar los datos del huésped después de guardar. La ficha no se cerró.',1),false;
-  const guestChecks=[
-    ['nombre',payload.p_huesped_nombre,hg.data.nombre_completo],
-    ['tipo de documento',payload.p_tipo_documento,hg.data.tipo_documento],
-    ['número de documento',payload.p_numero_documento,hg.data.numero_documento],
-    ['teléfono',payload.p_telefono,hg.data.telefono],
-    ['correo',payload.p_correo,hg.data.correo],
-    ['nacionalidad',payload.p_nacionalidad,hg.data.nacionalidad],
-    ['ciudad de origen',payload.p_ciudad_origen,hg.data.ciudad_origen]
-  ].filter(x=>x[1]!==null&&x[1]!==undefined&&String(x[1]).trim()!=='');
-  const badGuest=guestChecks.find(x=>!same(x[1],x[2]));
-  if(badGuest)return msg('El cambio de '+badGuest[0]+' no quedó guardado en Supabase. La ficha no se cerró para evitar perderlo.',1),false;
+ for(const f of filas){
+  const fila={nombre_completo:f.nombre,numero_documento:f.doc,es_menor:f.menor};
+  const q=f.borrar?sb.from('acompanantes').delete().eq('id',f.id):f.id?sb.from('acompanantes').update(fila).eq('id',f.id):sb.from('acompanantes').insert({reserva_id:r.id,...fila});
+  const {data,error}=await q.select('id').maybeSingle();
+  if(error||!data)return fallo('No se pudo '+(f.borrar?'eliminar':'guardar')+' el acompañante'+(f.nombre?' '+f.nombre:'')+(error?': '+errTxt(error):'. La ficha sigue abierta.'));
+  if(f.borrar){f.row.remove();continue}
+  f.row.dataset.id=data.id;delete f.row.dataset.new;
+  f.row.querySelector('.ac-name').defaultValue=f.row.querySelector('.ac-name').value;f.row.querySelector('.ac-doc').defaultValue=f.row.querySelector('.ac-doc').value;f.row.querySelector('.ac-minor').defaultChecked=f.menor;
  }
- for(const row of [...document.querySelectorAll('#acEditList .ac-edit-row')]){
-  const id=row.dataset.id;
-  if(row.dataset.deleted==='1'){
-   if(id){const {data:deleted,error:e}=await sb.from('acompanantes').delete().eq('id',id).select('id').maybeSingle();if(e){msg('No se pudo eliminar el acompañante: '+errTxt(e),1);return false}if(!deleted)return msg('No se pudo confirmar la eliminación del acompañante. La ficha permanece abierta.',1),false}
-   continue;
-  }
-  const name=row.querySelector('.ac-name')?.value.trim()||'';
-  if(!name)return msg('Cada acompañante debe tener un nombre. Corrige la fila vacía antes de guardar.',1),false;
-  const doc=row.querySelector('.ac-doc')?.value.trim()||null,minor=!!row.querySelector('.ac-minor')?.checked;
-  if(id){const {data:updated,error:e}=await sb.from('acompanantes').update({nombre_completo:name,numero_documento:doc,es_menor:minor}).eq('id',id).select('id').maybeSingle();if(e){msg('No se pudo guardar el acompañante: '+errTxt(e),1);return false}if(!updated)return msg('No se pudo confirmar el guardado del acompañante existente. La ficha permanece abierta.',1),false}
-  else{const {data:inserted,error:e}=await sb.from('acompanantes').insert({reserva_id:r.id,nombre_completo:name,numero_documento:doc,es_menor:minor}).select('id').single();if(e){msg('No se pudo guardar el acompañante: '+errTxt(e),1);return false}if(!inserted?.id)return msg('Supabase no confirmó el nuevo acompañante. La ficha permanece abierta.',1),false;row.dataset.id=inserted.id;delete row.dataset.new}
+ // Comprobar en la base que quedó lo que se escribió.
+ const final=await leerFichaBase(r);
+ if(final.error)return fallo('No se pudo comprobar el guardado: '+errTxt(final.error)+(hayPago||hayCargo?' El pago o cargo todavía no se registra.':'')+' Vuelve a pulsar Guardar.');
+ const perdidos=cambios.filter(c=>!(parkingCambia&&!usa&&['rv','rp','rcu'].includes(c.id))&&!(c.rpc&&c.mio===null&&c.id!=='rcu')&&valorFicha(c.tipo,final[c.tabla]?.[c.col])!==c.mio).map(c=>c.nombre);
+ // El dinero va al final: así un error anterior nunca deja un pago registrado dos veces.
+ const hechos=[];
+ if(hayPago){
+  const t=$('#pm').value==='USD'?'US$'+$('#pa').value:clp(+$('#pa').value),e=await guardarPagoFormulario();
+  if(e)return fallo('El pago no se registró: '+errTxt(e)+(cambios.length?' (los demás cambios sí se guardaron)':''));
+  hechos.push('Pago de '+t+' registrado');
+ }
+ if(hayCargo){
+  const t=clp((+$('#cm').value||0)*(+$('#cq').value||1)),e=await guardarCargoFormulario();
+  if(e)return fallo((hechos.length?hechos.join(' · ')+'. ':'')+'El cargo no se registró: '+errTxt(e));
+  hechos.push('Cargo de '+t+' registrado');
  }
  RT.ignoreUntil=Date.now()+2500;
- const nuevo={...r,fecha_entrada:payload.p_fecha_entrada,fecha_salida:payload.p_fecha_salida,hora_llegada_aprox:camposDirectos.hora_llegada_aprox,hora_salida_aprox:camposDirectos.hora_salida_aprox,numero_boleta:camposDirectos.numero_boleta,canal:payload.p_canal,referencia_externa:camposDirectos.referencia_externa,adultos:payload.p_adultos,menores:payload.p_menores,tarifa_noche:payload.p_tarifa_noche,modelo_vehiculo:payload.p_modelo_vehiculo,patente_vehiculo:payload.p_patente_vehiculo,cupo_estacionamiento:payload.p_cupo_estacionamiento,usa_estacionamiento:payload.p_usa_estacionamiento,noches_estacionamiento:payload.p_noches_estacionamiento,observaciones:payload.p_observaciones,no_mover_unidad:$('#rnm')?.checked??r.no_mover_unidad,noches:diff(payload.p_fecha_entrada,payload.p_fecha_salida)};
- S.cur=nuevo;
- const ri=S.res.findIndex(x=>x.id===r.id);
- if(ri>=0)S.res[ri]={...S.res[ri],...nuevo};
-
- // Refrescar inmediatamente la representación de la Grid.
- // La tarifa nocturna y los cargos modifican saldo_reserva, por lo que
- // actualizar solamente S.res no alcanza para reflejar el nuevo total.
- const {data:saldoActual,error:saldoError}=await sb.from('saldo_reserva')
-   .select('reserva_id,total_a_pagar,total_pagado')
-   .eq('reserva_id',r.id)
-   .maybeSingle();
- if(!saldoError&&saldoActual){
-   S.saldo[r.id]={
-     total:+saldoActual.total_a_pagar||0,
-     pagado:+saldoActual.total_pagado||0
-   };
- }
-
- // Redibujar sin cerrar la ficha ni reconstruir toda la ventana del calendario.
- // Conservamos exactamente la posición horizontal actual.
+ const nuevo={...r,...final.r,noches:diff(final.r.fecha_entrada,final.r.fecha_salida)};
+ S.cur=nuevo;DR_FILA={r:{...final.r},g:{...final.h}};
+ const ri=S.res.findIndex(x=>x.id===r.id);if(ri>=0)S.res[ri]={...S.res[ri],...nuevo};
+ const {data:saldoActual,error:saldoError}=await sb.from('saldo_reserva').select('reserva_id,total_a_pagar,total_pagado').eq('reserva_id',r.id).maybeSingle();
+ if(!saldoError&&saldoActual)S.saldo[r.id]={total:+saldoActual.total_a_pagar||0,pagado:+saldoActual.total_pagado||0};
+ // Redibujar sin mover el calendario.
  const grid=$('#gw'),scrollActual=grid?grid.scrollLeft:null;
  dibujar();
  if(grid&&Number.isFinite(scrollActual))grid.scrollLeft=scrollActual;
  registrarFirmaFormularioReserva(r.id);
-
- if(!op.silencioso)await abrirDr(r.id);
- if(!op.silencioso)msg('Cambios guardados correctamente');
+ if(!op.silencioso||perdidos.length)await abrirDr(r.id);
+ if(perdidos.length)return fallo((hechos.length?hechos.join(' · ')+'. ':'')+'No se guardó: '+perdidos.join(', ')+'. Tu usuario no tiene permiso para cambiarlo.');
+ const otros=cambios.length||parkingCambia||filas.length||precioCambia||otroCambia;
+ if(!op.silencioso)msg([...(otros?['Cambios guardados']:[]),...hechos].join(' · '));
  return true;
 }
 
@@ -3557,13 +3644,33 @@ async function eliminarDatoFinanciero(tipo,id){
  await abrirDr(r.id);
  if($('#hosp').style.display==='flex')await hosCargar();
 }
+// Identificador del cargo que se está escribiendo: si se reintenta tras un corte, no se registra dos veces.
+let CARGO_ID=null;
+function campoConError(id,texto){const el=$('#'+id);if(el){el.style.outline='2px solid #dc2626';el.addEventListener('input',()=>{el.style.outline=''},{once:true});el.scrollIntoView({block:'center'});el.focus()}return new Error(texto)}
+const cargoEscrito=()=>!!$('#ct')&&($('#ct').value!==''||$('#cd').value.trim()!==''||(+$('#cm').value||0)!==0);
+const pagoEscrito=()=>!!$('#pa')&&($('#pa').value.trim()!==''||$('#ptx').value.trim()!==''||[...document.querySelectorAll('.pago-monto')].some(x=>+x.value));
+// Revisa pago y cargo antes de guardar nada: lo escrito a medias se marca en rojo en vez de perderse.
+function revisarDinero(){
+ if(pagoEscrito()&&!(+$('#pa').value>0))return campoConError('pa','El pago necesita un monto mayor que cero. No se guardó nada.');
+ if(pagoEscrito()){const d=datosPagoFormulario();if(d instanceof Error)return campoConError(/transacci/.test(d.message)?'ptx':/cambio/.test(d.message)?'pt':'pa',d.message+'. No se guardó nada.')}
+ if(cargoEscrito()){
+  const t=$('#ct').value,m=+$('#cm').value||0;
+  if(!t)return campoConError('ct','Elige el tipo de cargo. No se guardó nada.');
+  if(!m||(m<0&&t!=='descuento'))return campoConError('cm','El cargo necesita un monto mayor que cero. No se guardó nada.');
+  if(!(+$('#cq').value>0))return campoConError('cq','La cantidad del cargo debe ser mayor que cero. No se guardó nada.');
+ }
+ return null;
+}
 async function guardarCargoFormulario(){
  const t=$('#ct')?.value,q=+($('#cq')?.value||0),m=+($('#cm')?.value||0),c=S.cfg;
- if(!(m||0)||!(q||0))return null;
+ if(!t||!m||!q)return null;
+ CARGO_ID=CARGO_ID||crypto.randomUUID();
  const mx={check_in_temprano:hh(c.hora_check_in)-hh(c.limite_check_in_temprano),check_out_tardio:hh(c.limite_check_out_tardio)-hh(c.hora_check_out)}[t];
  if(mx!==undefined&&(q<1||q>mx))return new Error(`Máximo ${mx} h: el sistema no permite más allá del límite configurado`);
- const {error}=await sb.from('cargos').insert({reserva_id:S.cur.id,tipo:t,descripcion:$('#cd').value||null,cantidad:q,monto_unitario:t==='descuento'?-Math.abs(m):m});
- return error||null;
+ const {error}=await sb.from('cargos').insert({id:CARGO_ID,reserva_id:S.cur.id,tipo:t,descripcion:$('#cd').value||null,cantidad:q,monto_unitario:t==='descuento'?-Math.abs(m):m});
+ if(error&&!(error.code==='23505'&&/cargos_pkey/.test(error.message||'')))return error;
+ CARGO_ID=null;$('#ct').value='';$('#cd').value='';$('#cm').value=0;$('#cq').value=1;
+ return null;
 }
 async function addCargo(){const e=await guardarCargoFormulario();if(e)return msg(errTxt(e),1);refrescar()}
 
@@ -3581,7 +3688,8 @@ async function rpcPagoConMotivo(fn,args){
  if(m.trim().length<3)return new Error('Pago no registrado: falta el motivo');
  return (await sb.rpc(fn,{...args,p_aviso_motivo:m.trim()})).error||null;
 }
-async function guardarPagoFormulario(){
+// Revisa el pago escrito: devuelve un Error si algo falta, o los datos listos para registrar.
+function datosPagoFormulario(){
  const mo=+($('#pa')?.value||0); if(!(mo>0))return null;
  const usd=$('#pm').value==='USD',tc=+$('#pt').value,mt=$('#pk').value,tx=$('#ptx').value.trim();
  if(usd&&!(tc>0))return new Error('Indica el tipo de cambio');
@@ -3594,6 +3702,11 @@ async function guardarPagoFormulario(){
  if(Math.abs(sum-mo)>eps)return new Error('Los motivos no coinciden con el monto total del pago');
  const totalClp=Math.round(usd?mo*tc:mo),allocClp=alloc.map(x=>({...x,monto_clp:Math.round(usd?x.monto_original*tc:x.monto_original)}));
  const ajuste=totalClp-allocClp.reduce((a,x)=>a+x.monto_clp,0);if(ajuste)allocClp[allocClp.length-1].monto_clp+=ajuste;
+ return {usd,tc,mt,tx,mo,alloc,totalClp,allocClp};
+}
+async function guardarPagoFormulario(){
+ const d=datosPagoFormulario();if(!d||d instanceof Error)return d;
+ const {usd,tc,mt,tx,mo,alloc,totalClp,allocClp}=d;
  const error=await rpcPagoConMotivo('registrar_pago_completo',{
    p_reserva_id:S.cur.id,
    p_metodo:mt,
@@ -3607,6 +3720,7 @@ async function guardarPagoFormulario(){
    p_motivos:allocClp
  });
  if(error)return error;
+ $('#pa').value='';$('#ptx').value='';$('#pt').value='';$('#pml').innerHTML='';
  return null;
 }
 async function addPago(){const e=await guardarPagoFormulario();if(e)return msg(errTxt(e),1);refrescar()}
@@ -3870,7 +3984,21 @@ const dup=e=>e&&(e.code==='23505'?{message:'Ya existe un registro con ese nombre
 const NI=(c,v,ph='',t='text')=>`<input data-c="${c}" type="${t}" value="${esc(v)}" placeholder="${ph}" title="${ph}">`;
 const CK=(c,v,l)=>`<label style="flex-direction:row;display:flex;gap:4px;align-items:center;flex:none"><input data-c="${c}" type="checkbox" ${v?'checked':''}>${l}</label>`;
 const SO=(c,o,v,vacio)=>`<select data-c="${c}">${vacio?'<option value="">—</option>':''}${o.map(x=>`<option value="${x[0]}" ${x[0]===v?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`;
-async function gd(t,id,b){const {error}=await sb.from(t).update(datos(b.closest('.rw'))).eq('id',id);er(dup(error),'Guardado')}
+async function gd(t,id,b){
+ const fila=b.closest('.rw'),o=datos(fila);
+ if(t==='tipos_unidad'&&!await tarifaAceptable(fila,o))return;
+ const {error}=await sb.from(t).update(o).eq('id',id);er(dup(error),'Guardado');
+ if(!error&&t==='tipos_unidad'){const i=fila.querySelector('[data-c=tarifa_base]');if(i)i.defaultValue=i.value;fila.querySelectorAll('[data-c]').forEach(x=>{x.defaultValue=x.value});fila.classList.remove('sin-guardar')}
+}
+// Evita tarifas imposibles: nunca cero o negativa, y confirma los cambios grandes (un cero de más o de menos).
+async function tarifaAceptable(fila,o){
+ const i=fila.querySelector('[data-c=tarifa_base]'),antes=i&&i.defaultValue!==''?+i.defaultValue:0,ahora=+o.tarifa_base||0;
+ if(!i||(ahora===antes&&!fila.querySelector('[onclick*="nw("]')))return true;
+ if(!(ahora>0)){msg('La tarifa por noche debe ser mayor que cero',1);i.focus();return false}
+ if(antes>0&&Math.abs(ahora-antes)/antes>.3)return pmsDialog({title:'Cambio grande de tarifa',message:(o.nombre||'Categoría')+': '+clp(antes)+' → '+clp(ahora)+' por noche. ¿Es correcto?',confirmLabel:'Sí, guardar',cancelLabel:'Corregir'});
+ return true;
+}
+$('#mo').addEventListener('input',e=>{const f=A.t==='categorias'||e.target.closest('#pc')?e.target.closest('.rw'):null;if(f&&f.querySelector('[data-c=tarifa_base]')&&f.querySelector('[onclick*="gd("]'))f.classList.add('sin-guardar')});
 function expandirCodigosUnidad(valor){
  const entrada=String(valor??'').trim();
  if(!entrada)throw new Error('Ingresa al menos un código de unidad');
@@ -3902,6 +4030,7 @@ function expandirCodigosUnidad(valor){
 }
 async function nw(t,b,req){
  const o=datos(b.closest('.rw'));
+ if(t==='tipos_unidad'&&!await tarifaAceptable(b.closest('.rw'),o))return;
  if(t==='unidades'){
   if(!o.edificio_id||!o.tipo_unidad_id||!o.codigo)return msg('Selecciona edificio y categoría, e ingresa uno o más códigos',1);
   const categoria=(window._T||[]).find(x=>x[0]===o.tipo_unidad_id);
