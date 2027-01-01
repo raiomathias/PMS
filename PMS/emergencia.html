@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Planilla de emergencia</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f4f5f7;color:#111827;font:14px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d1d5db;padding:12px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:20px;margin:0}header div{flex:1 1 260px}header small{display:block;color:#4b5563}
+button,select,a.b{font:inherit;min-height:44px;padding:0 14px;border:1px solid #9ca3af;border-radius:8px;background:#fff;color:#111827;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}button.p{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+main{padding:12px 16px 40px;max-width:1500px;margin:auto}.av{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;margin:0 0 12px}.av.r{background:#fee2e2;color:#7f1d1d;border-color:#ef4444}
+section{background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:12px;margin:0 0 14px}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 6px}.t{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #d1d5db;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f3f4f6;font-size:12px}td.n{white-space:nowrap}.debe{font-weight:700;color:#991b1b}.nota{min-width:110px}.vacio{color:#4b5563;margin:0}
+.lib b{display:inline-block;min-width:120px}.lib p{margin:4px 0}
+@media(max-width:700px){table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid #d1d5db;border-radius:8px;margin:0 0 10px;padding:6px 8px}td{border:0;padding:3px 0;display:flex;gap:8px}td::before{content:attr(data-t);flex:0 0 96px;color:#4b5563;font-size:12px}td:empty,td.nota{display:none}}
+@media print{@page{size:A4 landscape;margin:9mm}body{background:#fff;font-size:10px}header{position:static;border:0;padding:0 0 6px}header button,header select,header a{display:none!important}main{padding:0;max-width:none}section{border:0;padding:0;border-radius:0}th,td{padding:3px 4px}tr{break-inside:avoid}thead{display:table-header-group}h2,h3{break-after:avoid}}
+</style></head><body>
+<header><div><h1>Planilla de emergencia</h1><small id="cuando"></small></div><select id="ed" aria-label="Edificio" hidden></select><button class="p" id="imp" hidden>Imprimir</button><a class="b" href="./">Volver al PMS</a></header>
+<main id="m"></main>
+<script>
+// Página independiente del PMS: funciona sin internet y solo lee la copia guardada en este equipo.
+const CLAVE='pms-emergencia',ZONA='America/Santiago',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp=n=>'$'+Math.round(+n||0).toLocaleString('es-CL'),hoy=()=>new Date().toLocaleDateString('sv',{timeZone:ZONA});
+const sumar=(f,n)=>{const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const dia=f=>{const t=new Date(f+'T00:00:00Z').toLocaleDateString('es-CL',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});return f===hoy()?'Hoy, '+t:f===sumar(hoy(),1)?'Mañana, '+t:t[0].toUpperCase()+t.slice(1)};
+const corta=f=>f.slice(8)+'/'+f.slice(5,7);
+let C=null;try{C=JSON.parse(localStorage.getItem(CLAVE)||'null')}catch(e){}
+function tabla(L,vacio){
+ if(!L.length)return '<p class="vacio">'+vacio+'</p>';
+ const K=['Unidad','Huésped','Documento','Teléfono','Estadía','Llega','Saldo','Garantía','Patente','Observaciones','Anotaciones'];
+ return '<div class="t"><table><thead><tr>'+K.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+L.map(r=>{const V=[esc(r.edificio+' · '+r.unidad),esc(r.huesped)+(r.estado==='tentativa'?' <b>(sin confirmar)</b>':''),esc(r.doc),esc(r.tel),corta(r.entrada)+' → '+corta(r.salida)+(r.personas?' · '+esc(r.personas)+' pers.':''),esc(r.hora),r.saldo>0?'<span class="debe">Debe '+clp(r.saldo)+'</span>':'Sin deuda',r.garantia>0?'<span class="debe">Falta '+clp(r.garantia)+'</span>':'',esc(r.patente)+(r.estacionamiento&&!r.patente?'Usa estacionamiento':''),esc(r.obs),''];return '<tr>'+V.map((v,i)=>'<td data-t="'+K[i]+'" class="'+([0,2,4].includes(i)?'n':i===10?'nota':'')+'">'+v+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div>';
+}
+function dibujar(){
+ const h=hoy(),hasta=C?.hasta;
+ if(!C||!Array.isArray(C.reservas)||hasta<h){
+  if(C)localStorage.removeItem(CLAVE);
+  $('#ed').hidden=$('#imp').hidden=true;
+  $('#m').innerHTML='<p class="av r"><b>No hay una copia disponible en este equipo.</b><br>La copia se guarda sola mientras alguien tiene el PMS abierto, y se borra al cerrar sesión. Prueba en otro computador o celular donde se haya usado hoy.</p>';return;
+ }
+ const min=Math.max(0,Math.round((Date.now()-C.guardada)/60000)),hace=min<1?'hace menos de un minuto':min<60?'hace '+min+' min':min<1440?'hace '+Math.floor(min/60)+' h '+(min%60)+' min':'hace más de un día';
+ $('#cuando').textContent='Copia del '+new Date(C.guardada).toLocaleString('es-CL',{timeZone:ZONA,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})+' ('+hace+')';
+ $('#imp').hidden=false;const e=$('#ed').value,R=C.reservas.filter(r=>!e||r.ed===e),U=C.unidades.filter(u=>!e||u.ed===e),orden=(a,b)=>a.orden-b.orden;
+ const dias=[];for(let d=h;d<=hasta;d=sumar(d,1))dias.push(d);
+ const por=(f,vacio)=>dias.map(d=>'<h3>'+dia(d)+'</h3>'+tabla(R.filter(r=>f(r,d)).sort(orden),vacio)).join('');
+ const casa=R.filter(r=>r.estado==='en_casa').sort(orden),pasadas=casa.filter(r=>r.salida<h);
+ $('#m').innerHTML='<p class="av">No incluye lo que cambió después de la copia. Anota a mano llegadas, salidas y pagos, y pásalos al PMS cuando vuelva.</p>'
+ +'<section><h2>Llegadas</h2>'+por((r,d)=>['tentativa','confirmada'].includes(r.estado)&&(r.entrada===d||(d===h&&r.entrada<d&&r.salida>d)),'Sin llegadas.')+'</section>'
+ +'<section><h2>Salidas</h2>'+(pasadas.length?'<h3>Atrasadas: debían salir antes de hoy</h3>'+tabla(pasadas,''):'')+por((r,d)=>['en_casa','tentativa','confirmada'].includes(r.estado)&&r.salida===d,'Sin salidas.')+'</section>'
+ +'<section><h2>En casa ('+casa.length+')</h2>'+tabla(casa,'Nadie en casa.')+'</section>'
+ +'<section class="lib"><h2>Unidades libres por noche</h2>'+dias.map(d=>{const oc=new Set(R.filter(r=>(r.entrada<=d&&r.salida>d)||(r.estado==='en_casa'&&r.salida<h&&d===h)).map(r=>r.uid)),L=U.filter(u=>!oc.has(u.id)).sort(orden),g={};L.forEach(u=>(g[u.edificio]=g[u.edificio]||[]).push(u.codigo));return '<h3>'+dia(d)+'</h3>'+(Object.entries(g).map(([k,v])=>'<p><b>'+esc(k)+'</b> '+v.map(esc).join(', ')+'</p>').join('')||'<p class="vacio">Ninguna libre.</p>')}).join('')+'</section>';
+}
+if(C?.unidades){const E=[...new Map(C.unidades.map(u=>[u.ed,u.edificio]))];if(E.length>1){$('#ed').hidden=false;$('#ed').innerHTML='<option value="">Todos los edificios</option>'+E.map(([i,n])=>'<option value="'+esc(i)+'">'+esc(n)+'</option>').join('');$('#ed').onchange=dibujar}}
+$('#imp').onclick=()=>print();dibujar();
+addEventListener('storage',e=>{if(e.key===CLAVE||e.key===null)location.reload()});
+</script></body></html>
